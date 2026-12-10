@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "build:pages": "PUBLIC_BASE=/artstronomy-2026/ npm run build && node scripts/prepare-pages.mjs",
+    "build:pages": "export PUBLIC_BASE=\"${PUBLIC_BASE:-/artstronomy-2026/}\" && npm run build && node scripts/prepare-pages.mjs",
     "test": "node --test tests/*.test.mjs",
     "assets:fetch": "node scripts/fetch-higgsfield.mjs",
     "assets:frames": "node scripts/build-frames.mjs",

@@ -2,7 +2,8 @@ import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path';
 
 const root = path.resolve('dist/client');
-const base = '/artstronomy-2026';
+// The folder the site is served from: /<repository name>/ on GitHub Pages.
+const base = (process.env.PUBLIC_BASE || '/artstronomy-2026/').replace(/\/$/, '');
 
 // The AR poster and the legacy radio page are standalone pages that Vite does not rewrite:
 // prefix their runtime absolute URLs with the Pages base.
@@ -18,6 +19,12 @@ function visit(dir) {
   }
 }
 visit(root);
+
+// Link previews need full addresses. A copy of the repository is published somewhere else, so point them there.
+if (process.env.SITE_URL) {
+  const index = path.join(root, 'index.html');
+  writeFileSync(index, readFileSync(index, 'utf8').replaceAll('https://artstronomy2026.github.io/artstronomy-2026/', process.env.SITE_URL));
+}
 
 // GitHub Pages serves 404.html for unknown paths: the SPA shell renders <NotFound /> for any path other than "/".
 copyFileSync(path.join(root, 'index.html'), path.join(root, '404.html'));

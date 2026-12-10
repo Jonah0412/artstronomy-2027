@@ -2,12 +2,13 @@ import {createHandSignal} from './hand-signal.js';
 import {BAND,LOCK_DELAY,LOCK_RADIUS,clampFrequency,normalizeFrequency,makeBeacons,nearestBeacon,signalMatch} from './signal-model.js';
 import {gallerySignals} from './gallery-signals.js';
 
-// One shared, dependency-free experience for the physical monitor and static embed.
-export function mountRadioScanner(host) {
+// One shared, dependency-free experience for the study's wireless and the static embed.
+// variant 'dial' lays the scanner out inside a round brass dial; `wordmark` is the logo URL.
+export function mountRadioScanner(host, {variant='panel', wordmark='/assets/artstronomy-wordmark.svg'}={}) {
   const beacons=makeBeacons(gallerySignals),root=document.createElement('section');
-  root.className='radio';root.setAttribute('aria-label','ARTStronomy radio lounge');
+  root.className=variant==='dial'?'radio radio--dial':'radio';root.setAttribute('aria-label','ARTStronomy radio lounge');
   root.innerHTML=`<div class="radio__workspace">
-    <header class="radio__nav"><img class="radio__wordmark" src="/assets/artstronomy-wordmark.svg" alt="ARTStronomy" width="1318" height="316"><span class="radio__nav-caption">Radio Scanner</span><span class="radio__beta">Beta</span><div class="radio__nav-actions"><div class="radio__hand-slot" data-hand-control-slot></div></div></header>
+    <header class="radio__nav"><img class="radio__wordmark" src="${wordmark}" alt="ARTStronomy" width="1318" height="316"><span class="radio__nav-caption">Radio Scanner</span><span class="radio__beta">Beta</span><div class="radio__nav-actions"><div class="radio__hand-slot" data-hand-control-slot></div></div></header>
     <section class="radio__hero" aria-label="Featured exhibition artwork">
       <div class="radio__hero-copy"><span class="radio__eyebrow">ARTSTRONOMY GALLERY</span><h2 data-headline></h2><p data-description></p><button type="button" class="radio__explore" data-explore>Find your signal</button></div>
       <figure class="radio__hero-art"><img data-image alt="" decoding="async"></figure>
@@ -84,8 +85,9 @@ export function mountRadioScanner(host) {
   const observer=new ResizeObserver(resize);Object.values(panels).forEach(p=>observer.observe(p.canvas));
   function draw(t){
     const p=panels.spectrum,{ctx,w,h}=p;
-    if(ctx){ctx.clearRect(0,0,w,h);ctx.strokeStyle='#161f3024';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<4;i++){ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);}ctx.stroke();
-      for(const [line,color] of [[0,'#161f30'],[1,'#161f3099']]){ctx.beginPath();for(let i=0;i<=160;i++){const x=i/160,peak=Math.exp(-Math.pow((x-normalizeFrequency(frequency))/.15,2));const value=.4+Math.sin(x*10+t*.55+line)*.12+Math.sin(x*23-t*.3+line)*.06+peak*(line?.13:.27);const y=h*(1-value);i?ctx.lineTo(x*w,y):ctx.moveTo(0,y);}ctx.strokeStyle=color;ctx.lineWidth=line?1:1.6;ctx.stroke();}}
+    const ink=variant==='dial'?'#8ff0e0':'#161f30';
+    if(ctx){ctx.clearRect(0,0,w,h);ctx.strokeStyle=ink+'24';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<4;i++){ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);}ctx.stroke();
+      for(const [line,color] of [[0,ink],[1,ink+'99']]){ctx.beginPath();for(let i=0;i<=160;i++){const x=i/160,peak=Math.exp(-Math.pow((x-normalizeFrequency(frequency))/.15,2));const value=.4+Math.sin(x*10+t*.55+line)*.12+Math.sin(x*23-t*.3+line)*.06+peak*(line?.13:.27);const y=h*(1-value);i?ctx.lineTo(x*w,y):ctx.moveTo(0,y);}ctx.strokeStyle=color;ctx.lineWidth=line?1:1.6;ctx.stroke();}}
 
   }
   function tick(now){

@@ -1,5 +1,5 @@
 .ar-camera--gallery{background:#161f30}.ar-camera--gallery .ar-camera__scene>video{display:none}
-.virtual-gallery{position:absolute;inset:76px 0 0;z-index:4;background:#161f30;color:#fffef6;font-family:"Poppins",sans-serif;overflow:hidden}
+.virtual-gallery{position:absolute;inset:76px 0 0;z-index:4;background:#161f30;color:#fffef6;font-family:var(--f-sans);overflow:hidden}
 .virtual-gallery__scene{position:absolute;inset:0}.virtual-gallery__surface{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.virtual-gallery__surface:active{cursor:grabbing}
 .virtual-gallery button,.virtual-gallery select{font:inherit;font-size:14px;min-height:44px;border:1px solid #fffef640;border-radius:6px;background:#161f30ee;color:#fffef6;padding:10px 14px;cursor:pointer}
 .virtual-gallery button:hover{background:#161f30}.virtual-gallery button:disabled{opacity:.5;cursor:default}
@@ -32,8 +32,8 @@
 @media(max-width:900px){.virtual-gallery{inset:0}.virtual-gallery__heading{padding:24px 18px;right:140px}.virtual-gallery__inspection{top:auto;bottom:86px}}
 
 .virtual-gallery .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* Orbital museum: small controls, expanded map only on request. */
-.virtual-gallery__heading h2{font-weight:500;letter-spacing:-.04em;font-size:clamp(20px,2.4vw,32px);color:#fffef6}
+/* The Long Gallery: small controls, expanded map only on request. */
+.virtual-gallery__heading h2{font-family:var(--f-display);font-variation-settings:'opsz' 144,'SOFT' 100,'WONK' 1;font-weight:500;letter-spacing:-.04em;font-size:clamp(20px,2.4vw,32px);color:#fffef6}
 .museum-map-toggle{position:absolute;left:22px;bottom:max(22px,env(safe-area-inset-bottom));z-index:9;background:#161f30dd!important;border-radius:24px!important;min-width:60px}
 .museum-map{position:absolute;left:22px;bottom:78px;z-index:12;width:min(370px,calc(100% - 44px));padding:20px;background:#161f30f2;border:1px solid #ffd40055;border-radius:12px;box-shadow:0 20px 80px #0007;backdrop-filter:blur(16px)}
 .museum-map__title{display:flex;align-items:center;gap:15px;justify-content:space-between;font-size:10px;letter-spacing:.12em;color:#ffd400}.museum-map__title button{padding:0;width:44px;flex-shrink:0;font-size:22px}.museum-map svg{width:100%;margin:12px 0}.museum-map p{font-size:11px!important;color:#b9c6d9;line-height:1.5}

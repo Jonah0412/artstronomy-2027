@@ -1,0 +1,188 @@
+{
+  "version": 2,
+  "clips": [
+    {
+      "id": "clip0",
+      "source": "clip0.mp4",
+      "native": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "sets": {
+        "L": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 4.53
+        },
+        "M": {
+          "w": 1280,
+          "h": 720,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 3.1
+        },
+        "P": {
+          "w": 720,
+          "h": 1280,
+          "fps": 12,
+          "frames": 61,
+          "quality": 50,
+          "mb": 0.94
+        }
+      }
+    },
+    {
+      "id": "clip1",
+      "source": "clip1.mp4",
+      "native": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 24
+      },
+      "sets": {
+        "L": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 4.04
+        },
+        "M": {
+          "w": 1280,
+          "h": 720,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 2.78
+        },
+        "P": {
+          "w": 720,
+          "h": 1280,
+          "fps": 12,
+          "frames": 61,
+          "quality": 50,
+          "mb": 0.72
+        }
+      }
+    },
+    {
+      "id": "clip2",
+      "source": "clip2.mp4",
+      "native": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "sets": {
+        "L": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 4.97
+        },
+        "M": {
+          "w": 1280,
+          "h": 720,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 3.55
+        },
+        "P": {
+          "w": 720,
+          "h": 1280,
+          "fps": 12,
+          "frames": 61,
+          "quality": 50,
+          "mb": 0.89
+        }
+      }
+    },
+    {
+      "id": "clip3",
+      "source": "clip3.mp4",
+      "native": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "sets": {
+        "L": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 4.48
+        },
+        "M": {
+          "w": 1280,
+          "h": 720,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 3.17
+        },
+        "P": {
+          "w": 720,
+          "h": 1280,
+          "fps": 12,
+          "frames": 61,
+          "quality": 50,
+          "mb": 0.75
+        }
+      }
+    },
+    {
+      "id": "clip4",
+      "source": "clip4.mp4",
+      "native": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24
+      },
+      "sets": {
+        "L": {
+          "w": 1920,
+          "h": 1080,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 2.74
+        },
+        "M": {
+          "w": 1280,
+          "h": 720,
+          "fps": 24,
+          "frames": 121,
+          "quality": 50,
+          "mb": 1.92
+        },
+        "P": {
+          "w": 720,
+          "h": 1280,
+          "fps": 12,
+          "frames": 61,
+          "quality": 50,
+          "mb": 0.63
+        }
+      }
+    }
+  ],
+  "stills": [
+    "kf0",
+    "kf1",
+    "kf2",
+    "kf3",
+    "kf4",
+    "kf5"
+  ]
+}

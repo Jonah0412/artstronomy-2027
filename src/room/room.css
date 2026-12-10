@@ -1,0 +1,94 @@
+/* The Observatory Room */
+
+/* The page behind it */
+html.is-entering #root > :not(.stage):not(.film):not(.film-poster):not(.film-vignette) { opacity: 0 !important; pointer-events: none !important; transition: opacity .3s; }
+html.is-returning #root > :not(.stage):not(.film):not(.film-poster):not(.film-vignette) { transition: opacity .45s; }
+html.is-room #root > :not(.stage) { visibility: hidden !important; }
+html.is-room .stage { z-index: 65; }
+
+.room { position: fixed; inset: 0; z-index: 70; overflow: hidden; overflow: clip; color: var(--moon); font-family: var(--f-sans); outline: none; }
+.room--flat { background: var(--night); }
+html.rm .room { transition: opacity .2s linear; }
+html.rm .room.is-entering, html.rm .room.is-leaving { opacity: 0; }
+.room.is-leaving > :not(.room__flare) { opacity: 0; pointer-events: none; transition: opacity .2s; }
+.room__flare { position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, #fff1b8 0%, #e7b84a 32%, #6d4512 72%, #1a1005 100%); }
+.room-candles { position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; pointer-events: none; color: var(--moon); text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+
+/* Looking around */
+.room__view { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.room__view.is-dragging { cursor: grabbing; }
+.room__surface { position: absolute; inset: 0; outline: none; }
+.room__surface:focus-visible { box-shadow: inset 0 0 0 3px var(--gold); }
+.room-hit { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.room-hit:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.room-label { position: absolute; left: 0; top: 0; margin: 0; pointer-events: none; background: var(--glass); white-space: nowrap; }
+.room-label[hidden] { display: none; }
+.room-plaque { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; margin: 0; padding: 7px 14px; border-radius: 4px; pointer-events: none; white-space: nowrap; font: 500 11px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-shadow: none; background: linear-gradient(160deg, #e7b84a 0%, #fff1b8 38%, #c9952e 62%, #ffe59a 100%); box-shadow: 0 6px 16px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.45); }
+
+/* Controls */
+.room__leave { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); z-index: 14; min-height: 44px; background: var(--glass); }
+.room__nav { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 6; display: flex; gap: 8px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); }
+.room__navpill { min-height: 44px; justify-content: center; white-space: nowrap; background: var(--glass); }
+.room__navpill.is-hover { border-color: var(--gold); color: var(--gold); }
+/* Under the pointer or focus the pill fills with cream, so its text has to turn dark. */
+.room__navpill.is-hover:hover, .room__navpill.is-hover:focus-visible { color: var(--night); }
+.room__navpill[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.room__navshort { display: none; }
+.room-help { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 76px; z-index: 6; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.room-help__toggle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--glass); color: var(--gold); font: 500 18px/1 var(--f-mono); }
+.room-help__bubble { position: fixed; top: 76px; right: max(16px, env(safe-area-inset-right)); display: grid; justify-items: start; gap: 10px; max-width: min(320px, calc(100vw - 32px)); padding: 14px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--glass); font-size: 14px; line-height: 1.45; }
+.room-help__bubble p { margin: 0; }
+
+/* The wireless dial: brass rings round a teal glass */
+.room-dial { position: absolute; left: 0; top: 0; z-index: 4; border-radius: 50%; transform-origin: 50% 50%; box-shadow: 0 0 0 3px #fff1b8, 0 0 0 10px var(--gold-leaf), 0 0 0 13px #7a5a1c, 0 0 0 18px var(--gold-leaf), 0 20px 60px 18px rgba(0,0,0,.55); }
+.room-dial .room-dial__face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; clip-path: circle(50%); background: radial-gradient(circle at 50% 35%, #175752, #0b2b33 60%, #07161f); }
+.room-dial::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 44px rgba(86,198,181,.6), inset 0 0 6px rgba(143,240,224,.9); }
+.room-sheet { position: absolute; inset: 0; z-index: 10; padding: 70px 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(160deg, #c9952e 0%, #fff1b8 36%, #a87822 70%, #e7b84a 100%); }
+.room-sheet .room-dial__face { height: 100%; border-radius: 18px; overflow: auto; overscroll-behavior: contain; box-shadow: 0 0 0 2px rgba(10,15,27,.45); }
+.room__back { position: absolute; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); z-index: 14; min-height: 44px; }
+.room__back--sheet { background: var(--ink); border-color: var(--ink); color: var(--moon); }
+/* What the camera sees, mirrored like a selfie. Hidden (but still playing) until the camera is on. */
+.room-camera { position: absolute; left: 0; top: 0; z-index: 13; width: 1px; height: 1px; margin: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.room-camera video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); background: #05080f; }
+.room-camera figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 6px; background: rgba(10,15,27,.78); color: var(--moon); font: 11px/1.3 var(--f-mono); letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.room-camera.is-on { left: max(16px, env(safe-area-inset-left)); top: auto; bottom: max(16px, env(safe-area-inset-bottom)); width: 240px; height: 180px; border: 3px solid var(--gold); border-radius: 14px; box-shadow: 0 12px 36px rgba(0,0,0,.55); opacity: 1; }
+.room-camera--sheet.is-on { left: auto; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); bottom: auto; width: 128px; height: 168px; }
+.room-sheet.has-camera { padding-top: calc(max(12px, env(safe-area-inset-top)) + 180px); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .room-camera--sheet.is-on { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); width: 160px; height: 120px; }
+  .room-sheet.has-camera { padding-top: 70px; }
+}
+
+/* Telescope and frame wall */
+.room-poster { position: absolute; inset: 0; z-index: 12; background: var(--ink); animation: room-iris .6s cubic-bezier(.6, 0, .3, 1) both; }
+.room-poster iframe { display: block; width: 100%; height: 100%; border: 0; }
+.room-poster__escape { position: absolute; left: 50%; top: -100px; z-index: 2; transform: translateX(-50%); }
+.room-poster__escape:focus { top: 76px; }
+@keyframes room-iris { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes room-fade { from { opacity: 0; } }
+html.rm .room-poster { animation: room-fade .2s both; }
+.room-gallery { position: absolute; inset: 0; z-index: 12; background: var(--navy); }
+
+/* Flat painting (no WebGL, or reduced motion) */
+.room-flat { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.room-flat__painting { position: relative; width: max(100vw, calc(var(--pano) * 100vh)); width: max(100vw, calc(var(--pano) * 100dvh)); aspect-ratio: var(--pano); }
+.room-flat__painting > img:first-child { display: block; width: 100%; height: 100%; }
+.room-flat .room-plaque { transform: translate(-50%, -50%); }
+.room-hit--flat { aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,217,160,.28), transparent 68%); }
+.room-hit--flat.is-hover, .room-hit--flat:focus-visible { background: radial-gradient(circle, rgba(255,217,160,.6), transparent 72%); }
+.room-hit__name { position: absolute; left: 50%; top: 92%; transform: translateX(-50%); white-space: nowrap; background: var(--glass); opacity: 0; pointer-events: none; }
+.room-hit--flat.is-hover .room-hit__name, .room-hit--flat:focus-visible .room-hit__name { opacity: 1; }
+
+/* ?room-calibrate (development only) */
+.room-cal { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.room-cal pre { position: absolute; left: 12px; top: 72px; margin: 0; padding: 8px 10px; background: rgba(0,0,0,.78); color: #8ff0e0; font: 12px/1.5 var(--f-mono); }
+.room-cal__ring { position: absolute; left: 0; top: 0; display: grid; place-items: center; border: 2px dashed #8ff0e0; border-radius: 50%; color: #8ff0e0; font: 12px var(--f-mono); text-shadow: 0 1px 2px #000; pointer-events: auto; cursor: move; }
+.room-cal__ring.is-selected { border-style: solid; border-color: #ffd400; }
+
+@media (max-width: 767px) {
+  .room__nav { display: grid; grid-template-columns: 1fr 1fr; width: calc(100% - 24px); }
+  .room__navlong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .room__navshort { display: inline; }
+  .room-help { bottom: 132px; }
+  .room-help__bubble { left: 12px; right: 12px; max-width: none; }
+}

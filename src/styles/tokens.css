@@ -1,0 +1,55 @@
+:root {
+  --u: calc(100vw / 1440);               /* desktop design width 1440 */
+
+  --night:   #0d1424;
+  --navy:    #161f30;
+  --ink:     #0a0f1b;
+  --cobalt:  #3e7bef;
+  --teal:    #56c6b5;
+  --gold:    #ffd400;
+  --gold-leaf: #e7b84a;
+  --moon:    #fffef6;
+  --paper:   #f3ecdc;
+  --coral:   #ff6b5b;
+  --violet:  #8b6cf0;
+  --rule:    rgba(255,254,246,.14);
+  --rule-strong: rgba(255,254,246,.32);
+  --glass:   rgba(13,20,36,.78);
+
+  --d-branding: #ffd400; --d-web: #56c6b5; --d-publishing: #a7c2f5;
+  --d-advertising: #ff6b5b; --d-animation: #8b6cf0;
+
+  --f-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --f-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --t-mega: 168u; --t-mega-lh: .86; --t-mega-tr: -0.035em;
+  --t-h1: 112u;   --t-h1-lh: .92;   --t-h1-tr: -0.03em;
+  --t-h2: 72u;    --t-h2-lh: .98;   --t-h2-tr: -0.02em;
+  --t-h3: 36u;    --t-h3-lh: 1.08;  --t-h3-tr: -0.01em;
+  --t-body: 18u;  --t-body-lh: 1.5;
+  --t-small: 14u; --t-small-lh: 1.45;
+  --t-mono: 12u;  --t-mono-lh: 1.2;
+
+  --header-h: 72u;
+  --rail-x: 72u;
+  --pad-left: 152u;
+  --pad-right: 64u;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --u: calc(100vw / 834);
+    --t-mega: 120u; --t-h1: 84u; --t-h2: 56u; --t-h3: 30u; --t-body: 18u; --t-small: 14u; --t-mono: 12u;
+    --pad-left: 48u; --pad-right: 48u;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --u: calc(100vw / 390);
+    --t-mega: 64u; --t-h1: 48u; --t-h2: 36u; --t-h3: 24u; --t-body: 16u; --t-small: 13u; --t-mono: 11u;
+    --header-h: 56px;
+    --pad-left: 20px; --pad-right: 20px;
+  }
+}

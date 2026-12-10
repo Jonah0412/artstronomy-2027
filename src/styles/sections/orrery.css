@@ -1,0 +1,59 @@
+/* The painting holds still while planets are picked: the content sticks for the extra height. */
+.orrery { min-height: 170vh; padding-top: 0; padding-bottom: 0; scroll-margin-top: 0; }
+.orrery__grid { position: sticky; top: 0; height: 100vh; max-width: none; pointer-events: none; }
+.orrery__grid > * { pointer-events: auto; }
+/* The words sit in the open sky between the painted planets. */
+.orrery__head { position: absolute; left: 0; top: 37%; display: grid; gap: 14u; width: 320u; }
+.orrery__head h2 { font-size: min(54u, 7vh); }
+.orrery__sub { max-width: 300u; }
+.orrery__legend { position: absolute; right: 0; top: calc(var(--header-h) + 14u); display: grid; gap: 4u; width: 252u; padding: 16u; background: rgba(13,20,36,.72); border: 1px solid var(--rule); border-radius: 6u; }
+.legend { display: flex; align-items: center; gap: 12u; width: 100%; min-height: 36px; padding: 6u 10u; border: 1px solid transparent; border-radius: 4u; text-align: left; text-shadow: none; transition: border-color .25s, background .25s; }
+.legend:hover, .legend:focus-visible, .legend.is-active { border-color: var(--rule-strong); background: rgba(255,254,246,.06); }
+.legend__dot { width: 12u; height: 12u; min-width: 10px; min-height: 10px; border-radius: 50%; flex: none; }
+.legend__name { flex: 1; font-weight: 560; }
+.legend__count { color: rgba(255,254,246,.7); }
+.orrery__detail { position: absolute; left: 50%; bottom: 32u; transform: translateX(-50%); margin-left: -44u; }
+.detail-panel { width: 440u; max-width: 100%; padding: 16u 20u; background: var(--glass); border: 1px solid var(--rule-strong); border-radius: 4u; text-shadow: none; }
+.detail-panel__k { display: flex; align-items: center; gap: 8u; margin-bottom: 8u; color: rgba(255,254,246,.7); }
+.detail-panel__k i { width: 8u; height: 8u; border-radius: 50%; display: block; }
+.detail-panel__v { font-family: var(--f-display); font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; font-size: 26u; line-height: 1.12; letter-spacing: -.01em; }
+.detail-panel__v strong { font-weight: 380; font-style: italic; color: var(--gold); }
+
+/* hotspots over the painted planets */
+.planets { position: fixed; inset: 0; pointer-events: none; visibility: hidden; }
+.planets.is-on { visibility: visible; }
+.planets__dim { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .25s; }
+.planets__dim.is-on { opacity: 1; }
+.planet { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: auto; background: transparent; }
+.planet svg { width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .2s; }
+.planet circle { fill: none; stroke: currentColor; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.planet.is-lit svg { opacity: 1; filter: drop-shadow(0 0 18px currentColor); }
+.planet:focus-visible { outline: 2px solid var(--gold); outline-offset: 8px; }
+.planet__label { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 8px); white-space: nowrap; padding: 5px 10px; border-radius: 999px; background: var(--glass); color: var(--moon); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.planet.is-lit .planet__label { opacity: 1; }
+.planet-throw { position: fixed; z-index: 90; border: 2px solid currentColor; border-radius: 50%; box-shadow: 0 0 18px currentColor, inset 0 0 18px currentColor; pointer-events: none; }
+
+/* Narrow or tall screens: the painted planets fall outside the crop, so the legend does the work. */
+@media (max-width: 1199px), (max-aspect-ratio: 5/4) {
+  .orrery { min-height: 100vh; padding-top: calc(var(--header-h) + 56u); padding-bottom: 96u; scroll-margin-top: 120u; }
+  .orrery__grid { position: relative; height: auto; min-height: calc(100vh - 220px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .orrery__head, .orrery__legend, .orrery__detail { position: static; transform: none; margin: 0; width: auto; }
+  .orrery__head h2 { font-size: var(--t-h2); }
+  .orrery__legend { grid-template-columns: 1fr 1fr; padding: 10px; }
+  .detail-panel { width: 100%; }
+  .planets { display: none; }
+}
+@media (max-width: 767px) {
+  .orrery { padding-top: calc(var(--header-h) + 64px); padding-bottom: 64px; }
+  .legend { padding: 8px 10px; }
+  .detail-panel { padding: 14px 16px; } .detail-panel__v { font-size: 20px; }
+}
+html.rm .orrery { min-height: 100vh; }
+html.rm .planets { display: none; }
+/* Landscape tablets: keep the headline in the left sky so it never crosses the painted Hoshi. */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+  .orrery__head { max-width: 31vw; }
+  .orrery__head h2 { font-size: 4vw; }
+}
+/* Phones: leave a gap under the heading for the painted Hoshi in the middle of the orrery. */
+@media (max-width: 767px) { .orrery__sub { margin-top: 19vh; padding: 10px 12px; border-radius: 10px; background: var(--glass); } }

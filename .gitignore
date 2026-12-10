@@ -12,3 +12,10 @@ PLAN-COMPARISON.md
 BUILD-MANIFEST.json
 site/*.zip
 site/*.tmp
+
+.tools/
+assets-src/
+dist/
+
+# Local tool caches
+.impeccable/

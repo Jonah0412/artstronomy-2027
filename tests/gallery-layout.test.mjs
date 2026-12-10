@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creatorData } from '../src/cosmic/creators.js';
+import { galleryCreators } from '../src/gallery/creators-adapter.js';
 import { exhibitLayout, visitPosition, constrainPosition, wrapExhibit, ROOM, walkingPath, straightWalk, insideMuseum } from '../src/gallery/gallery-layout.js';
+
+const creatorData = galleryCreators();
 
 test('all 22 real creators have distinct exhibit positions and reachable viewing stops', () => {
   const exhibits = exhibitLayout(creatorData);

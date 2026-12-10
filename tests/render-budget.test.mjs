@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {initialPixelRatio,createRenderBudget,createFrameGate} from '../src/performance/render-budget.js';
 import {batchStatic} from '../src/performance/batch-static.js';
-import {buildHubScene} from '../src/hub/hub-scene.js';
 
 test('cap physical pixel work on high density phones and 4K laptops',()=>{
   assert.equal(initialPixelRatio({dpr:3,width:390,height:844,mobile:true}),1.25);
@@ -32,10 +31,4 @@ test('static batching preserves transformed world geometry and independent picki
   assert.equal(batch.count,5);assert.ok(parent.children.includes(target));
   before.forEach((expected,i)=>{batch.getMatrixAt(i,matrix);matrix.premultiply(batch.matrixWorld);assert.ok(matrix.elements.every((v,j)=>Math.abs(v-expected.elements[j])<1e-5));});
   batch.dispose();geometry.dispose();material.dispose();
-});
-test('renovated cockpit keeps the four monitors within bounded geometry and draw inventory',()=>{
-  const materials=Array.from({length:4},()=>new T.MeshBasicMaterial());const world=buildHubScene({screenMaterials:materials});let meshes=0,triangles=0;
-  world.scene.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.count??1);}});
-  assert.ok(meshes<100);assert.ok(triangles<300000&&triangles>150000);assert.equal(world.screens.length,4);
-  world.dispose();materials.forEach(m=>m.dispose());
 });

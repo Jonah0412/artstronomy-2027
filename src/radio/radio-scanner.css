@@ -1,5 +1,3 @@
-@import url('/fonts/poppins.css');
-
 .radio {
   /* Keep fallbacks in sync with the site palette for the standalone scanner. */
   --radio-navy: var(--navy, #161f30);
@@ -18,11 +16,12 @@
   background: var(--radio-blue);
   color: var(--radio-navy);
   color-scheme: light;
-  font: 13px/1.4 Poppins, sans-serif;
+  font: 13px/1.4 var(--f-sans, system-ui), sans-serif;
 }
 
 .radio * { box-sizing: border-box; }
 .radio :is(h2, h3, p, figure) { margin: 0; }
+.radio :is(h2, h3) { color: inherit; } /* the host page colours its headings; the scanner's cards set their own */
 .radio :is(button, input) { font: inherit; }
 .radio button { cursor: pointer; }
 .radio :is(button, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

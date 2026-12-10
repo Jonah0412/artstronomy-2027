@@ -1,0 +1,52 @@
+.nights__inner { display: grid; gap: 32u; }
+.packs { display: flex; gap: 20u; }
+.pack { position: relative; flex: none; width: 240u; height: 340u; border-radius: 6u; text-align: left; color: var(--ink); isolation: isolate; text-shadow: none; transition: transform .35s var(--ease-out), --a .2s; --mx: 50; --my: 50; --a: calc(var(--mx) * 3.6deg); }
+.pack:hover { transform: translateY(-6u) rotate(-.6deg); }
+/* Gold foil: a brushed-gold gradient with one moving highlight. */
+.pack__foil { position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: linear-gradient(160deg, #e7b84a 0%, #fff1b8 38%, #c9952e 62%, #ffe59a 100%); box-shadow: 0 18u 40u rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.45); }
+.pack__foil::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from var(--a) at 50% 40%, transparent, rgba(255,254,246,.22), transparent 40%); mix-blend-mode: soft-light; }
+.pack__flap { position: absolute; left: 0; right: 0; top: 0; height: 18%; border-radius: 6u 6u 0 0; background: linear-gradient(160deg, #c9952e, #ffe59a 55%, #e7b84a); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); clip-path: polygon(0 0, 100% 0, 100% 78%, 96% 100%, 92% 78%, 88% 100%, 84% 78%, 80% 100%, 76% 78%, 72% 100%, 68% 78%, 64% 100%, 60% 78%, 56% 100%, 52% 78%, 48% 100%, 44% 78%, 40% 100%, 36% 78%, 32% 100%, 28% 78%, 24% 100%, 20% 78%, 16% 100%, 12% 78%, 8% 100%, 4% 78%, 0 100%); z-index: 2; transform-origin: 0 100%; }
+.pack__open { position: absolute; top: -11u; right: 12u; z-index: 3; padding: 5u 10u; border-radius: 999px; background: var(--night); color: var(--gold); border: 1px solid var(--gold); font-size: 10u; }
+.pack__body { position: absolute; inset: 22% 18u 18u; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.pack__night { color: var(--ink); background: rgba(10,15,27,.1); padding: 4u 8u; border-radius: 999px; }
+.pack__moon { width: 64u; height: 64u; }
+.pack__date { font-size: 40u; line-height: 1; color: var(--ink); }
+.pack__foot { display: flex; width: 100%; justify-content: space-between; align-items: center; color: var(--ink); gap: 8u; font-size: 10u; }
+.pack__rare { color: #7a5200; font-weight: 600; white-space: nowrap; }
+.pack.is-open { transform: translateY(-8u); box-shadow: 0 0 0 2px var(--gold), 0 0 24u rgba(255,212,0,.4); }
+
+.ticket-strip { max-width: 900u; padding: 8u 4u; background: rgba(13,20,36,.82); border-radius: 4u; border: 1px solid var(--rule); text-shadow: none; }
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 120u 1fr auto 56u; gap: 16u; align-items: center; padding: 14u 18u; position: relative; overflow: hidden; }
+.row + .row { border-top: 1px dashed var(--rule-strong); }
+.row__time { color: var(--moon); font-size: 14u; }
+.row__title { display: grid; gap: 2u; }
+.row__t1 { font-family: var(--f-sans); font-size: max(15px, 20u); font-weight: 480; line-height: 1.2; }
+.row__talk { font-size: max(16px, 22u); color: var(--gold); line-height: 1.15; }
+.row__tags { display: flex; align-items: center; gap: 10u; justify-self: end; }
+.row__sticker { display: grid; place-items: center; min-height: 44u; }
+.tag { padding: 3u 8u; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: 10u; white-space: nowrap; }
+.tag--rare { border-color: var(--gold); color: var(--gold); }
+.tag--now { border-color: var(--coral); color: var(--coral); animation: nowpulse 1.4s ease-in-out infinite; }
+@keyframes nowpulse { 50% { opacity: .45; } }
+.row--rare { background: linear-gradient(90deg, rgba(255,212,0,.06), transparent); }
+.row--rare::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,212,0,.18) 50%, transparent 70%); background-size: 250% 100%; animation: sheen 3.5s linear infinite; pointer-events: none; }
+@keyframes sheen { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+html.rm .row--rare::after { animation: none; }
+.nights.is-offscreen .row--rare::after, .nights.is-offscreen .tag--now { animation-play-state: paused; }
+@property --a { syntax: '<angle>'; inherits: true; initial-value: 180deg; }
+.cal { justify-self: start; border-bottom: 1px solid var(--rule-strong); padding-bottom: 4u; min-height: 44px; color: var(--moon); }
+.cal:hover { color: var(--gold); border-color: var(--gold); }
+
+@media (max-width: 1199px) { .pack { width: 200u; height: 288u; } .pack__date { font-size: 34u; } .row { grid-template-columns: 110u 1fr auto 56u; } }
+@media (max-width: 767px) {
+  .packs { overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -20px; padding: 14px 20px 14px 0; gap: 14px; scrollbar-width: none; }
+  .packs::-webkit-scrollbar { display: none; }
+  .pack { width: 200px; height: 280px; scroll-snap-align: start; }
+  .pack__date { font-size: 34px; } .pack__moon { width: 54px; height: 54px; }
+  .row { grid-template-columns: 1fr auto 44px; gap: 4px 10px; padding: 12px 12px; }
+  .row__sticker { grid-column: 3; grid-row: 2; }
+  .row__time { grid-column: 1 / -1; font-size: 12px; }
+  .row__tags { grid-column: 2; grid-row: 2; }
+  .tag { font-size: 10px; }
+}

@@ -1,0 +1,28 @@
+.asked { min-height: 0; padding-top: 96u; padding-bottom: 96u; padding-left: var(--pad-right); text-shadow: none; }
+.asked .section__label { display: none; }
+.paper { position: relative; margin: 0 auto; max-width: 1240u; background: var(--paper); color: var(--ink); padding: 72u 64u 80u; background-image: repeating-linear-gradient(transparent 0 31px, rgba(10,15,27,.05) 31px 32px); }
+.paper__inner { display: grid; grid-template-columns: 4fr 7fr; gap: 56u; align-items: start; }
+.paper h2, .paper h2 .mt__base { color: var(--ink); }
+.paper h2 em { color: #b8862b; }
+.paper__h2 { position: sticky; top: calc(var(--header-h) + 24u); }
+.faq { border-top: 1px solid rgba(10,15,27,.15); }
+.faq:last-child { border-bottom: 1px solid rgba(10,15,27,.15); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20u; padding: 22u 0; min-height: 44px; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq__q { font-family: var(--f-display); font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; font-size: var(--t-h3); line-height: 1.1; letter-spacing: -.01em; }
+.faq__plus { flex: none; font-size: 32u; line-height: 1; font-family: var(--f-mono); transition: transform .35s var(--ease-out); }
+.faq.is-open .faq__plus { transform: rotate(45deg); }
+.faq__a { overflow: hidden; }
+.faq__a p { padding: 0 48u 24u 0; max-width: 60ch; font-size: max(15px, var(--t-body)); }
+.faq__link { text-decoration: underline; text-underline-offset: 3px; color: #8a5f10; font-weight: 560; }
+.tape { position: absolute; width: 120u; height: 120u; pointer-events: none; display: grid; place-items: center; }
+.tape::before { content: ''; position: absolute; width: 96u; height: 22u; background: rgba(86,198,181,.6); top: -8u; left: 50%; margin-left: -48u; transform: rotate(-4deg); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.tape--l { left: -20u; top: -40u; transform: rotate(-10deg); }
+@media (max-width: 1199px) { .asked { padding-left: var(--pad-left); } .paper__inner { grid-template-columns: 1fr; gap: 28u; } .paper__h2 { position: static; } .paper { padding: 56u 40u 64u; } }
+@media (max-width: 767px) {
+  .asked { padding: 56px 12px; }
+  .paper { padding: 44px 20px 52px; }
+  .faq summary { padding: 16px 0; }
+  .faq__plus { font-size: 26px; } .faq__a p { padding-right: 8px; }
+  .tape { width: 80px; height: 80px; } .tape .sticker { width: 64px !important; height: 64px !important; }
+}

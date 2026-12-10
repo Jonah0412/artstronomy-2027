@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTStronomy 2026 Design Review</title>
+<meta name="claude:search" content="A design review document for redesigning the ARTStronomy 2026 exhibition homepage as a scroll journey with a mascot. It lists source conflicts, a content-preservation map, reference decisions, a five-beat desktop and mobile storyboard, an asset table and proposed AI video shots with credit quotes. Reads like a studio design brief or creative review deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one long review page. A narrow reading column for prose, full-width scrolling tables,
+   and paired desktop/mobile storyboard frames drawn from the brand palette. */
+:root {
+  --bg: #fffef6;
+  --panel: #f3f1e3;
+  --ink: #161f30;
+  --muted: #4b5568;
+  --line: rgba(22, 31, 48, .16);
+  --blue: #2a5fcf;
+  --teal: #17806f;
+  --gold: #ffd400;
+  --gold-ink: #161f30;
+  --warn-bg: #fff1b8;
+  --font-display: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* sketch constants: these depict the site itself, so they do not change with the theme */
+  --sk-navy: #161f30;
+  --sk-deep: #0e1522;
+  --sk-moon: #fffef6;
+  --sk-blue: #3e7bef;
+  --sk-teal: #56c6b5;
+  --sk-gold: #ffd400;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161f30; --panel: #1d2940; --ink: #fffef6; --muted: #b6bfce; --line: rgba(255, 254, 246, .18);
+    --blue: #8fb0f7; --teal: #56c6b5; --warn-bg: #4a4210; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161f30; --panel: #1d2940; --ink: #fffef6; --muted: #b6bfce; --line: rgba(255, 254, 246, .18);
+  --blue: #8fb0f7; --teal: #56c6b5; --warn-bg: #4a4210; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin: 0 0 8px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+.lead { font-size: 1.1rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font-size: 14px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.chip b { font-weight: 600; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 4px 18px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; }
+nav.toc a { white-space: nowrap; font-size: 14px; color: var(--ink); text-decoration: none; padding: 6px 0; min-height: 32px; }
+nav.toc a:hover { color: var(--blue); text-decoration: underline; }
+section { padding: 44px 0 8px; scroll-margin-top: 48px; }
+.num { color: var(--teal); font-weight: 600; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.callout { background: var(--panel); border-left: 4px solid var(--gold); padding: 14px 16px; border-radius: 6px; margin: 14px 0; max-width: 78ch; }
+.callout.warn { background: var(--warn-bg); }
+.callout p:last-child { margin-bottom: 0; }
+ol.decisions { padding-left: 22px; max-width: 78ch; }
+ol.decisions li { margin-bottom: 12px; }
+ol.decisions li::marker { color: var(--teal); font-weight: 600; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin: 14px 0 20px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--panel); font-weight: 600; position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td code, p code, li code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 1px 8px; border-radius: 4px; white-space: nowrap; }
+.tag.keep { background: rgba(23, 128, 111, .16); color: var(--teal); }
+.tag.prep { background: rgba(42, 95, 207, .14); color: var(--blue); }
+.tag.gen { background: var(--gold); color: var(--gold-ink); }
+.tag.miss { background: rgba(200, 60, 60, .16); color: #b3362f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.miss { color: #ff9a92; } }
+:root[data-theme="dark"] .tag.miss { color: #ff9a92; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 14px 0 20px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: var(--panel); }
+.card p { font-size: 15px; }
+.card .ref { font-size: 14px; color: var(--muted); }
+.beat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+.beat:first-of-type { border-top: 0; }
+.beat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.beat-head .range { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.frames { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, .8fr); gap: 16px; align-items: start; }
+@media (max-width: 720px) { .frames { grid-template-columns: minmax(0, 1fr); } .frames figure.m { max-width: 240px; } }
+figure { margin: 0; }
+figure svg { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--sk-navy); }
+section > h4 { font-size: 15px; margin: 20px 0 6px; }
+figure video { display: block; border-radius: 8px; background: #000; margin-top: 10px; }
+figure { margin-bottom: 18px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.beat-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 24px; font-size: 15px; }
+.beat-notes h4 { margin: 0 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); }
+.beat-notes ul { margin: 0; padding-left: 18px; }
+.beat-notes li { margin-bottom: 4px; }
+.shot { border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin: 16px 0; background: var(--panel); }
+.shot dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 0; font-size: 15px; }
+.shot dt { font-weight: 600; color: var(--muted); }
+.shot dd { margin: 0; }
+@media (max-width: 640px) { .shot dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .shot dt { margin-top: 8px; } }
+.prompt { font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; line-height: 1.55; }
+.sched { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 14px 0; }
+.sched .scroll { margin: 0; }
+.sched table { min-width: 0; }
+.sched caption { text-align: left; font-weight: 600; padding: 10px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.sched td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); width: 1%; }
+footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 40px; }
+a { color: var(--blue); }
+a:focus-visible, nav.toc a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+svg text { font-family: var(--font-display); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- Shared sketch symbols. Hoshi is a placeholder silhouette, not official artwork. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gHoshi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7cf0"/><stop offset=".55" stop-color="#e58fc2"/><stop offset="1" stop-color="#56c6b5"/></linearGradient>
+    <linearGradient id="gMoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a56"/><stop offset="1" stop-color="#121a2a"/></linearGradient>
+    <filter id="fBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <symbol id="hoshi" viewBox="0 0 40 40">
+      <path d="M20 3 L25.3 13.7 L37.1 15.4 L28.6 23.8 L30.6 35.6 L20 30 L9.4 35.6 L11.4 23.8 L2.9 15.4 L14.7 13.7 Z" fill="url(#gHoshi)" stroke="url(#gHoshi)" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="17" cy="9" rx="9" ry="4" fill="#d6372f" transform="rotate(-14 17 9)"/>
+      <circle cx="26" cy="6" r="1.6" fill="#d6372f"/>
+    </symbol>
+    <symbol id="p-brand" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="14" ry="4.5" fill="none" stroke="#ffd400" stroke-width="1.4" transform="rotate(-18 15 15)"/><circle cx="15" cy="15" r="8" fill="#3e7bef"/><path d="M7.5 17 A8 8 0 0 0 22 19 L21 21 A8 8 0 0 1 8 19Z" fill="#fffef6" opacity="0"/><ellipse cx="15" cy="15" rx="14" ry="4.5" fill="none" stroke="#ffd400" stroke-width="1.4" transform="rotate(-18 15 15)" stroke-dasharray="14 40" stroke-dashoffset="-20"/></symbol>
+    <symbol id="p-ads" viewBox="0 0 30 30"><circle cx="15" cy="15" r="9" fill="#56c6b5"/><path d="M15 6 A9 9 0 1 0 24 15 A7 7 0 0 1 15 6Z" fill="#0e1522" opacity=".55"/><path d="M25 3 L26.2 6.8 L30 8 L26.2 9.2 L25 13 L23.8 9.2 L20 8 L23.8 6.8Z" fill="#ffd400"/></symbol>
+    <symbol id="p-pub" viewBox="0 0 30 30"><clipPath id="cPub"><circle cx="15" cy="15" r="9"/></clipPath><circle cx="15" cy="15" r="9" fill="#a7c2f5"/><g clip-path="url(#cPub)"><rect x="5" y="10" width="20" height="2.2" fill="#3e7bef"/><rect x="5" y="14.5" width="20" height="2.2" fill="#3e7bef"/><rect x="5" y="19" width="20" height="2.2" fill="#3e7bef"/></g></symbol>
+    <symbol id="p-web" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="none" stroke="#56c6b5" stroke-width="1" stroke-dasharray="1.5 2.5"/><circle cx="15" cy="15" r="8" fill="#1f6f9f"/><circle cx="15" cy="1.5" r="1.8" fill="#ffd400"/><circle cx="27" cy="21" r="1.8" fill="#56c6b5"/><circle cx="5" cy="22" r="1.8" fill="#fffef6"/><path d="M8 15 H22 M15 8 V22" stroke="#56c6b5" stroke-width=".8" opacity=".7"/></symbol>
+    <symbol id="p-anim" viewBox="0 0 30 30"><circle cx="13" cy="17" r="8" fill="#e58fc2"/><path d="M3 9 Q12 -1 25 6" fill="none" stroke="#fffef6" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/><circle cx="25" cy="6" r="2.6" fill="#fffef6"/></symbol>
+    <g id="stars" fill="#fffef6"><circle cx="20" cy="22" r=".6" opacity=".7"/><circle cx="64" cy="14" r=".5" opacity=".5"/><circle cx="102" cy="34" r=".7" opacity=".7"/><circle cx="140" cy="18" r=".5" opacity=".5"/><circle cx="188" cy="30" r=".6" opacity=".6"/><circle cx="236" cy="16" r=".7" opacity=".7"/><circle cx="300" cy="28" r=".5" opacity=".5"/><circle cx="84" cy="58" r=".5" opacity=".5"/><circle cx="170" cy="62" r=".5" opacity=".4"/><circle cx="308" cy="74" r=".6" opacity=".6"/></g>
+    <symbol id="pack" viewBox="0 0 40 64">
+      <rect x="1" y="2" width="38" height="60" rx="2.5" fill="currentColor"/>
+      <path d="M8 62 L21 2 H29 L16 62Z" fill="#fffef6" opacity=".14"/>
+      <path d="M1 5 H39" stroke="#fffef6" stroke-width="3.4" stroke-dasharray="1.1 1.1" opacity=".55"/>
+      <path d="M1 59 H39" stroke="#fffef6" stroke-width="3.4" stroke-dasharray="1.1 1.1" opacity=".55"/>
+      <use href="#hoshi" x="13" y="40" width="14" height="14"/>
+    </symbol>
+    <symbol id="spark" viewBox="-5 -5 10 10"><path d="M0 -4.5 L1.1 -1.1 L4.5 0 L1.1 1.1 L0 4.5 L-1.1 1.1 L-4.5 0 L-1.1 -1.1Z" fill="#ffd400"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Design review · for approval</p>
+    <h1>ARTStronomy 2026: Hoshi’s journey through the creative universe</h1>
+    <p class="lead">Homepage redesign review for the 18–20 December 2026 exhibition. Status on 10 December: all five beats are built in a local, unpublished branch with a working preview, and the project directors’ ten comments have been applied or logged. The page is one pinned film, like Pear. Home, About and Orbits have now been corrected to follow one object, the gold planet; Creators, Day Event and Details are still on the earlier crossfade and wait for your verdict on the method. Three Higgsfield assets were generated with your approval. Nothing is deployed, pushed or committed. The “Build status” section below says what exists and what is rough.</p>
+    <div class="chips">
+      <span class="chip"><b>Repo:</b> main @ f8a39df, 8 Nov 2026</span>
+      <span class="chip"><b>Live bundle:</b> index-D6ALnskK.js</span>
+      <span class="chip"><b>Credits spent:</b> about 11.5 of 982.75</span>
+      <span class="chip"><b>Roster check:</b> 22 creators, 18 + 4</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#decisions">Decisions</a><a href="#sources">Sources</a><a href="#map">Content map</a><a href="#refs">References</a><a href="#story">Storyboard</a><a href="#assets">Assets</a><a href="#shots">Higgsfield shots</a><a href="#directors">Director comments</a><a href="#built">Build status</a><a href="#first">First prototype</a><a href="#notdone">Not done</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="decisions">
+  <h2><span class="num">0</span>Decisions I need from you</h2>
+  <p>The source differs from the brief in several places. These are the answers that change what I build or generate. Defaults are what I will do if you simply approve the storyboard.</p>
+  <div class="callout">
+    <p><strong>Your answers, as I applied them (10 Dec).</strong></p>
+    <ol>
+      <li>Scene 2 footage was not generated, so a new dust clip was made with the cheaper MiniMax model. Done, see “Higgsfield shots”.</li>
+      <li>Use the new design, not the old one. Hoshi stays the official 3D model (rear view from the live model), not AI-drawn.</li>
+      <li>You were unsure about the gold planet, so Web Design (12 of 22 creators) is gold. Changing it is a one-line change.</li>
+      <li>Day Event is three days, 18–20 December, as three card packs using your schedule images. The old three events are removed.</li>
+      <li>Venue line reads “GMBB · Level 5, Kuala Lumpur” in the Day Event heading and the ending.</li>
+      <li>The quiz stays removed.</li>
+      <li>Projection wall: undecided, left out. Creator cards stay.</li>
+      <li>Spelling stays as written on your posters, including “Astrophotohraphy”.</li>
+      <li>Generating H1, H2 and H3 was approved, about 11.5 credits for one try of each.</li>
+      <li>You asked for the whole page to work like Pear, and for the Day Event to work like the Pokémon TCG Pocket pack-opening short you linked. Both are built, see below.</li>
+    </ol>
+  </div>
+  <ol class="decisions">
+    <li><strong>Scene 2 “The Journey Begins” footage.</strong> It is not in the repository. Your Higgsfield library has at least 24 completed videos (newest 8 Nov 2026, from Kling 3.0, Seedance 2.0 and MiniMax) but the listing shows no titles or prompts, so I cannot tell which one, if any, is Scene 2. <em>Resolved: not generated, so a new clip was made.</em> </li>
+    <li><strong>Hoshi from the live 3D model, not from AI video.</strong> The homepage already runs Hoshi as a Three.js model (<code>mascot-3d-web.glb</code>) with a working wave. I propose the rear view, the launch and the exit are all that model, moved by GSAP, so Hoshi stays exactly on-model. Higgsfield only made background plates and dust. <em>Resolved: yes, official model.</em></li>
+    <li><strong>Which planet is the gold destination?</strong> The opening’s brightest distant light must become one planet. I propose <em>Web Design</em> because it holds 12 of 22 creators. The other planets stay equal in size so Publishing and Advertising (1 creator each) are not made to look minor. <em>Resolved as built: Web Design is gold; all five planets are equal in size.</em></li>
+    <li><strong>Programme fields.</strong> Resolved. You supplied the three-day schedule. Map, transport, accessibility and language content are still not supplied, and I will not invent them.</li>
+    <li><strong>City line.</strong> The homepage says “GMBB · Level 5” with no city. “Kuala Lumpur” appears only in spaceship-side data (<code>src/observatory/content.js</code>), and the About copy says UTAR Sungai Long. <em>Resolved: you asked for it, so Kuala Lumpur is now on the homepage.</em></li>
+    <li><strong>Find Your Creative Constellation.</strong> It was removed in commit <code>bfc66df</code> and is absent from the live site. The code is dormant in <code>src/constellation/</code>. <em>Resolved: stays removed.</em></li>
+    <li><strong>Work on the projection wall.</strong> Undecided, so it is left out. Creator cards stay as they are today. <em>Still open.</em></li>
+  </ol>
+</section>
+
+<section id="sources">
+  <h2><span class="num">1</span>Source comparison</h2>
+  <p>I read the official repository at its latest commit and the live site’s HTML, JavaScript and CSS. <strong>No source ZIP was attached to this conversation.</strong> The only ZIP in the repo is <code>ARTStronomy-Sticker-08-Upload.zip</code>, six AR sticker files that do not touch the homepage.</p>
+
+  <h3>Repo against live site</h3>
+  <p>I compared every homepage string and feature in <code>src/App.jsx</code> against the live bundle. They match: the same headings, events, buttons and the removed quiz. This is a string-level check, not a byte match. This Mac has no Node or npm on its path, so I could not rebuild and compare file hashes. The repo’s <code>site/</code> folder is an old snapshot with dozens of stale bundles, and I ignored it.</p>
+
+  <h3>Where the brief and the source differ</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Brief says</th><th>Source shows</th><th>My handling</th></tr></thead>
+    <tbody>
+      <tr><td>Five discipline planets</td><td>Two departments (Graphic Design &amp; Multimedia 18, Digital Animation 4). Creator filter has 9 chips: All, Animation, Web Design, Branding, Publishing, Advertising, Mix Media, 3D Animation, 2D Animation. “Animation” is 2D + 3D + Mix Media. “Motion Graphic” is listed in the department text but no creator carries it.</td><td>Five planets use the five-orbit mapping already in the code (<code>creatorsForOrbit</code>): Branding 4, Advertising 1, Publishing 1, Web Design 12, Animation 4. Totals 22.</td></tr>
+      <tr><td>Quiz, if present</td><td>Removed in <code>bfc66df</code>. Absent live.</td><td>Not reinstated.</td></tr>
+      <tr><td>Entry points to spaceship, Virtual Gallery and website</td><td>Homepage has only “Enter spaceship” and “Return to spaceship”. The gallery code exists but has no homepage control. The brief’s “Orbital Art Museum” string does not appear in the live bundle.</td><td>Keep the two ship buttons. Scrolling is the entry to the website. Virtual Gallery stays inside the ship.</td></tr>
+      <tr><td>Programme entries with subtitle, day, time</td><td>The old section had three entries with only a category label. You have now supplied a real schedule for three days (Day 1 Fri 18, Day 2 Sat 19, Day 3 Sun 20).</td><td>Day Event becomes three card packs, one per day (Beat 4). The old three names are an open question.</td></tr>
+      <tr><td>Plan your visit, map links, transport, accessibility, language summaries, contact fields</td><td>None exist. Visit block has date, time, venue and an Instagram button. Contact is Instagram only.</td><td>Keep what exists. New fields are <code>[TODO]</code> slots only.</td></tr>
+      <tr><td>Existing [TODO: …] placeholders</td><td>None found in <code>src/</code> or the cosmic data.</td><td>Nothing to preserve.</td></tr>
+      <tr><td>Approved portraits, captions, credits, portfolio links, pausable artwork strip</td><td>No portraits or links. Artwork strip is scroll-driven, not autoplay, and has no credits.</td><td>No pause control needed. Strip goes static under reduced motion.</td></tr>
+      <tr><td>Exhibition: 18–20 December 2026, 11 AM–8 PM, GMBB Level 5, Kuala Lumpur</td><td>Dates, hours and venue match. City differs (see decision 5).</td><td>Flagged, not edited.</td></tr>
+      <tr><td>Poppins, navy/blue/teal/gold/off-white</td><td>Matches: Poppins self-hosted, <code>#161f30 #3e7bef #56c6b5 #ffd400 #fffef6</code>.</td><td>Reuse as tokens.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout">
+    <p><strong>Roster, read from <code>creators.js</code>, not memory.</strong> 22 creators: Web Design 12, Branding 4, Advertising 1, Publishing 1, 3D Animation 2, 2D Animation 1, Mix Media 1. Graphic Design &amp; Multimedia is 12 + 4 + 1 + 1 = 18 and Digital Animation is 2 + 1 + 1 = 4. Both match the homepage copy. <code>src/cosmic/creators.js</code> and <code>public/cosmic/creators.js</code> are identical.</p>
+  </div>
+
+  <h3>Findings that shape the design</h3>
+  <ul>
+    <li>The hero Hoshi is a live 3D model with drag-rotate, pointer parallax and a wave built from a morph target on one arm. A rear view needs no new artwork. I still have to confirm the wave reads from behind.</li>
+    <li>Your calendar poster shows the official Hoshi front view: rainbow gradient star, red beret with a constellation of small stars and a stalk, red scarf and a palette on one side. From behind, the beret stalk, its tilt and the constellation are the cues that make him read as Hoshi, so the prototype must check those.</li>
+    <li>The model has one morph target and no skeleton. “Hoshi leans forward and launches” will be a rigid tilt and move, not limb animation.</li>
+    <li>The header already adapts its colour to the section behind it (<code>useNavigationContrast</code>), has a MENU button and numbered items. I keep it.</li>
+    <li>GSAP ScrollTrigger is already installed and used in <code>src/motion/</code> for the spaceship and gallery, not the homepage. The homepage uses IntersectionObserver reveals and sticky stacked event cards.</li>
+    <li>An opening loader exists: about 3.5 s of timeline, 8 s watchdog, shown once per session and skipped when the URL has a hash other than <code>#top</code>. That already meets “short loader” and “deep links work”.</li>
+    <li>Asset paths in the code are root-absolute (<code>/assets/…</code>). The README says the Pages build rewrites them for <code>/artstronomy-2026/</code>. I have not yet verified that script, so new assets must go through it and be checked in the production build.</li>
+  </ul>
+</section>
+
+<section id="map">
+  <h2><span class="num">2</span>Content-preservation map</h2>
+  <p>Text is quoted from <code>App.jsx</code>. “Beat” refers to the storyboard in section 4. Internal beat names are never published as headings.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Current section</th><th>Exact existing content</th><th>Proposed location</th><th>Interaction to preserve</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Header / menu</strong><br>StaggeredMenu</td><td>Wordmark left, MENU button. Items 01 Home, 02 About, 03 Disciplines, 04 Creators, 05 Day Event, 06 Contact. Social: “Instagram · @artstronomy_2026”.</td><td>Persistent header all the way down, plus a small left-edge chapter tag that uses these same six names and numbers.</td><td>Open and close, click-away, anchors <code>#top #about #disciplines #creators #day-events #visit</code>, contrast switching, keyboard focus.</td></tr>
+      <tr><td><strong>Opening loader</strong></td><td>Kinetic title intro.</td><td>Unchanged, ahead of Beat 1.</td><td>Once per session. Skipped for deep links.</td></tr>
+      <tr><td><strong>Hero</strong> <code>#top</code></td><td>UTAR and FCI logos above the wordmark. Wordmark as the h1. “Swipe Hoshi to rotate 360°”. “22 final-year creators bringing branding, advertising, publishing, web design, and animation into one expanding universe.” Buttons “Wave hello” and “Enter spaceship”.</td><td>Beat 1. Logos and wordmark top-left, Hoshi right of centre, buttons bottom-left.</td><td><code>wave()</code> on the model. Enter spaceship runs the existing portal journey. Drag to rotate stays; vertical swipe must stay native scroll.</td></tr>
+      <tr><td><strong>Artwork strip</strong><br>Marquee</td><td>Two rows of six images: Hoshi poster, three event artworks, two project images. Decorative, empty alt text.</td><td>Thin band between Creators and Day Event, as a visual hand-off into the programme.</td><td>Scroll-driven drift. Static under reduced motion.</td></tr>
+      <tr><td><strong>About</strong> <code>#about</code></td><td>“A star is born” · “22 creative worlds collide.” · “ARTStronomy is the collective final-year exhibition of arts and design students from Universiti Tunku Abdul Rahman, Sungai Long. It brings together 18 Graphic Design &amp; Multimedia students and 4 Digital Animation students under one playful creative universe.” Link “Explore the disciplines”. Poster image “Original Hoshi mascot poster”.</td><td>Beat 2: the copy resolves in the clear space Hoshi leaves. Poster sits beside it as an unchanged framed plate.</td><td>Link goes to <code>#disciplines</code>. Selectable text.</td></tr>
+      <tr><td><strong>Disciplines</strong> <code>#disciplines</code></td><td>“Two departments · one exhibition” · “Disciplines”. 01 Graphic Design &amp; Multimedia, 18 creators, “Branding · Advertising · Publishing · Web Design”. 02 Digital Animation, 4 creators, “2D Animation · 3D Animation · Mix Media · Motion Graphic”.</td><td>Beat 3: becomes the ordinary-list companion directly under the planet map, keeping the two-department grouping.</td><td>List and map stay in sync.</td></tr>
+      <tr><td><strong>Creators</strong> <code>#creators</code></td><td>“The creator constellation” · “22 minds in orbit.” Filter chips with live counts (All 22, Animation 4, Web Design 12, Branding 4, Publishing 1, Advertising 1, Mix Media 1, 3D Animation 2, 2D Animation 1). 22 names with categories. Previous and next arrows. Live-region announcements.</td><td>Beat 3: a planet selection filters these cards. No separate projection wall for now.</td><td><code>aria-pressed</code> chips, <code>aria-expanded</code> cards, arrows, names exactly from the data file.</td></tr>
+      <tr><td><strong>Day Event</strong> <code>#day-events</code></td><td>Banner “18–20 December 2026 · 11 AM–8 PM daily · GMBB Level 5” and “Day Event”. Old entries: 01 Welcome Session <em>Opening Orbit</em>, 02 Creator Programme <em>Meet the Makers</em>, 03 Screening &amp; Showcase <em>Animation Afterglow</em>, each with description, artwork and “View details”. <strong>New:</strong> your schedule for Day 1, 2 and 3.</td><td>Beat 4: three card packs, each opening to its day’s schedule. Banner kept, with Kuala Lumpur added.</td><td>Detail dialog (Escape, backdrop click, focus on Close) if the old entries stay. Pack buttons get <code>aria-expanded</code> and keyboard support.</td></tr>
+      <tr><td><strong>Visit</strong> <code>#visit</code></td><td>“Exhibition details” · “Come meet our universe.” Day Event 18–20 December 2026. Time 11:00 AM–8:00 PM · Daily. Venue GMBB · Level 5. “Meet all 22 final-year creators and explore graphic design, multimedia, and animation work across three exhibition days.” Button “Follow exhibition updates” to Instagram. Second Hoshi model.</td><td>Beat 5, in normal flow, never inside a 3D scene. Venue line becomes “GMBB · Level 5, Kuala Lumpur”.</td><td>External Instagram link. Deferred model load.</td></tr>
+      <tr><td><strong>Ship return</strong></td><td>“Ready for another journey?” · “Return to spaceship”.</td><td>Beat 5, above the footer.</td><td>Same journey portal.</td></tr>
+      <tr><td><strong>Footer</strong></td><td>“ARTStronomy” and “@artstronomy_2026”.</td><td>Beat 5, with the orbital line as a quiet detail.</td><td>External link.</td></tr>
+      <tr><td><strong>Spaceship, AR Poster, Radio Scanner, Virtual Gallery</strong></td><td>Routes include <code>/ar-poster/index.html?embedded=1</code>, <code>/radio-scanner/</code> and <code>/cosmic/</code>.</td><td>Untouched. Only the way in from the homepage changes.</td><td>Existing controls and return journeys, per your scope boundary.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="refs">
+  <h2><span class="num">3</span>Reference decisions</h2>
+  <p>I opened each reference in the browser at desktop size only (an 800 × 600 pane). I have not looked at them on mobile. I take design decisions only, never assets, text or code.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Pear · whole-page structure</h3>
+      <p class="ref">pear.no, viewed live</p>
+      <p><strong>Decision:</strong> a tiny label fixed at the left edge (“THE MODEL”) names the current chapter, on a hairline frame with small crosshair marks, while one macro image stays pinned and scales as you scroll.</p>
+      <p><strong>Goes here:</strong> a left-edge chapter tag from Home to Contact, using the six existing menu names and numbers, with a hairline frame and orbit-line crosshairs echoing the opening orbital line.</p>
+      <p><strong>Visitor gains:</strong> always knows where they are, and each label links straight to Day Event or Contact without finishing the story.</p>
+    </article>
+    <article class="card">
+      <h3>Switched On · discipline selection</h3>
+      <p class="ref">lab.patricia-zart.de demo, viewed live</p>
+      <p><strong>Decision:</strong> one lit object holds the frame and every change of state is expressed as light, with a running percentage that tracks it. I could scroll the demo but did not read its source or test click interactions, so I describe only what I saw.</p>
+      <p><strong>Goes here:</strong> selecting a planet switches it on: rim light and a gold ring appear, the other four fall to about a quarter brightness, and the creator count reads as a live number. No flight to another scene.</p>
+      <p><strong>Visitor gains:</strong> selection feels immediate. It does not rely on colour, because the lit planet also gains a ring and the others lose luminance and keep their silhouettes.</p>
+    </article>
+    <article class="card">
+      <h3>Atlas Motion · object and sequence</h3>
+      <p class="ref">atlasmotion.com, viewed live</p>
+      <p><strong>Decision:</strong> one object sits dead centre on a hairline grid with small label tabs sliding around it, and the lower sections use numbered steps. Its letters are doubled in the page text (“P P R R O O”), which would hurt copy-paste and screen readers. I will not copy that.</p>
+      <p><strong>Goes here:</strong> the selected planet fills about 60% of the frame height with the other four as small nodes on a hairline arc. The three programme entries use the same numbered index.</p>
+      <p><strong>Visitor gains:</strong> one thing to look at at a time, and programme order readable at a glance.</p>
+    </article>
+  </div>
+</section>
+
+<section id="story">
+  <h2><span class="num">4</span>Storyboard</h2>
+  <p>Five beats, each shown at desktop (16:9) and mobile (portrait). These are layout sketches, not art. The star is a placeholder silhouette; the real Hoshi comes from the official model. Planets differ by silhouette (ring, crescent, bands, dotted orbit, trailing moon) as well as colour.</p>
+
+  <h3>Opening timing, desktop prototype target</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Progress</th><th>What the visitor sees</th><th>Layers and motion</th><th>Fallback</th></tr></thead>
+    <tbody>
+      <tr><td>0.00–0.18</td><td>Hoshi on the moon. Wordmark, logos, buttons, date chip visible.</td><td>Static plate, live model idle. Controls fully usable. No auto-play.</td><td>Same, with a still of the model.</td></tr>
+      <tr><td>0.18–0.38</td><td>Camera lowers to the ridge. Hoshi leans and pushes off.</td><td>Ridge foreground moves fastest, horizon barely moves. Model tilts and rises (rigid transform).</td><td>Crossfade between two approved stills.</td></tr>
+      <tr><td>0.38–0.62</td><td>One dust bank passes. About copy resolves over clear navy.</td><td>Dust layer blended over the stage. Copy sits in the left third, which stays calm.</td><td>Three dust sprites with CSS parallax.</td></tr>
+      <tr><td>0.62–0.84</td><td>Five points resolve into planets. One focal planet.</td><td>Code-drawn planets ease in from the gold distant light. The brightest point becomes the same planet.</td><td>Planets already in place.</td></tr>
+      <tr><td>0.84–1.00</td><td>Orbit map settles. Planet controls become live. Stage releases into Creators.</td><td>Pin ends with the map already at its final scale, so there is no jump.</td><td>Normal scroll order.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Desktop pin: start at 280vh, tune by feel. Mobile: 150vh or less using sticky positioning, portrait stills only, no video. One GSAP timeline, native wheel, trackpad and touch scrolling, and scrolling back reverses it.</p>
+
+  <!-- BEAT 1 -->
+  <article class="beat">
+    <div class="beat-head"><h3><span class="num">01</span>The lookout (internal name)</h3><span class="range">Progress 0.00–0.18 · Hero, <code>#top</code></span></div>
+    <div class="frames">
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Desktop sketch of the opening frame: logos and wordmark at top left, Hoshi seen from behind on a moon right of centre, a gold planet far upper right, buttons bottom left.">
+          <rect width="320" height="180" fill="#161f30"/><use href="#stars"/>
+          <text x="10" y="13" font-size="6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <text x="196" y="12.5" font-size="5" fill="#ffd400">18–20 DEC 2026 · GMBB L5</text>
+          <rect x="278" y="5" width="32" height="11" rx="5.5" fill="none" stroke="#fffef6" stroke-width=".7"/><text x="294" y="12.6" font-size="4.6" fill="#fffef6" text-anchor="middle">MENU</text>
+          <rect x="12" y="28" width="16" height="8" fill="#fffef6" opacity=".55"/><rect x="32" y="26" width="9" height="12" fill="#fffef6" opacity=".55"/>
+          <text x="12" y="62" font-size="22" fill="#fffef6" font-weight="300">ARTStronomy</text>
+          <rect x="12" y="72" width="92" height="2.4" rx="1.2" fill="#fffef6" opacity=".45"/><rect x="12" y="78" width="76" height="2.4" rx="1.2" fill="#fffef6" opacity=".45"/><rect x="12" y="84" width="84" height="2.4" rx="1.2" fill="#fffef6" opacity=".45"/>
+          <text x="12" y="108" font-size="4.4" fill="#56c6b5">01 — HOME</text><line x1="38" y1="106.6" x2="52" y2="106.6" stroke="#56c6b5" stroke-width=".5"/>
+          <circle cx="262" cy="48" r="14" fill="#ffd400" opacity=".16"/><circle cx="262" cy="48" r="5" fill="#ffd400"/>
+          <circle cx="240" cy="38" r="1.5" fill="#56c6b5" opacity=".7"/><circle cx="284" cy="62" r="1.5" fill="#56c6b5" opacity=".7"/><circle cx="226" cy="64" r="1.4" fill="#3e7bef" opacity=".8"/><circle cx="298" cy="36" r="1.4" fill="#3e7bef" opacity=".8"/>
+          <path d="M0 150 Q160 118 320 150 L320 180 L0 180Z" fill="url(#gMoon)"/><path d="M0 150 Q160 118 320 150" fill="none" stroke="#56c6b5" stroke-width=".9"/>
+          <use href="#hoshi" x="185" y="97" width="40" height="40"/>
+          <path d="M196 180 L228 169 L268 173 L320 160 L320 180Z" fill="#0e1522"/>
+          <rect x="12" y="128" width="58" height="14" rx="7" fill="#ffd400"/><text x="41" y="137" font-size="5" fill="#161f30" text-anchor="middle" font-weight="600">Enter spaceship</text>
+          <rect x="76" y="128" width="44" height="14" rx="7" fill="none" stroke="#fffef6" stroke-width=".7"/><text x="98" y="137" font-size="5" fill="#fffef6" text-anchor="middle">Wave hello</text>
+        </svg>
+        <figcaption>Desktop. Hoshi right of centre, quiet left side, ridge overlapping the bottom edge, nothing over the lettering.</figcaption>
+      </figure>
+      <figure class="m">
+        <svg viewBox="0 0 90 180" role="img" aria-label="Mobile sketch of the opening frame: wordmark at top, a gold planet upper right, Hoshi seen from behind on a moon, two stacked buttons at the bottom.">
+          <rect width="90" height="180" fill="#161f30"/>
+          <text x="5" y="10" font-size="4.6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="66" y="3.5" width="20" height="9" rx="4.5" fill="none" stroke="#fffef6" stroke-width=".6"/><text x="76" y="9.8" font-size="3.8" fill="#fffef6" text-anchor="middle">MENU</text>
+          <rect x="5" y="18" width="13" height="6" fill="#fffef6" opacity=".55"/><rect x="21" y="16.5" width="7" height="9" fill="#fffef6" opacity=".55"/>
+          <text x="5" y="44" font-size="11.4" fill="#fffef6" font-weight="300">ARTStronomy</text>
+          <text x="5" y="54" font-size="3.6" fill="#ffd400">18–20 DEC 2026 · GMBB L5</text>
+          <circle cx="68" cy="72" r="9" fill="#ffd400" opacity=".16"/><circle cx="68" cy="72" r="3.4" fill="#ffd400"/>
+          <circle cx="54" cy="66" r="1.1" fill="#56c6b5" opacity=".7"/><circle cx="80" cy="84" r="1.1" fill="#3e7bef" opacity=".8"/>
+          <path d="M0 142 Q45 120 90 142 L90 180 L0 180Z" fill="url(#gMoon)"/><path d="M0 142 Q45 120 90 142" fill="none" stroke="#56c6b5" stroke-width=".7"/>
+          <use href="#hoshi" x="24" y="92" width="38" height="38"/>
+          <rect x="5" y="148" width="80" height="13" rx="6.5" fill="#ffd400"/><text x="45" y="156.4" font-size="4.6" fill="#161f30" text-anchor="middle" font-weight="600">Enter spaceship</text>
+          <rect x="5" y="164" width="80" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".6"/><text x="45" y="172" font-size="4.6" fill="#fffef6" text-anchor="middle">Wave hello</text>
+        </svg>
+        <figcaption>Mobile. Its own portrait composition, not a crop. Buttons at least 44px tall.</figcaption>
+      </figure>
+    </div>
+    <div class="beat-notes">
+      <div><h4>Answers the three questions</h4><ul><li>What: wordmark, UTAR and FCI logos, the existing one-line summary.</li><li>Explore: Enter spaceship, and five faint points hint at the planets.</li><li>Practical: the existing date line “18–20 December 2026 · GMBB Level 5” as a header chip, plus the DAY EVENT chapter link.</li></ul></div>
+      <div><h4>Layers</h4><ul><li>Plate: moon, horizon, planetary system (Higgsfield still, or code gradients).</li><li>Subject: live Hoshi model, rotated to the rear.</li><li>Atmosphere: fine star dust. All text is live HTML.</li></ul></div>
+      <div><h4>Wave hello</h4><ul><li>Calls the existing <code>wave()</code> on the live model, so the response is visible. To confirm from behind in the prototype.</li><li>If the arm reads badly from behind, Hoshi turns a quarter-turn to wave, then back.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- BEAT 2 -->
+  <article class="beat">
+    <div class="beat-head"><h3><span class="num">02</span>The launch (internal name)</h3><span class="range">Progress 0.18–0.62 · About, <code>#about</code></span></div>
+    <div class="frames">
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Desktop sketch of the launch: Hoshi tilted forward and rising, the moon small at bottom left, a soft dust cloud passing in the foreground, about copy at left on clear navy.">
+          <rect width="320" height="180" fill="#161f30"/><use href="#stars"/>
+          <text x="10" y="13" font-size="6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="278" y="5" width="32" height="11" rx="5.5" fill="none" stroke="#fffef6" stroke-width=".7"/><text x="294" y="12.6" font-size="4.6" fill="#fffef6" text-anchor="middle">MENU</text>
+          <text x="14" y="52" font-size="5" fill="#ffd400" letter-spacing=".6">A STAR IS BORN</text>
+          <text x="14" y="72" font-size="15" fill="#fffef6" font-weight="600">22 creative</text><text x="14" y="89" font-size="15" fill="#fffef6" font-weight="600">worlds collide.</text>
+          <rect x="14" y="100" width="104" height="2.4" rx="1.2" fill="#fffef6" opacity=".5"/><rect x="14" y="106" width="96" height="2.4" rx="1.2" fill="#fffef6" opacity=".5"/><rect x="14" y="112" width="100" height="2.4" rx="1.2" fill="#fffef6" opacity=".5"/>
+          <text x="14" y="130" font-size="4.4" fill="#56c6b5">02 — ABOUT</text>
+          <path d="M0 172 Q60 156 124 174 L124 180 L0 180Z" fill="#1a2438"/><path d="M0 172 Q60 156 124 174" fill="none" stroke="#56c6b5" stroke-width=".6"/>
+          <path d="M112 150 Q170 120 206 72" fill="none" stroke="#56c6b5" stroke-width=".8" stroke-dasharray="2 3"/>
+          <g transform="rotate(-24 222 64)"><use href="#hoshi" x="203" y="44" width="38" height="38"/></g>
+          <circle cx="282" cy="40" r="3.4" fill="#ffd400"/><circle cx="282" cy="40" r="9" fill="#ffd400" opacity=".15"/>
+          <g filter="url(#fBlur)"><ellipse cx="262" cy="142" rx="78" ry="20" fill="#fffef6" opacity=".22"/><ellipse cx="190" cy="168" rx="60" ry="12" fill="#56c6b5" opacity=".2"/><ellipse cx="300" cy="110" rx="36" ry="14" fill="#3e7bef" opacity=".25"/></g>
+        </svg>
+        <figcaption>Desktop, mid-launch. Dust crosses the right and lower area only. The copy zone stays clear.</figcaption>
+      </figure>
+      <figure class="m">
+        <svg viewBox="0 0 90 180" role="img" aria-label="Mobile sketch of the launch: about copy at top, Hoshi tilted and rising in the middle, dust cloud near the bottom.">
+          <rect width="90" height="180" fill="#161f30"/>
+          <text x="5" y="10" font-size="4.6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="66" y="3.5" width="20" height="9" rx="4.5" fill="none" stroke="#fffef6" stroke-width=".6"/>
+          <text x="5" y="30" font-size="3.8" fill="#ffd400" letter-spacing=".4">A STAR IS BORN</text>
+          <text x="5" y="44" font-size="9.4" fill="#fffef6" font-weight="600">22 creative</text><text x="5" y="55" font-size="9.4" fill="#fffef6" font-weight="600">worlds collide.</text>
+          <rect x="5" y="62" width="72" height="2" rx="1" fill="#fffef6" opacity=".5"/><rect x="5" y="67" width="66" height="2" rx="1" fill="#fffef6" opacity=".5"/><rect x="5" y="72" width="70" height="2" rx="1" fill="#fffef6" opacity=".5"/>
+          <g transform="rotate(-20 52 108)"><use href="#hoshi" x="36" y="92" width="32" height="32"/></g>
+          <path d="M0 176 Q20 168 40 178 L40 180 L0 180Z" fill="#1a2438"/>
+          <g filter="url(#fBlur)"><ellipse cx="60" cy="150" rx="40" ry="14" fill="#fffef6" opacity=".22"/><ellipse cx="22" cy="166" rx="26" ry="9" fill="#56c6b5" opacity=".2"/></g>
+        </svg>
+        <figcaption>Mobile. Copy first, then Hoshi, then dust. No video.</figcaption>
+      </figure>
+    </div>
+    <div class="beat-notes">
+      <div><h4>Content</h4><ul><li>Existing About copy, word for word, with the poster as a framed plate in the following document flow.</li><li>“Explore the disciplines” link stays.</li></ul></div>
+      <div><h4>Layers</h4><ul><li>Three depths: ridge (fast), Hoshi (mid), dust (slow, blended). Only two or three foreground objects.</li><li>Dust is the one place a Higgsfield clip adds real value.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- BEAT 3 -->
+  <article class="beat">
+    <div class="beat-head"><h3><span class="num">03</span>The creative orbits (internal name)</h3><span class="range">Progress 0.62–1.00 · Disciplines and Creators</span></div>
+    <div class="frames">
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Desktop sketch of the orbit map: five planets on an arc, Web Design lit and larger with a gold ring, others dimmed, a row of count chips beneath.">
+          <rect width="320" height="180" fill="#161f30"/><use href="#stars"/>
+          <text x="10" y="13" font-size="6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="278" y="5" width="32" height="11" rx="5.5" fill="none" stroke="#fffef6" stroke-width=".7"/><text x="294" y="12.6" font-size="4.6" fill="#fffef6" text-anchor="middle">MENU</text>
+          <text x="12" y="108" font-size="4.4" fill="#56c6b5">03 — DISCIPLINES</text>
+          <path d="M30 120 Q160 50 290 120" fill="none" stroke="#fffef6" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="1.5 2.5"/>
+          <g opacity=".3"><use href="#p-brand" x="48" y="94" width="24" height="24"/><use href="#p-ads" x="98" y="79" width="24" height="24"/><use href="#p-pub" x="148" y="74" width="24" height="24"/><use href="#p-anim" x="248" y="94" width="24" height="24"/></g>
+          <circle cx="210" cy="86" r="26" fill="#ffd400" opacity=".14"/><circle cx="210" cy="86" r="21" fill="none" stroke="#ffd400" stroke-width="1.2"/>
+          <use href="#p-web" x="190" y="66" width="40" height="40"/>
+          <g font-size="4.4" fill="#fffef6" text-anchor="middle" opacity=".7"><text x="60" y="126">Branding</text><text x="110" y="111">Advertising</text><text x="160" y="106">Publishing</text><text x="260" y="126">Animation</text></g>
+          <text x="210" y="119" font-size="5.4" fill="#ffd400" text-anchor="middle" font-weight="600">Web Design · 12</text>
+          <g font-size="4.6" text-anchor="middle">
+            <rect x="34" y="140" width="28" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".5"/><text x="48" y="148" fill="#fffef6">All 22</text>
+            <rect x="66" y="140" width="38" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".5"/><text x="85" y="148" fill="#fffef6">Branding 4</text>
+            <rect x="108" y="140" width="42" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".5"/><text x="129" y="148" fill="#fffef6">Advertising 1</text>
+            <rect x="154" y="140" width="40" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".5"/><text x="174" y="148" fill="#fffef6">Publishing 1</text>
+            <rect x="198" y="140" width="44" height="12" rx="6" fill="#ffd400"/><text x="220" y="148" fill="#161f30" font-weight="600">Web Design 12</text>
+            <rect x="246" y="140" width="40" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".5"/><text x="266" y="148" fill="#fffef6">Animation 4</text>
+          </g>
+          <text x="160" y="168" font-size="4.6" fill="#fffef6" text-anchor="middle" opacity=".7">Graphic Design &amp; Multimedia 18 · Digital Animation 4</text>
+        </svg>
+        <figcaption>Desktop, planet selected. Chips and planets are the same control, with the chips doubling as the plain list.</figcaption>
+      </figure>
+      <figure class="m">
+        <svg viewBox="0 0 90 180" role="img" aria-label="Mobile sketch of the orbit map: five planets on a shallow arc with Web Design lit, chips wrapping in two rows beneath.">
+          <rect width="90" height="180" fill="#161f30"/>
+          <text x="5" y="10" font-size="4.6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="66" y="3.5" width="20" height="9" rx="4.5" fill="none" stroke="#fffef6" stroke-width=".6"/>
+          <text x="5" y="40" font-size="3.8" fill="#56c6b5">03 — DISCIPLINES</text>
+          <path d="M5 110 Q45 70 85 110" fill="none" stroke="#fffef6" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="1.5 2"/>
+          <g opacity=".3"><use href="#p-brand" x="6" y="94" width="16" height="16"/><use href="#p-ads" x="22" y="85" width="16" height="16"/><use href="#p-pub" x="38" y="82" width="16" height="16"/><use href="#p-anim" x="70" y="96" width="16" height="16"/></g>
+          <circle cx="62" cy="94" r="12" fill="#ffd400" opacity=".14"/><circle cx="62" cy="94" r="10.5" fill="none" stroke="#ffd400" stroke-width=".9"/>
+          <use href="#p-web" x="51" y="83" width="22" height="22"/>
+          <text x="62" y="114" font-size="4.2" fill="#ffd400" text-anchor="middle" font-weight="600">Web Design · 12</text>
+          <g font-size="4" text-anchor="middle">
+            <rect x="5" y="128" width="24" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".4"/><text x="17" y="135.6" fill="#fffef6">All 22</text>
+            <rect x="32" y="128" width="26" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".4"/><text x="45" y="135.6" fill="#fffef6">Branding 4</text>
+            <rect x="61" y="128" width="24" height="12" rx="6" fill="#ffd400"/><text x="73" y="135.6" fill="#161f30" font-weight="600">Web 12</text>
+            <rect x="5" y="143" width="38" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".4"/><text x="24" y="150.6" fill="#fffef6">Advertising 1</text>
+            <rect x="46" y="143" width="38" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".4"/><text x="65" y="150.6" fill="#fffef6">Publishing 1</text>
+            <rect x="5" y="158" width="38" height="12" rx="6" fill="none" stroke="#fffef6" stroke-width=".4"/><text x="24" y="165.6" fill="#fffef6">Animation 4</text>
+          </g>
+        </svg>
+        <figcaption>Mobile. One tap selects. Chips are at least 44px tall in the build. Labels shortened here only for the sketch.</figcaption>
+      </figure>
+    </div>
+    <div class="beat-notes">
+      <div><h4>Selection</h4><ul><li>Hover or keyboard focus reveals the label. Click, Enter or one tap selects.</li><li>Selected planet lights up with a ring. The others dim but keep their shapes.</li><li>Selecting a planet scrolls to the creator cards already filtered. No second flight.</li></ul></div>
+      <div><h4>Creator cards</h4><ul><li>The existing cards, names and categories exactly from the data file, with previous and next arrows.</li><li>No projection wall yet. It can return when real student work is supplied.</li></ul></div>
+      <div><h4>Handoff</h4><ul><li>The gold distant light from Beat 1 is the same planet here, so nothing cuts to black.</li><li>Map is DOM and SVG first. Three.js only if a later test shows real value.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- BEAT 4 -->
+  <article class="beat">
+    <div class="beat-head"><h3><span class="num">04</span>The exhibition programme (internal name)</h3><span class="range">No pin · Day Event, <code>#day-events</code></span></div>
+    <p>The real programme is three days, each with its own schedule, so Day Event becomes <strong>three card packs: Day 1, Day 2, Day 3</strong>. Opening a pack tears it open and the day’s schedule rises out. Pack colours follow your calendar poster: Day 1 violet-blue, Day 2 teal, Day 3 rose. It borrows the booster-pack idea only: no Pokémon names, art or logos.</p>
+    <div class="frames">
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Desktop sketch of Day Event: three foil card packs for Day 1, Day 2 and Day 3. The Day 2 pack is torn open with cards rising out and its schedule listed on the right with talk sessions marked in gold.">
+          <rect width="320" height="180" fill="#161f30"/><use href="#stars"/>
+          <path d="M0 180 L0 44 Q160 6 320 44 L320 180Z" fill="#fffef6"/>
+          <path d="M0 44 Q160 6 320 44" fill="none" stroke="#56c6b5" stroke-width="1"/>
+          <text x="10" y="13" font-size="6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="278" y="5" width="32" height="11" rx="5.5" fill="none" stroke="#fffef6" stroke-width=".7"/><text x="294" y="12.6" font-size="4.6" fill="#fffef6" text-anchor="middle">MENU</text>
+          <text x="20" y="57" font-size="4.4" fill="#17806f" font-weight="600">05 — DAY EVENT</text>
+          <text x="20" y="67" font-size="4.2" fill="#161f30" font-weight="600">18–20 DECEMBER 2026 · 11 AM–8 PM DAILY · GMBB LEVEL 5, KUALA LUMPUR</text>
+          <text x="20" y="84" font-size="10" fill="#161f30" font-weight="600">Day Event</text>
+          <!-- Day 1, closed -->
+          <use href="#pack" x="20" y="96" width="40" height="64" color="#4b4f9e"/>
+          <text x="40" y="124" font-size="5.4" fill="#fffef6" text-anchor="middle" font-weight="700">DAY 1</text><text x="40" y="130" font-size="3" fill="#fffef6" text-anchor="middle">FRI 18 DEC</text>
+          <text x="40" y="169" font-size="3.4" fill="#4b5568" text-anchor="middle">Tap to open</text>
+          <!-- Day 2, open -->
+          <rect x="70" y="86" width="30" height="20" rx="1.5" fill="#fff" stroke="#161f30" stroke-opacity=".35" stroke-width=".4" transform="rotate(-8 85 96)"/>
+          <rect x="72" y="84" width="30" height="20" rx="1.5" fill="#fff" stroke="#161f30" stroke-opacity=".35" stroke-width=".4"/>
+          <rect x="74" y="86" width="30" height="20" rx="1.5" fill="#fff6c9" stroke="#c9a400" stroke-width=".5" transform="rotate(7 89 96)"/>
+          <use href="#pack" x="66" y="102" width="40" height="64" color="#1f7a73"/>
+          <text x="86" y="128" font-size="5.4" fill="#fffef6" text-anchor="middle" font-weight="700">DAY 2</text><text x="86" y="134" font-size="3" fill="#fffef6" text-anchor="middle">SAT 19 DEC</text>
+          <g transform="rotate(-24 108 92)"><rect x="98" y="88" width="30" height="5" rx="1" fill="#1f7a73"/><path d="M98 90.5 H128" stroke="#fffef6" stroke-width="3" stroke-dasharray="1.1 1.1" opacity=".5"/></g>
+          <use href="#spark" x="56" y="78" width="8" height="8"/><use href="#spark" x="108" y="80" width="6" height="6"/>
+          <text x="86" y="174" font-size="3.4" fill="#17806f" text-anchor="middle" font-weight="600">Open</text>
+          <!-- Day 3, closed -->
+          <use href="#pack" x="112" y="96" width="40" height="64" color="#a54d63"/>
+          <text x="132" y="124" font-size="5.4" fill="#fffef6" text-anchor="middle" font-weight="700">DAY 3</text><text x="132" y="130" font-size="3" fill="#fffef6" text-anchor="middle">SUN 20 DEC</text>
+          <text x="132" y="169" font-size="3.4" fill="#4b5568" text-anchor="middle">Tap to open</text>
+          <!-- Day 2 schedule -->
+          <rect x="166" y="90" width="138" height="80" rx="2" fill="#fff" stroke="#161f30" stroke-opacity=".25" stroke-width=".5"/>
+          <text x="172" y="100" font-size="5" fill="#161f30" font-weight="700">Day 2 · Sat 19 Dec 2026</text>
+          <g font-size="3.8" fill="#161f30">
+            <line x1="166" y1="104" x2="304" y2="104" stroke="#161f30" stroke-opacity=".2" stroke-width=".4"/>
+            <text x="172" y="112">11:00 A.M.</text><text x="204" y="112">Guest Arrival</text>
+            <line x1="166" y1="115" x2="304" y2="115" stroke="#161f30" stroke-opacity=".2" stroke-width=".4"/>
+            <rect x="166" y="115" width="2.4" height="10" fill="#ffd400"/><text x="172" y="123">11:30 A.M.</text><text x="204" y="123">Talk Session by Mr Elvis</text>
+            <line x1="166" y1="126" x2="304" y2="126" stroke="#161f30" stroke-opacity=".2" stroke-width=".4"/>
+            <text x="172" y="134">12:30 P.M.</text><text x="204" y="134">QNA Session</text>
+            <line x1="166" y1="137" x2="304" y2="137" stroke="#161f30" stroke-opacity=".2" stroke-width=".4"/>
+            <rect x="166" y="137" width="2.4" height="10" fill="#ffd400"/><text x="172" y="145">2:00 P.M.</text><text x="204" y="145">Talk Session by Mr Qua</text>
+            <line x1="166" y1="148" x2="304" y2="148" stroke="#161f30" stroke-opacity=".2" stroke-width=".4"/>
+            <text x="172" y="156">3:00 P.M.</text><text x="204" y="156">Networking</text>
+            <text x="172" y="166" fill="#4b5568" font-size="3.4">+ 3 more · full list always visible</text>
+          </g>
+        </svg>
+        <figcaption>Desktop. Closed packs are readable on their own: day, weekday, date. Opening one reveals its full schedule next to it. Gold bars mark the talk sessions.</figcaption>
+      </figure>
+      <figure class="m">
+        <svg viewBox="0 0 90 180" role="img" aria-label="Mobile sketch of Day Event: three small card packs in a row, Day 1 torn open with its schedule listed below.">
+          <rect width="90" height="180" fill="#161f30"/>
+          <path d="M0 180 L0 30 Q45 12 90 30 L90 180Z" fill="#fffef6"/><path d="M0 30 Q45 12 90 30" fill="none" stroke="#56c6b5" stroke-width=".7"/>
+          <text x="5" y="10" font-size="4.6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="66" y="3.5" width="20" height="9" rx="4.5" fill="none" stroke="#fffef6" stroke-width=".6"/>
+          <text x="6" y="40" font-size="3.4" fill="#17806f" font-weight="600">05 — DAY EVENT</text>
+          <text x="6" y="47" font-size="2.9" fill="#161f30" font-weight="600">18–20 DEC 2026 · 11 AM–8 PM · GMBB L5, KL</text>
+          <text x="6" y="60" font-size="8" fill="#161f30" font-weight="600">Day Event</text>
+          <use href="#pack" x="6" y="68" width="24" height="38.4" color="#4b4f9e"/>
+          <text x="18" y="85" font-size="3.6" fill="#fffef6" text-anchor="middle" font-weight="700">DAY 1</text>
+          <g transform="rotate(-24 30 66)"><rect x="22" y="63" width="18" height="3.4" rx=".8" fill="#4b4f9e"/></g>
+          <use href="#spark" x="30" y="60" width="5" height="5"/>
+          <use href="#pack" x="33" y="68" width="24" height="38.4" color="#1f7a73"/>
+          <text x="45" y="85" font-size="3.6" fill="#fffef6" text-anchor="middle" font-weight="700">DAY 2</text>
+          <use href="#pack" x="60" y="68" width="24" height="38.4" color="#a54d63"/>
+          <text x="72" y="85" font-size="3.6" fill="#fffef6" text-anchor="middle" font-weight="700">DAY 3</text>
+          <rect x="5" y="112" width="80" height="62" rx="1.5" fill="#fff" stroke="#161f30" stroke-opacity=".25" stroke-width=".4"/>
+          <text x="8" y="119" font-size="3.8" fill="#161f30" font-weight="700">Day 1 · Fri 18 Dec 2026</text>
+          <g font-size="3" fill="#161f30">
+            <text x="8" y="127">10:45 A.M.</text><text x="28" y="127">Guest Arrival</text>
+            <text x="8" y="134">11:00 A.M.</text><text x="28" y="134">Merchandise Booth Open</text>
+            <rect x="5" y="136" width="1.8" height="7" fill="#ffd400"/><text x="8" y="141">11:15 A.M.</text><text x="28" y="141">Opening Ceremony</text>
+            <text x="8" y="148">12:00 P.M.</text><text x="28" y="148">Lecturer’s Marking Session</text>
+            <text x="8" y="155">3:00 P.M.</text><text x="28" y="155">Networking</text>
+            <text x="8" y="168" fill="#4b5568">+ 4 more</text>
+          </g>
+        </svg>
+        <figcaption>Mobile. Three packs across, one open at a time, full list below. Each pack and row is a 44px-high target in the build.</figcaption>
+      </figure>
+    </div>
+    <div class="beat-notes">
+      <div><h4>How a pack opens</h4><ul>
+        <li><strong>At rest:</strong> three closed packs, each readable on its own (Day 1, Fri, 18 Dec).</li>
+        <li><strong>Press, tap or Enter:</strong> the top crimp tears off with a short light flash, about 1.2 s.</li>
+        <li><strong>Reveal:</strong> the day’s schedule rises out as cards that settle into a plain list. Talk sessions and the opening ceremony get a gold foil sheen, like a rare card.</li>
+        <li><strong>After:</strong> the pack stays open. Open one, two or all three. Camera movement has stopped by now.</li>
+      </ul></div>
+      <div><h4>Reading comes first</h4><ul>
+        <li>The schedule is real HTML text in every state, never baked into an image.</li>
+        <li>Each pack is a button with <code>aria-expanded</code>. Focus moves to the first row when it opens.</li>
+        <li>Reduced motion, or no scripts: no tear, all three schedules simply shown.</li>
+        <li>Times are readable at once, with no hover. Body text is 16px.</li>
+      </ul></div>
+      <div><h4>Preserved from the old section</h4><ul>
+        <li>Date banner: “18–20 December 2026 · 11 AM–8 PM daily · GMBB Level 5”, now with Kuala Lumpur.</li>
+        <li>The three artworks and the “View details” popups, if you keep the old entries (open question below).</li>
+      </ul></div>
+    </div>
+
+    <h3>Schedule as you supplied it</h3>
+    <p>Typed from your three schedule images, in your wording. This is what the packs will contain, so please check it.</p>
+    <div class="sched">
+      <div class="scroll"><table><caption>Day 1 · Fri 18 Dec 2026</caption><tbody>
+        <tr><td>10:45 A.M.</td><td>Guest Arrival</td></tr>
+        <tr><td>11:00 A.M.</td><td>Merchandise Booth Open (Ongoing)</td></tr>
+        <tr><td>11:15 A.M.</td><td>Opening Ceremony</td></tr>
+        <tr><td>12:00 P.M.</td><td>Lecturer’s Marking Session</td></tr>
+        <tr><td>3:00 P.M.</td><td>Networking</td></tr>
+        <tr><td>4:00 P.M.</td><td>Student Sharing Session</td></tr>
+        <tr><td>6:00 P.M.</td><td>Group Photo</td></tr>
+        <tr><td>7:45 P.M.</td><td>Closing for Day 1</td></tr>
+        <tr><td>8:00 P.M.</td><td>End of Day 1</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><caption>Day 2 · Sat 19 Dec 2026</caption><tbody>
+        <tr><td>11:00 A.M.</td><td>Guest Arrival</td></tr>
+        <tr><td>11:30 A.M.</td><td>Talk Session by Mr Elvis (Fleak Movie: Behind the Scenes)</td></tr>
+        <tr><td>12:30 P.M.</td><td>QNA Session</td></tr>
+        <tr><td>2:00 P.M.</td><td>Talk Session by Mr Qua (Astrophotohraphy &amp; Astronomy)</td></tr>
+        <tr><td>3:00 P.M.</td><td>Networking</td></tr>
+        <tr><td>6:00 P.M.</td><td>Group Photo</td></tr>
+        <tr><td>7:45 P.M.</td><td>Closing for Day 2</td></tr>
+        <tr><td>8:00 P.M.</td><td>End of Day 2</td></tr>
+      </tbody></table></div>
+      <div class="scroll"><table><caption>Day 3 · Sun 20 Dec 2026</caption><tbody>
+        <tr><td>11:00 A.M.</td><td>Guest Arrival</td></tr>
+        <tr><td>3:00 P.M.</td><td>Talk Session by Mr Eugene Foo (Just Play! - Let Wonder Work)</td></tr>
+        <tr><td>5:00 P.M.</td><td>Networking</td></tr>
+        <tr><td>5:30 P.M.</td><td>Student Sharing Session</td></tr>
+        <tr><td>6:00 P.M.</td><td>Group Photo</td></tr>
+        <tr><td>7:45 P.M.</td><td>Closing for Day 3</td></tr>
+        <tr><td>8:00 P.M.</td><td>Packing and Dismantling</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="callout">
+      <p><strong>As built, after your short.</strong> The pack idea above changed to match the video: the three packs sit in a row, you choose one, it slides to the middle and tears open with a flash, and the day’s schedule appears as one large card at a time with a holographic shimmer that follows the pointer. Tap, swipe, Next or the arrow keys advance; progress diamonds fill in; opening ceremony and talks are gold “Rare” cards. After the last card, or from “Show full schedule”, all three days show as lists. The list-style cards drawn in the sketches below are no longer the main view.</p>
+    </div>
+    <div class="callout">
+      <p><strong>Resolved.</strong> The packs are Day 1, Day 2 and Day 3 only, and the old three events (Opening Orbit, Meet the Makers, Animation Afterglow) are removed. All schedule text was copied exactly from your posters, including “Astrophotohraphy” and “Fleak Movie”.</p>
+    </div>
+    <div class="callout warn">
+      <p><strong>Still worth a look.</strong></p>
+      <ul>
+        <li>Day 1 Guest Arrival is 10:45 A.M., but the homepage says 11 AM–8 PM daily. Day 3 ends with “Packing and Dismantling” at 8:00 P.M. rather than an end of day. Both are shown as supplied.</li>
+        <li>The calendar poster tagline reads “Three days of creativity awaits”. I have not used it or changed it.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- BEAT 5 -->
+  <article class="beat">
+    <div class="beat-head"><h3><span class="num">05</span>The return signal (internal name)</h3><span class="range">No pin · Contact, <code>#visit</code>, and footer</span></div>
+    <div class="frames">
+      <figure>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Desktop sketch of the closing section: a thin orbital line across the top, Come meet our universe heading, three fact columns, an Instagram button, a return to spaceship button and a footer strip.">
+          <rect width="320" height="180" fill="#161f30"/><use href="#stars"/>
+          <path d="M0 40 Q160 8 320 40" fill="none" stroke="#56c6b5" stroke-width=".9"/>
+          <text x="10" y="13" font-size="6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="278" y="5" width="32" height="11" rx="5.5" fill="none" stroke="#fffef6" stroke-width=".7"/><text x="294" y="12.6" font-size="4.6" fill="#fffef6" text-anchor="middle">MENU</text>
+          <text x="20" y="62" font-size="4.4" fill="#56c6b5">06 — CONTACT</text>
+          <text x="20" y="80" font-size="13" fill="#fffef6" font-weight="600">Come meet</text><text x="20" y="95" font-size="13" fill="#fffef6" font-weight="600">our universe.</text>
+          <g font-size="4.4" fill="#fffef6">
+            <text x="140" y="68" fill="#b6bfce">Day Event</text><text x="140" y="76" font-weight="600">18–20 December 2026</text>
+            <text x="140" y="90" fill="#b6bfce">Time</text><text x="140" y="98" font-weight="600">11:00 AM–8:00 PM · Daily</text>
+            <text x="140" y="112" fill="#b6bfce">Venue</text><text x="140" y="120" font-weight="600">GMBB · Level 5, Kuala Lumpur</text>
+          </g>
+          <rect x="20" y="108" width="64" height="13" rx="6.5" fill="#ffd400"/><text x="52" y="116.6" font-size="4.6" fill="#161f30" text-anchor="middle" font-weight="600">Follow exhibition updates</text>
+          <use href="#hoshi" x="262" y="82" width="34" height="34"/>
+          <text x="20" y="142" font-size="5" fill="#fffef6">Ready for another journey?</text>
+          <rect x="104" y="135" width="52" height="10" rx="5" fill="none" stroke="#ffd400" stroke-width=".6"/><text x="130" y="142" font-size="4.4" fill="#ffd400" text-anchor="middle">Return to spaceship</text>
+          <line x1="20" y1="158" x2="300" y2="158" stroke="#fffef6" stroke-opacity=".25" stroke-width=".4"/>
+          <text x="20" y="170" font-size="5.4" fill="#fffef6" font-weight="600">ARTStronomy</text><text x="300" y="170" font-size="4.6" fill="#fffef6" text-anchor="end">@artstronomy_2026</text>
+        </svg>
+        <figcaption>Desktop. The orbital line from the opening returns as a quiet edge. No new slogan.</figcaption>
+      </figure>
+      <figure class="m">
+        <svg viewBox="0 0 90 180" role="img" aria-label="Mobile sketch of the closing section: orbital line, heading, three facts stacked, Instagram button, return to spaceship, footer.">
+          <rect width="90" height="180" fill="#161f30"/>
+          <path d="M0 30 Q45 12 90 30" fill="none" stroke="#56c6b5" stroke-width=".7"/>
+          <text x="5" y="10" font-size="4.6" fill="#fffef6" font-weight="600">ARTStronomy</text>
+          <rect x="66" y="3.5" width="20" height="9" rx="4.5" fill="none" stroke="#fffef6" stroke-width=".6"/>
+          <text x="6" y="46" font-size="3.8" fill="#56c6b5">06 — CONTACT</text>
+          <text x="6" y="60" font-size="9" fill="#fffef6" font-weight="600">Come meet</text><text x="6" y="71" font-size="9" fill="#fffef6" font-weight="600">our universe.</text>
+          <g font-size="3.6" fill="#fffef6">
+            <text x="6" y="84" fill="#b6bfce">Day Event</text><text x="6" y="90" font-weight="600">18–20 December 2026</text>
+            <text x="6" y="99" fill="#b6bfce">Time</text><text x="6" y="105" font-weight="600">11:00 AM–8:00 PM · Daily</text>
+            <text x="6" y="114" fill="#b6bfce">Venue</text><text x="6" y="120" font-weight="600">GMBB · Level 5, Kuala Lumpur</text>
+          </g>
+          <rect x="5" y="128" width="80" height="12" rx="6" fill="#ffd400"/><text x="45" y="136" font-size="4.4" fill="#161f30" text-anchor="middle" font-weight="600">Follow exhibition updates</text>
+          <rect x="5" y="144" width="80" height="12" rx="6" fill="none" stroke="#ffd400" stroke-width=".5"/><text x="45" y="152" font-size="4.4" fill="#ffd400" text-anchor="middle">Return to spaceship</text>
+          <line x1="5" y1="164" x2="85" y2="164" stroke="#fffef6" stroke-opacity=".25" stroke-width=".4"/>
+          <text x="5" y="174" font-size="4.6" fill="#fffef6" font-weight="600">ARTStronomy</text><text x="85" y="174" font-size="3.8" fill="#fffef6" text-anchor="end">@artstronomy_2026</text>
+        </svg>
+        <figcaption>Mobile. Facts stacked, tappable buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="beat-notes">
+      <div><h4>Preserved</h4><ul><li>Date, time and venue block, Instagram link, “Ready for another journey?”, “Return to spaceship”, footer credit.</li><li>Institutional credit is the UTAR and FCI logos at the top; the footer has none today, and I will not add any unsupplied.</li></ul></div>
+      <div><h4>Visitor tools stay in HTML</h4><ul><li>Anything practical (map, transport, access, languages) goes here as selectable text once you supply it.</li></ul></div>
+    </div>
+  </article>
+</section>
+
+<section id="assets">
+  <h2><span class="num">5</span>Asset table</h2>
+  <p>I inventoried <code>public/</code> before proposing anything new. Sizes are from disk.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Status</th><th>Asset</th><th>Use</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag keep">Reuse</span></td><td><code>artstronomy-wordmark.svg</code> (20KB), <code>utar-logo.png</code> (338×170), <code>fci-logo.png</code> (400×460)</td><td>Wordmark, header, hero, footer, institution row</td><td>Official, unchanged. Logos stay above the wordmark.</td></tr>
+      <tr><td><span class="tag keep">Reuse</span></td><td>Poppins 400–900 (self-hosted woff2), palette tokens</td><td>All text</td><td>Navy <code>#161f30</code>, blue <code>#3e7bef</code>, teal <code>#56c6b5</code>, gold <code>#ffd400</code>, off-white <code>#fffef6</code>.</td></tr>
+      <tr><td><span class="tag keep">Reuse</span></td><td><code>mascot-3d-web.glb</code> and its wave, <code>hoshi-mascot.webp</code> (72KB)</td><td>Live Hoshi, plus the still fallback</td><td>The official model. Rear view comes from rotating it.</td></tr>
+      <tr><td><span class="tag keep">Reuse</span></td><td><code>hoshi-poster.webp</code> (60KB), <code>project-graphic-design.webp</code> (268KB), <code>project-web-publishing.webp</code> (208KB), <code>project-animation.webp</code> (144KB)</td><td>About plate, programme artwork, strip, creator wall placeholders</td><td>Category art is shared by all 22 creators. It is not individual student work.</td></tr>
+      <tr><td><span class="tag keep">Reuse</span></td><td>Spaceship, AR Poster, Radio Scanner, Virtual Gallery</td><td>Untouched</td><td>Scope boundary. <code>public/mediapipe</code> (41MB) and <code>ar-poster</code> (23MB) never load on the homepage.</td></tr>
+      <tr><td><span class="tag keep">Reuse (supplied 10 Dec)</span></td><td>“Mark Your Calendars” poster and the three Schedule images (Day 1, 2, 3)</td><td>Poster as event artwork; schedule as live HTML text</td><td>The poster already has an orbit line with a sparkle, a tilted calendar grid and day colours (violet-blue, teal, rose). I reuse all three. Schedule text is retyped as HTML, not shown as an image.</td></tr>
+      <tr><td><span class="tag prep">Prepare from existing</span></td><td>Transparent rear-view and launch-pose stills, rendered from the GLB</td><td>Reduced-motion and slow-network fallback; poster frame</td><td>No new artwork, so Hoshi stays on-model.</td></tr>
+      <tr><td><span class="tag prep">Prepare from existing</span></td><td>Planets, orbit arc, chapter tag, hairline frame</td><td>Beat 3 and all chapters</td><td>Drawn in SVG or Canvas. DOM buttons remain the source of truth.</td></tr>
+      <tr><td><span class="tag prep">Prepare from existing</span></td><td>Portrait variants of each still (≈ 9:16)</td><td>Mobile composition</td><td>Composed, not cropped from desktop.</td></tr>
+      <tr><td><span class="tag miss">Missing</span></td><td>Scene 2 “The Journey Begins” footage</td><td>Possible dust or launch plate</td><td>Not in the repo. Cannot be identified in the Higgsfield list (decision 1).</td></tr>
+      <tr><td><span class="tag miss">Missing</span></td><td>Creator portraits, project titles, portfolio links, map, transport, accessibility, languages</td><td>Wall, programme, visitor guide</td><td>None in source. I will not invent any.</td></tr>
+      <tr><td><span class="tag gen">Generate only if approved</span></td><td>H1 moon and planetary-system plate, 16:9 still</td><td>Beat 1 background</td><td>No character in it. About 0.75 credits a try.</td></tr>
+      <tr><td><span class="tag gen">Generate only if approved</span></td><td>H2 portrait version of H1, 9:16 still</td><td>Mobile Beat 1</td><td>About 0.75 credits a try.</td></tr>
+      <tr><td><span class="tag gen">Generate only if approved</span></td><td>H3 dust-bank pass, 5 s video on black</td><td>Beat 2 dust layer</td><td>10 or 35 credits depending on model.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="shots">
+  <h2><span class="num">6</span>Higgsfield shots</h2>
+  <div class="callout">
+    <p><strong>Generated with your approval (10 Dec): H1, H2 and H3, about 11.5 credits for one try of each.</strong> Further tries are not approved, so none were run. The raw files are kept outside the shipped site folder.</p>
+    <ul>
+      <li><strong>H1 wide moon plate and H2 portrait plate (0.75 credits each).</strong> They follow the brief: quiet left side, rim-lit ridge, empty ground for Hoshi, planets at the upper right. They read more photographic than Hoshi’s soft illustrated style, and the “gold” planet reads orange. Both are in use, with a darkening gradient for legibility.</li>
+      <li><strong>H3 dust video (10 credits, MiniMax, 5.2 s, 2560×1440).</strong> Teal and blue smoke on pure black, fading to near black at the end. It misses one part of the brief: it starts as a full cloud, not a thin haze, so the page fades it in. It reads as smoke more than fine dust. Re-encoded from 10 MB to 409 KB at 720p, with a still frame for phones and slow networks.</li>
+    </ul>
+  </div>
+  <p>I propose no shot with Hoshi in it. A video model would redraw the beret, gradient and proportions, which you asked me to preserve, and the live model already does the job. The shots are backgrounds and atmosphere only.</p>
+
+  <article class="shot">
+    <h3>H1 · Moon and planetary-system plate (still)</h3>
+    <div class="prompt">Wide cinematic still of an empty small grey-blue moon in the lower third, a gently curved lunar ridge with a thin teal rim-lit horizon, deep navy space above, a distant planetary system with one small warm gold planet and four faint blue and teal points, fine star dust, soft matte 3D-animation look suited to a children’s exhibition film. Large quiet empty area on the left half. Empty ground at centre-right for a mascot to be added later. No characters, no text, no logos, no watermark.</div>
+    <dl>
+      <dt>Source references</dt><dd>Palette tokens; optionally <code>hoshi-poster.webp</code> as a style and colour reference only (needs your OK to upload).</dd>
+      <dt>First / last frame</dt><dd>Not applicable (still).</dd>
+      <dt>Camera path</dt><dd>Static, eye level, slightly low.</dd>
+      <dt>Duration, ratio</dt><dd>Still, 16:9.</dd>
+      <dt>Mobile crop</dt><dd>Generate H2 separately. A centre crop of this frame would cut the planets and the moon.</dd>
+      <dt>Estimated credits</dt><dd>0.75 (quoted on <code>gpt_image_2_6</code>). Under 3 for a handful of tries.</dd>
+      <dt>No-video alternative</dt><dd>Code-drawn gradient sky, SVG ridge and planets. Less depth, zero cost. It is also the default if the still disappoints.</dd>
+    </dl>
+  </article>
+
+  <article class="shot">
+    <h3>H2 · Portrait plate (still)</h3>
+    <div class="prompt">Same scene as H1, composed for a tall phone screen: planetary system with the gold planet in the upper right, wordmark space across the top third, empty centre for a mascot, curved lunar ridge across the bottom 30% with a thin teal horizon. No characters, no text, no logos, no watermark.</div>
+    <dl>
+      <dt>Source references</dt><dd>H1 once chosen, to keep the same moon and palette.</dd>
+      <dt>First / last frame</dt><dd>Not applicable.</dd>
+      <dt>Camera, ratio</dt><dd>Static, 9:16.</dd>
+      <dt>Estimated credits</dt><dd>0.75 (quoted).</dd>
+      <dt>No-video alternative</dt><dd>As H1.</dd>
+    </dl>
+  </article>
+
+  <article class="shot">
+    <h3>H3 · Dust-bank pass (video)</h3>
+    <div class="prompt">Slow steady forward dolly through a single soft cloud of fine cosmic dust, faintly teal and blue, lit from the right, on a pure black background. The cloud begins as a thin haze at the frame edges, thickens to fill the frame at the midpoint, then thins to nothing. No stars, planets, objects or text. No camera shake, no flicker.</div>
+    <dl>
+      <dt>Source references</dt><dd>None. The pure-black background lets the clip blend over the stage with <code>mix-blend-mode: screen</code>, since video has no transparency.</dd>
+      <dt>First frame</dt><dd>Black with faint haze at the edges.</dd>
+      <dt>Last frame</dt><dd>Near black, so the clip can end without a cut.</dd>
+      <dt>Camera path</dt><dd>Straight push-in, no roll. The middle 2 to 3 seconds are used for progress 0.38–0.62.</dd>
+      <dt>Duration, ratio</dt><dd>5 s, 16:9.</dd>
+      <dt>Mobile crop</dt><dd>Centre 9:16 crop of the same clip. Dust has no fixed shape, so no second generation. Mobile may use sprites instead.</dd>
+      <dt>Estimated credits</dt><dd>10 on Kling 3.0 or 35 on Seedance 2.5 (the account’s default pick), both quoted for 5 s at 16:9. Which model is better for this look is unknown until a test.</dd>
+      <dt>Delivery</dt><dd>Muted, locally hosted, 720p, aiming under 800KB. Not loaded on slow connections, data-saver or phones.</dd>
+      <dt>No-video alternative</dt><dd>Three transparent dust sprites with CSS parallax, or a small canvas particle layer. Costs nothing and works everywhere.</dd>
+    </dl>
+  </article>
+
+  <article class="shot">
+    <h3>Considered and not proposed</h3>
+    <p>A video of Hoshi launching, and a video of the starfield resolving into planets. The first risks an off-model Hoshi. The second would duplicate planets that the page draws itself, and a video cannot match an interactive map exactly. If you want either, I would render the first and last frames from the real model and the finished map, then quote it.</p>
+  </article>
+</section>
+
+<section id="directors">
+  <h2><span class="num">7</span>Director comments, and what happened to each</h2>
+  <p>The ten comments the project directors sent on 10 December, with the answer you gave me where I had to ask.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>#</th><th>Comment</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>“Interaction. Bout is our exhibition”</td><td><strong>Open.</strong> Unclear. Does it mean the About text should talk about the exhibition itself? About is unchanged.</td></tr>
+      <tr><td>2</td><td>Image removal</td><td>Done. The scrolling gallery rows are removed.</td></tr>
+      <tr><td>3</td><td>Simplify it, not too much explanation</td><td><strong>Partly.</strong> I removed text I had added (orbit-map line, ending paragraph). The approved About and opening copy are untouched until you say.</td></tr>
+      <tr><td>4</td><td>Disciplines, remove it</td><td>Done. Section, menu entry and the About button to it are gone.</td></tr>
+      <tr><td>5</td><td>Profile picture: each creator’s own project</td><td><strong>Blocked.</strong> Needs each creator’s project image. Cards still use three shared category pictures.</td></tr>
+      <tr><td>6</td><td>Day event needs to change</td><td>Done, using your pack-opening short as the example you sent.</td></tr>
+      <tr><td>7</td><td>Spaceship</td><td>Done as one small gold “Enter spaceship” button fixed in the bottom-right corner.</td></tr>
+      <tr><td>8</td><td>Exhibition details</td><td>Kept as it was; you answered “nothing” to changing it.</td></tr>
+      <tr><td>9</td><td>No need for the return space; small button</td><td>Done. The “Ready for another journey?” strip is removed; the corner button replaces it.</td></tr>
+      <tr><td>10</td><td>No need for contact</td><td>Done in the minimal form: the Contact menu entry is removed. The details block, Instagram button and footer stay.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="built">
+  <h2><span class="num">8</span>Build status</h2>
+  <p>Everything is on the local branch <code>redesign/hoshi-journey-prototype</code> in <code>~/ARTStronomy-2026-redesign</code>. Pushing is disabled on that copy. The existing 53 tests pass and the GitHub Pages build succeeds. The preview runs from <code>http://127.0.0.1:5173/#skip</code> while the dev server is up (the <code>#skip</code> skips the loading intro).</p>
+
+  <h3>The page as one film</h3>
+  <p>On screens at least 900 px wide and 560 px tall, with motion allowed, the whole homepage is one pinned stage and one scrubbed timeline. Six chapters: 01 Home, 02 About, 03 Orbits, 04 Creators, 05 Day Event, 06 Details. A fixed hairline frame with grid lines and crosshair marks surrounds it, and a left-edge tag names the current chapter. Menu links and the “See them in the index” button scroll to a chapter’s position. All six chapters fit at 1440×900 and 1280×720.</p>
+  <p>Narrower, shorter or reduced-motion screens keep a normal scrolling page with the same frame and tag. Phones and small tablets still get the shorter pinned opening.</p>
+
+  <h3>Scroll method correction: Home → About → Orbits</h3>
+  <p>The first film pass faded and zoomed whole sections, and the gold planet faded out into empty navy before the map showed a different one. You asked for Pear’s method, so I measured Pear first and rebuilt this stretch. This is the only part rebuilt so far; I stopped here so you can judge the method before it is extended.</p>
+  <h4>What I saw on Pear (1440×900, slow scroll)</h4>
+  <ul>
+    <li><strong>Stays put:</strong> the hairline frame, grid crosshairs, corner logo, chapter tag, and the text column. The headline sits at x108, y334 and stays fully opaque to about 350 px of scroll.</li>
+    <li><strong>Changes:</strong> only the image. At 300 px it is already dissolving into pixel noise; at 900 px it is a close-up of a detail of the first image (the curtain fabric). Each next scene zooms into a detail of the last.</li>
+    <li><strong>Text against image:</strong> the text does not travel with the image. It holds, then fades with a small drift (about 43 px left at 450 px, gone by 500 px) while the image does the moving and scaling.</li>
+    <li>Pear showed a different painted scene in a later headless run than in the first run, so I compared how it moves, not what it shows. I did not assume any library or camera technique.</li>
+  </ul>
+  <h4>What was wrong on ours</h4>
+  <ul>
+    <li>Every chapter was a whole-section crossfade with a 1.06 → 1 zoom.</li>
+    <li>The gold planet was hidden behind the moon plate until about 100svh, grew to 369 px, then faded out. The map’s own planet (132 px) appeared somewhere else. About and Orbits double-exposed around 300svh.</li>
+  </ul>
+  <h4>What it does now</h4>
+  <ul>
+    <li><strong>One object to follow:</strong> a real gold planet element starts exactly over the planet painted into the moon plate (65 px at 1440 wide, covering it fully). It grows as Hoshi approaches, holds at the right of the About copy, and lands on the orbit map’s Web Design planet.</li>
+    <li><strong>Hand-off:</strong> same gradient, shading and glow as the map planet. At the swap the centres and sizes differ by 0.1 px at 1440×900 and at 1280×720. No second planet is introduced.</li>
+    <li><strong>Hoshi:</strong> still the official live model with the wave. Seen from behind, it tilts toward the planet, then flies into it and arrives.</li>
+    <li><strong>No zoom:</strong> the moon ridge slides down out of the foreground and the painted sky fades. The wordmark and intro copy hold, then drift 40 px left and fade. About and Orbits only fade.</li>
+    <li><strong>About:</strong> a stable reading area, poster left and copy in the middle, with the right edge left for the planet. Your copy is unchanged.</li>
+    <li><strong>Scrub and reverse:</strong> everything is driven by scroll position. I recorded six scroll positions forward and then in reverse; the mascot, planet, dust, title, ridge and About copy matched exactly each time. A stop mid-dust holds the same picture.</li>
+    <li><strong>Dust:</strong> the existing video cannot scrub smoothly, so the pass uses the existing still in two layers. No new clip, no credits spent.</li>
+    <li><strong>Orbit entrance:</strong> the other four planets now come in on scroll rather than a timed animation, so they retrace in reverse. Selecting a planet, the dimming and the creator-index hand-off still work.</li>
+    <li><strong>Also fixed:</strong> the corner spaceship button was covering “Wave hello” at 375 px and at desktop widths.</li>
+  </ul>
+  <h4>Recordings</h4>
+  <p>Headless Chrome captures in real time at about 11 fps (not a live screen recording). Both sites got the same scroll timing: slow forward, a 3-second stop partway through the transition, forward again, then reverse to the top.</p>
+  <figure><video controls preload="metadata" width="100%" src="videos/side-by-side-desktop.mp4"></video><figcaption>Pear (left) and the corrected prototype (right), 1440×900.</figcaption></figure>
+  <figure><video controls preload="metadata" src="videos/side-by-side-mobile-375.mp4" style="max-width:520px;width:100%"></video><figcaption>375 px: motion (left) and reduced motion (right).</figcaption></figure>
+  <figure><video controls preload="metadata" width="100%" src="videos/side-by-side-desktop-reduced-motion.mp4"></video><figcaption>1440 px: the film (left) and the reduced-motion fallback (right).</figcaption></figure>
+  <h4>What still differs from Pear</h4>
+  <ul>
+    <li>Pear’s image is a WebGL canvas with noise dissolves and ring overlays. Ours uses plain layered fades.</li>
+    <li>Mobile and the reduced-motion fallback do not carry the planet through. They keep the stacked page, and the hero still shows the painted orange planet rather than a gold one.</li>
+    <li>Creators, Day Event and Details still use the earlier crossfade, so the Orbits → Creators step is unchanged.</li>
+    <li>The dust is heavy at 60% opacity and can be thinned.</li>
+  </ul>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Chapter</th><th>What was built</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>01 Home: lookout and launch</td><td>Moon plate, Hoshi from behind tilting toward the distant gold planet, then flying into it. The ridge slides away, the wordmark and intro copy hold then drift and fade, the dust pass builds from the existing still.</td><td>Phones use a still dust image and the portrait plate. Reduced motion shows a static lookout.</td></tr>
+      <tr><td>02 About</td><td>Existing text and poster in a stable reading area, with the gold planet held at the right.</td><td>Gallery strip and the Disciplines button removed.</td></tr>
+      <tr><td>03 Orbits</td><td>The travelling planet lands on the Web Design planet, then the other four planets come in. Select one to light it with a ring and dim the others; its creators are listed; a button filters the creator index.</td><td>Counts and names come from the roster. No quiz copy.</td></tr>
+      <tr><td>04 Creators</td><td>Existing creator cards and filter, resized to fit the stage.</td><td>Still the three shared category pictures (comment 5).</td></tr>
+      <tr><td>05 Day Event</td><td>Pack-opening flow described under Beat 4, with the supplied schedule.</td><td>Old events removed. Reduced motion starts on the full list.</td></tr>
+      <tr><td>06 Details</td><td>Navy ending with the moon, signal rings, date, time, venue with Kuala Lumpur, Instagram button.</td><td>Disciplines, return strip and Contact menu entry removed.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Rough spots and untested</h3>
+  <ul>
+    <li>Checked in the browser pane at 1440×900, 1280×720 and 375 px wide. Not tested: keyboard-only use end to end, reduced motion, real phones or tablets, throttled networks.</li>
+    <li>The dust video plays on its own clock, not scrubbed by scroll.</li>
+    <li>In the film, a keyboard user scrolls with the arrow or page keys to change chapter; controls in other chapters are hidden until their chapter is on screen.</li>
+    <li>The “Swipe Hoshi to rotate” hint drifts across the screen during the launch on phones.</li>
+    <li>Hoshi’s flight leaves the frame; it does not land on a planet.</li>
+    <li>Old event-card, pop-up and discipline styles remain in the stylesheet as unused code.</li>
+  </ul>
+</section>
+
+<section id="first">
+  <h2><span class="num">9</span>First prototype, as recommended</h2>
+  <p><strong>The launch: Beat 1 into Beat 2, progress 0.18 to 0.62.</strong> Build it with the live model and layered stills, with no Higgsfield spend at all.</p>
+  <ul>
+    <li><strong>It holds the hardest risks together.</strong> Does Hoshi read as Hoshi from behind? Does the model’s wave still work? Does depth by overlap look real? Does the About copy resolve cleanly in the quiet space? If these work, the direction works.</li>
+    <li><strong>It is the lowest-risk place to learn.</strong> The orbit map is mostly code, so it will behave. The launch is where taste decides it.</li>
+    <li><strong>It tells us whether video is worth buying.</strong> With code-only dust in place, you can judge whether H3 adds enough to justify 10 to 35 credits.</li>
+  </ul>
+  <p>If it looks right, the next step would be H1 and H2 (about 1.5 credits per pair of attempts), then H3 only if the sprite dust falls short.</p>
+</section>
+
+<section id="notdone">
+  <h2><span class="num">10</span>What is not done or not covered</h2>
+  <ul>
+    <li>Node 22.24 was installed under <code>~/.local</code> for this work; nothing else on the Mac was changed.</li>
+    <li>Nothing is committed, pushed, published or deployed. Deployment needs your separate approval.</li>
+    <li>The references were viewed on desktop only. I read none of their source code.</li>
+    <li>Only the three results above were generated and downloaded.</li>
+    <li>Later, not yet tested on physical hardware: touch devices, phone landscape, throttled networks and the 3D model’s rear wave on real phones.</li>
+  </ul>
+  <p>Still open: your verdict on the scroll method before it is extended through Creators, Day Event and Details, creator project pictures (comment 5), the meaning of comment 1, further simplifying of the approved copy (comment 3), the projection wall, and whether Web Design stays gold. Credit spend and deployment stay your separate approvals.</p>
+</section>
+
+</main>
+<footer><div class="wrap">ARTStronomy 2026 homepage design review. Based on repo commit f8a39df and the live site as fetched on 10 December 2026.</div></footer>
+</body>
+</html>

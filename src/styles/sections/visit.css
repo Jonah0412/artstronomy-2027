@@ -1,0 +1,80 @@
+/* A scrim behind the information column. */
+.visit::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(10,15,27,.85) 0%, rgba(10,15,27,.55) 45%, transparent 70%); }
+.visit__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56u; align-items: start; max-width: none; }
+.visit__info { display: grid; gap: 28u; }
+.info { display: grid; gap: 18u; margin: 0; }
+.info dt { color: var(--rule-strong); margin-bottom: 4u; }
+.info dd { margin: 0; font-family: var(--f-display); font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; font-size: 28u; line-height: 1.15; }
+.info__link { font-size: 11u; border-bottom: 1px solid var(--rule-strong); margin-left: 8u; white-space: nowrap; }
+.info__follow { display: flex; flex-wrap: wrap; gap: 8u; }
+.info__follow .pill { text-transform: none; font-size: 12u; }
+.countrow { display: flex; align-items: center; gap: 20u; }
+.countrow__due { width: 80u; height: 80u; min-width: 56px; min-height: 56px; object-fit: contain; transform: rotate(8deg); }
+.bigcount { display: flex; gap: 22u; }
+.bigcount__cell { position: relative; display: grid; gap: 8u; justify-items: start; }
+.bigcount__colon { position: absolute; right: -16u; top: 14u; font-style: normal; color: var(--gold); font-family: var(--f-mono); }
+.bigcount__msg { font-size: var(--t-h3); line-height: 1.1; color: var(--gold); }
+
+.chart-panel { position: relative; width: 640u; max-width: 100%; min-height: 560u; perspective: 1600px; }
+.flipper { position: relative; transform-style: preserve-3d; min-height: 560u; }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--rule-strong); border-radius: 4u; background: var(--glass); text-shadow: none; }
+.face--front { position: relative; display: grid; gap: 12u; padding: 28u 28u 28u 56u; min-height: 560u; }
+.face--back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; padding: 24u; background: rgba(13,20,36,.85); }
+.constellation { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.cline { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 4 6; fill: none; }
+.cline.is-drawn { stroke: var(--gold); stroke-dasharray: none; stroke-width: 1.5; }
+.cline.is-hidden { opacity: 0; }
+.cstar { fill: var(--rule-strong); transform: scale(.75); transition: fill .3s, transform .3s, filter .3s; }
+.cstar.is-focus { fill: var(--moon); filter: drop-shadow(0 0 12px rgba(255,254,246,.9)); }
+.cstar.is-lit { transform: scale(.95); fill: var(--gold); filter: drop-shadow(0 0 8px rgba(255,212,0,.7)); }
+.cstar.is-focus.is-lit { fill: var(--moon); }
+
+.field { position: relative; display: grid; gap: 6u; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field label, .field legend { color: var(--moon); padding: 0; }
+.opt { font-style: normal; color: var(--rule-strong); text-transform: none; }
+.field input, .field textarea { width: 100%; height: 52u; min-height: 44px; padding: 0 16u; background: var(--glass); border: 1px solid var(--rule-strong); border-radius: 4u; color: var(--moon); font: inherit; font-size: max(16px, 16u); transition: border-color .25s, box-shadow .25s; }
+.field textarea { height: auto; min-height: 76u; padding: 12u 16u; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--moon); box-shadow: 0 0 0 2px var(--gold); }
+.has-err input { border-color: var(--coral); }
+.err { color: var(--coral); font-size: var(--t-small); min-height: 0; line-height: 1.2; }
+.err:empty { display: none; }
+.count { justify-self: end; color: var(--rule-strong); }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8u; }
+.chip2 { min-height: 44px; padding: 0 16u; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: max(14px, 14u); background: var(--glass); transition: background .25s, color .25s, border-color .25s; }
+.chip2:hover { border-color: var(--moon); }
+.chip2.is-on { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 560; }
+
+.submit { position: relative; justify-self: start; margin-top: 4u; display: flex; align-items: center; }
+.submit .pill { position: relative; z-index: 1; }
+.pill.is-ready { animation: ready 1.6s ease-in-out infinite; }
+@keyframes ready { 50% { box-shadow: 0 0 0 8u rgba(255,212,0,.25), 0 0 24u rgba(255,212,0,.5); } }
+.signal { display: flex; align-items: center; gap: 12u; padding: 10u 14u; border: 1px solid var(--coral); border-radius: 4u; background: rgba(255,107,91,.1); }
+
+/* The ticket fills the panel, with a tear-off stub along the bottom. */
+.ticket { flex: 1; width: 100%; padding: 32u 32u 0; border: 2px dashed var(--gold); border-radius: 8u; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 20u; text-align: left; overflow: hidden; }
+.ticket__k { color: var(--gold); }
+.ticket__name { font-size: 56u; line-height: 1.05; overflow-wrap: anywhere; }
+.ticket__when { display: grid; gap: 12u; }
+.ticket__chips { display: flex; flex-wrap: wrap; gap: 8u; }
+.ticket__chips li { padding: 10u 16u; border-radius: 999px; background: var(--gold); color: var(--ink); }
+.ticket__actions { display: flex; gap: 10u; flex-wrap: wrap; }
+.ticket__stub { position: relative; align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12u; margin: 0 -32u; padding: 22u 32u; border-top: 2px dashed var(--gold); background: rgba(255,212,0,.07); }
+.ticket__stub::before, .ticket__stub::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--night); border: 2px solid var(--gold); }
+.ticket__stub::before { left: -12px; } .ticket__stub::after { right: -12px; }
+.ticket__no { font-size: 20u; color: var(--gold); }
+
+@media (max-width: 1199px) { .visit__grid { grid-template-columns: 1fr; gap: 40u; } .chart-panel { width: 100%; max-width: 640u; } .info dd { font-size: 26u; } }
+@media (max-width: 767px) {
+  .visit__grid { gap: 32px; }
+  .info dd { font-size: 24px; }
+  .chart-panel, .flipper, .face--front { min-height: 0; }
+  .face--front { padding: 20px 16px 20px 40px; gap: 14px; }
+  .face--back { position: relative; transform: rotateY(180deg); }
+  .flipper { display: grid; } .face--back { position: absolute; }
+  .bigcount { gap: 16px; }
+  .ticket { padding: 20px 20px 0; }
+  .ticket__name { font-size: 32px; }
+  .ticket__stub { margin: 0 -20px; padding: 16px 20px; }
+  .field input { height: 52px; padding: 0 14px; }
+  .chip2 { padding: 0 14px; }
+}

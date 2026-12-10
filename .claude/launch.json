@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "artstronomy-dev",
+      "runtimeExecutable": ".tools/node/bin/node",
+      "runtimeArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--port",
+        "5199",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 5199
+    },
+    {
+      "name": "artstronomy-pages",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "PUBLIC_BASE=/artstronomy-2026/",
+        ".tools/node/bin/node",
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "--port",
+        "5201",
+        "--strictPort",
+        "--host",
+        "127.0.0.1"
+      ],
+      "port": 5201
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+/* MisregisterTitle: riso colour plates, one pair per line */
+.mt { position: relative; display: block; }
+.mt__base { position: relative; display: block; }
+/* Once split, stack the lines as flex items so each mask's negative margins cancel its padding instead of collapsing. */
+.mt__base:has(> .mt__line-mask) { display: flex; flex-direction: column; }
+/* The extra padding keeps descenders and the overhang of italics inside the mask. */
+.mt__line-mask { position: relative; padding: .16em .14em .22em; margin: -.16em -.14em -.22em; }
+.mt__line { position: relative; }
+.mt .mt__plate { position: absolute; left: .14em; top: .16em; width: calc(100% - .28em); white-space: nowrap; pointer-events: none; user-select: none; text-shadow: none; }
+.mt .mt__plate--a, .mt .mt__plate--a * { color: var(--coral); }
+.mt .mt__plate--b, .mt .mt__plate--b * { color: var(--teal); }

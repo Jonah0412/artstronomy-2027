@@ -4,7 +4,7 @@ import {createMaterialKit,hologramMaterial} from '../environments/materials.js';
 import {createJovianSystem} from '../environments/jovian-system.js';
 import {WINGS} from './gallery-layout.js';
 
-export function buildMuseum({shell,exhibits,layout,own,textureFor,textTexture,quality,fallback=false}){
+export function buildMuseum({shell,exhibits,layout,own,textureFor,textTexture,quality,fallback=false,url=path=>`/${path}`}){
  const kit=createMaterialKit(own),solids=new T.Group();shell.add(solids);
  const boxGeo=own(new T.BoxGeometry(1,1,1)),planeGeo=own(new T.PlaneGeometry(1,1));
  const box=(w,h,d,x,y,z,mat=kit.plaster)=>{const mesh=new T.Mesh(boxGeo,mat);mesh.scale.set(w,h,d);mesh.position.set(x,y,z);mesh.userData.staticSolid=true;mesh.receiveShadow=true;mesh.castShadow=true;solids.add(mesh);return mesh;};
@@ -37,7 +37,7 @@ export function buildMuseum({shell,exhibits,layout,own,textureFor,textTexture,qu
  // Broad curved observatory wall at the entry; Jupiter fills the oculus above it.
  const curved=new T.Mesh(own(new T.CylinderGeometry(9,9,8.4,32,1,true,-.98,1.96)),kit.glass);curved.position.set(0,4.2,-1.8);shell.add(curved);curved.userData.skipCSS=true;
  for(let i=-3;i<=3;i++){const a=i*.28;box(.09,8.6,.14,Math.sin(a)*9,4.3,-1.8+Math.cos(a)*9,kit.bronze);}
- const jupiter=createJovianSystem({parent:shell,own,texture:textureFor('/assets/hub/gas-giant-albedo.webp'),quality,position:[-12,32,-28],radius:21});
+ const jupiter=createJovianSystem({parent:shell,own,texture:textureFor(url('assets/hub/gas-giant-albedo.webp')),quality,position:[-12,32,-28],radius:21});
  const dome=plane(shell,180,180,0,75,-15,own(new T.MeshBasicMaterial({color:'#020911',side:T.DoubleSide})));dome.rotation.x=Math.PI/2;dome.userData.cssPixelsPerUnit=2;
  // A holographic table sits outside the central walking line; floor map remains
  // available in the accessible DOM map so the decorative object is never required.
@@ -59,7 +59,7 @@ export function buildMuseum({shell,exhibits,layout,own,textureFor,textTexture,qu
  const arrival=new T.Group();arrival.position.set(0,3.2,6.6);arrival.rotation.y=Math.PI;shell.add(arrival);
  plane(arrival,5.8,1.65,0,0,0,welcome);
  // The supplied vector artwork is centered and retains its native proportions.
- plane(arrival,4.3,4.3*316/1318,0,0,.012,own(new T.MeshBasicMaterial({map:textureFor('/assets/artstronomy-wordmark.svg'),transparent:true,toneMapped:false})));
+ plane(arrival,4.3,4.3*316/1318,0,0,.012,own(new T.MeshBasicMaterial({map:textureFor(url('assets/artstronomy-wordmark.svg')),transparent:true,toneMapped:false})));
  const exit=textTexture([{text:'YOUR NEXT ORBIT',size:60,y:80},{text:'CONTINUE TO THE EXHIBITION WEBSITE',size:28,y:139}],{width:1024,height:180});plane(shell,5,1.05,0,2.4,-23.85,exit);
  const poolData=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,d=Math.hypot((x-31.5)/32,(y-31.5)/32);poolData[i]=poolData[i+1]=poolData[i+2]=255;poolData[i+3]=Math.pow(Math.max(0,1-d),2)*255;}
  const poolTexture=own(new T.DataTexture(poolData,64,64));poolTexture.needsUpdate=true;

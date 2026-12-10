@@ -1,0 +1,11 @@
+.display, h1, h2, h3 { font-family: var(--f-display); font-weight: 380; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; font-optical-sizing: auto; color: var(--moon); }
+h1.t-mega, .t-mega { font-size: var(--t-mega); line-height: var(--t-mega-lh); letter-spacing: var(--t-mega-tr); }
+h1, .t-h1 { font-size: var(--t-h1); line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-tr); }
+h2, .t-h2 { font-size: var(--t-h2); line-height: var(--t-h2-lh); letter-spacing: var(--t-h2-tr); }
+h3, .t-h3 { font-size: var(--t-h3); line-height: var(--t-h3-lh); letter-spacing: var(--t-h3-tr); }
+/* Italic mixing: exactly one <em> per h1/h2, Fraunces italic in gold */
+h1 em, h2 em, .t-em { font-style: italic; font-weight: 300; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; color: var(--gold); }
+.body { font-size: max(15px, var(--t-body)); line-height: var(--t-body-lh); }
+.small { font-size: var(--t-small); line-height: var(--t-small-lh); }
+.mono { font-family: var(--f-mono); font-size: var(--t-mono); line-height: var(--t-mono-lh); text-transform: uppercase; letter-spacing: .08em; }
+.serif-i { font-family: var(--f-display); font-style: italic; font-weight: 300; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; }

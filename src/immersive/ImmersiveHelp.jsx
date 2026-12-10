@@ -15,8 +15,8 @@ export function ImmersiveHelp({ ready, motion, onMotion, gallery = false, childr
     return () => { clearTimeout(fade); clearTimeout(close); };
   }, [ready, cycle]);
   const text = fallback || (handheld
-    ? `${motion === 'active' ? 'Turn your device to look around.' : 'Drag to look around.'} ${gallery ? 'Tap the floor to walk there, or tap an artwork to walk closer and view its details.' : 'Tap a cockpit monitor to enter.'}`
-    : gallery ? 'Drag to look · WASD or arrow keys to walk · hover on artwork for details.' : 'Drag to look around · click a monitor to enter. Tab and Enter work too.');
+    ? `${motion === 'active' ? 'Turn your device to look around.' : 'Drag to look around.'} ${gallery ? 'Tap the floor to walk there, or tap an artwork to walk closer and view its details.' : 'Tap an object in the room to open it.'}`
+    : gallery ? 'Drag to look · WASD or arrow keys to walk · hover on artwork for details.' : 'Drag to look around · click an object to open it. Tab and Enter work too.');
   return <>
     <button ref={button} className="immersive-help-toggle" aria-label="Navigation help" aria-expanded={open} onClick={() => { if (open) setOpen(false); else setCycle(v=>v+1); }}>?</button>
     {open && ready && <aside ref={panel} className={`immersive-help ${leaving ? 'is-leaving' : ''}`} aria-label="Navigation help" onPointerEnter={()=>setLeaving(false)}>

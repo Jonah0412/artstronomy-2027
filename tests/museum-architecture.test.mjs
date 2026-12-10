@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {buildMuseum} from '../src/gallery/museum-architecture.js';
 import {exhibitLayout,visitPosition} from '../src/gallery/gallery-layout.js';
-import {creatorData} from '../src/cosmic/creators.js';
+import {galleryCreators} from '../src/gallery/creators-adapter.js';
 import {environmentQuality} from '../src/environments/quality.js';
 import {surfaceTexture} from '../src/environments/materials.js';
+
+const creatorData = galleryCreators();
 
 test('museum architecture never occludes any of the 22 artworks from its viewing stop',()=>{
  const resources=new Set(),own=x=>(resources.add(x),x),scene=new T.Scene(),shell=new T.Group(),exhibits=new T.Group();scene.add(shell,exhibits);

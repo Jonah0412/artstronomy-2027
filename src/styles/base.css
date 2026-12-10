@@ -1,0 +1,99 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--night); color-scheme: dark; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--moon);
+  font-family: var(--f-sans);
+  font-weight: 420;
+  font-size: max(15px, var(--t-body));
+  line-height: var(--t-body-lh);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.is-loading { overflow: hidden; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: var(--gold); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 1000; background: var(--gold); color: var(--ink); padding: 10px 16px; border-radius: 999px; font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; transition: top .2s; }
+.skip-link:focus { top: 12px; }
+
+/* Grain: one static 256² tile. No blending modes and no jitter, so it costs nothing while scrolling. */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 900; pointer-events: none; contain: strict;
+  background-image: var(--grain, none); background-size: 256px 256px;
+  opacity: .05;
+}
+
+/* Film layers */
+.film { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; background: var(--night); pointer-events: none; contain: strict; }
+.film__canvas { width: 100%; height: 100%; }
+.film-vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; contain: strict; background: radial-gradient(ellipse at center, transparent 55%, rgba(5,8,16,.55) 100%); }
+.stage { position: fixed; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
+
+main { position: relative; z-index: 10; }
+.section {
+  position: relative; z-index: 10; min-height: 100vh;
+  padding: calc(var(--header-h) + 56u) var(--pad-right) 96u var(--pad-left);
+  text-shadow: 0 1px 2px rgba(5,8,16,.7);
+  scroll-margin-top: 120u;
+}
+#gallery { scroll-margin-top: 0; }
+/* A soft local scrim behind a column of text, on whichever side the text sits. */
+.scrim-left::before, .scrim-right::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(13,20,36,.55), transparent 70%); }
+.scrim-right::before { background: linear-gradient(270deg, rgba(13,20,36,.55), transparent 70%); }
+.star { display: inline-block; width: .9em; height: .9em; vertical-align: -.08em; fill: currentColor; flex: none; }
+.section__inner { position: relative; max-width: 1240u; }
+.section-scrim { background: radial-gradient(ellipse at 30% 40%, rgba(13,20,36,.4), transparent 70%); }
+
+/* Reduced-motion: stills become CSS backgrounds */
+html.rm body { background: var(--night); }
+/* Each painting fills one screen at the top of its section, then fades into the night. */
+html.rm .section { background-color: var(--night); background-repeat: no-repeat; background-size: 100% max(100vh, 56.25vw), max(100%, 177.8vh) auto; background-position: top, center top; opacity: 0; transition: opacity .3s; }
+html.rm .section.rm-in { opacity: 1; }
+html.rm .section[data-chapter='prologue'] { background-image: linear-gradient(transparent 70%, var(--night)), var(--still-kf0); background-position: top, 62% top; }
+html.rm .section[data-chapter='atelier'] { background-image: linear-gradient(transparent 70%, var(--night)), var(--still-kf1); background-position: top, 40% top; }
+html.rm .section[data-chapter='orrery'] { background-image: linear-gradient(transparent 70%, var(--night)), var(--still-kf2); }
+html.rm .section[data-chapter='gallery'] { background-image: linear-gradient(transparent 70%, var(--night)), var(--still-kf3); }
+html.rm .section[data-chapter='nights'], html.rm .section[data-chapter='visit'] { background-image: linear-gradient(transparent 70%, var(--night)), var(--still-kf4); }
+html.rm .section[data-chapter='finale'] { background-image: linear-gradient(transparent 70%, var(--night)), var(--still-kf5); }
+/* Phones get the 9:16 paintings. */
+@media (max-width: 767px) {
+  html.rm .section[data-chapter] { background-size: 100% max(100vh, 177.8vw), max(100%, 56.25vh) auto; background-position: top, center top; }
+}
+html.rm .section[data-chapter='visit']::before, html.rm .section[data-chapter='gallery']::before, html.rm .section[data-chapter='orrery']::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(13,20,36,.5); pointer-events: none; }
+html.rm .section { isolation: isolate; }
+
+.u-mono { font-family: var(--f-mono); font-size: var(--t-mono); line-height: var(--t-mono-lh); text-transform: uppercase; letter-spacing: .08em; font-weight: 400; }
+.u-sr { position: absolute; left: -9999px; }
+
+@media (max-width: 767px) {
+  .section { padding-top: calc(var(--header-h) + 64px); padding-bottom: 64px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) { .section { padding-bottom: 120px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+.film-poster { position: fixed; inset: 0; z-index: 0; background-size: cover; background-position: 62% 45%; pointer-events: none; contain: strict; }
+@media (max-width: 767px) { .film-poster { background-position: 50% 45%; } }
+
+/* Phones and tablets. The painting is sized to the tallest the viewport gets, so it is not resized
+   every time the browser's toolbar slides away, and nothing full-screen is blended over it. */
+@media (pointer: coarse) {
+  .film, .film-poster, .film-vignette { bottom: auto; height: 100vh; height: 100lvh; }
+  body::after { display: none; }
+}

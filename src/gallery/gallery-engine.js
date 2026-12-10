@@ -1,5 +1,6 @@
 import { ensureInstrumentFonts, fitCanvasText } from '../observatory/canvas-type.js';
 import * as THREE from 'three';
+import { asset } from '../lib/asset.js';
 import { floorDestination } from './tap-navigation.js';
 import { initialPixelRatio, createRenderBudget, createFrameGate } from '../performance/render-budget.js';
 import { isHandheld } from '../immersive/device-look.js';
@@ -79,7 +80,7 @@ export function createGallery({ host, overlay, creators, onSelect, onStatus, onM
     texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     textures.set(src, texture); own(texture); return texture;
   }
-  const museum=buildMuseum({shell,exhibits,layout,own,textureFor,textTexture,quality,fallback:renderer.isCSSFallback});
+  const museum=buildMuseum({shell,exhibits,layout,own,textureFor,textTexture,quality,fallback:renderer.isCSSFallback,url:asset});
   const {objects,artMeshes}=museum;
   let composer=null,bloom=null,reflector=null,environment=null;
   if(!renderer.isCSSFallback){
@@ -341,7 +342,7 @@ export function createGallery({ host, overlay, creators, onSelect, onStatus, onM
       disposed = true; sensors.dispose(); vr?.dispose();
       listeners.forEach(remove => remove()); observer.disconnect(); renderer.setAnimationLoop(null);
       xrSession?.end().catch(() => {}); resources.forEach(resource => resource.dispose());
-      if(document.pointerLockElement===canvas)document.exitPointerLock?.();bloom?.dispose();composer?.dispose();environment?.dispose();renderer.dispose(); canvas.remove();
+      if(document.pointerLockElement===canvas)document.exitPointerLock?.();bloom?.dispose();composer?.dispose();environment?.dispose();renderer.dispose();renderer.forceContextLoss?.(); canvas.remove();
     },
   };
 }

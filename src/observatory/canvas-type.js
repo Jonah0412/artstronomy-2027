@@ -1,15 +1,10 @@
-export const INSTRUMENT_FONT = '"Poppins", sans-serif';
+// Canvas text uses the same sans as the rest of the site.
+export const INSTRUMENT_FONT = '"Instrument Sans Variable", system-ui, sans-serif';
 let readiness;
 export function ensureInstrumentFonts() {
   if (!globalThis.document?.fonts) return Promise.resolve();
-  return readiness ||= Promise.allSettled([
-    document.fonts.load('400 24px "Poppins"'),
-    document.fonts.load('500 34px "Poppins"'),
-    document.fonts.load('600 34px "Poppins"'),
-    document.fonts.load('700 34px "Poppins"'),
-    document.fonts.load('800 34px "Poppins"'),
-    document.fonts.load('900 34px "Poppins"'),
-  ]);
+  return readiness ||= Promise.allSettled([400, 500, 600, 700].map((weight) =>
+    document.fonts.load(`${weight} 34px "Instrument Sans Variable"`)));
 }
 // Fit without horizontal distortion or ellipsis: every verified name survives.
 export function fitCanvasText(ctx, text, width, preferredSize, family = INSTRUMENT_FONT, weight = 500) {

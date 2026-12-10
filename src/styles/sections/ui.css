@@ -1,0 +1,19 @@
+.dd { display: inline-flex; align-items: center; vertical-align: middle; }
+.dd__glyph { display: block; flex: none; overflow: visible; }
+.dd__gap { display: inline-block; }
+.dd__dot { fill: rgba(255,254,246,.10); }
+.dd__lit { filter: drop-shadow(0 0 4px rgba(255,212,0,.6)); }
+.dd__dot--lit { fill: #ffd400; opacity: 1; transform-box: fill-box; transform-origin: center; animation: dotpop .15s ease-out; }
+@keyframes dotpop { 0% { transform: scale(.3); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+html.rm .dd__dot--lit { animation: none; }
+
+.sticker { display: block; flex: none; max-width: 240px; max-height: 240px; user-select: none; -webkit-user-drag: none; }
+.sticker-sprite { flex: none; image-rendering: auto; }
+.trail-host { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.trail-sticker { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+
+.marquee { position: relative; z-index: 10; height: 44u; min-height: 36px; border-block: 1px solid var(--rule); background: rgba(13,20,36,.78); overflow: hidden; display: flex; align-items: center; }
+.marquee__track { display: flex; align-items: center; gap: 28u; white-space: nowrap; font-family: var(--f-mono); font-size: 14u; letter-spacing: .08em; text-transform: uppercase; will-change: transform; padding-left: 28u; text-shadow: none; }
+.marquee__star { color: var(--gold); }
+.marquee__sticker { width: 28u; height: 28u; min-width: 24px; min-height: 24px; object-fit: contain; }
+@media (max-width: 767px) { .marquee__track { font-size: 12px; gap: 18px; } }

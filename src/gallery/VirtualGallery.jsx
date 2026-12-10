@@ -1,6 +1,6 @@
-import { creatorCount } from '../observatory/content.js';
 import { useEffect, useRef, useState } from 'react';
-import { creatorData } from '../cosmic/creators.js';
+import { galleryCreators } from './creators-adapter.js';
+import { asset } from '../lib/asset.js';
 import { createGallery } from './gallery-engine.js';
 import {MuseumMap} from './MuseumMap.jsx';
 import { wrapExhibit } from './gallery-layout.js';
@@ -8,6 +8,9 @@ import { ImmersiveHelp } from '../immersive/ImmersiveHelp.jsx';
 import { isHandheld } from '../immersive/device-look.js';
 import { VRControl } from '../immersive/VRControl.jsx';
 import './virtual-gallery.css';
+
+const creatorData = galleryCreators(asset);
+const creatorCount = creatorData.length;
 
 export function VirtualGallery({ onWebsite, onClose, busy=false, onReady=()=>{} }) {
   const host=useRef(null),overlay=useRef(null),engine=useRef(null);
@@ -18,7 +21,7 @@ export function VirtualGallery({ onWebsite, onClose, busy=false, onReady=()=>{} 
   const [motion,setMotion]=useState('off'),[xr,setXR]=useState(false),[xrSupported,setXRSupported]=useState(false);
   const [vr,setVR]=useState(false);
   const [error,setError]=useState(''),[ready,setReady]=useState(false),[atEnd,setAtEnd]=useState(false),[endDismissed,setEndDismissed]=useState(false);
-  const [status,setStatus]=useState('Opening the orbital art museum…');
+  const [status,setStatus]=useState('Opening the Long Gallery…');
   useEffect(()=>{
     let active=true;
     try {
@@ -41,8 +44,8 @@ export function VirtualGallery({ onWebsite, onClose, busy=false, onReady=()=>{} 
   return <section ref={overlay} className={`virtual-gallery ${xr?'virtual-gallery--xr':''}`} aria-label="ARTStronomy virtual exhibition">
     <div ref={host} className="virtual-gallery__scene" />
     <VRControl available={ready&&engine.current?.supportsVR&&!xr} disabled={busy} active={vr} onEnter={()=>engine.current?.startVR()} onExit={()=>engine.current?.endVR()}/>
-    <header className="virtual-gallery__heading"><h2>Orbital Art Museum <span className="virtual-gallery__beta">Beta</span></h2></header>
-    <button className="virtual-gallery__back" onClick={()=>{if(xr)engine.current?.endAR();else onClose();}} aria-label={xr?'Exit walk-in AR':'Back to spaceship'}>{xr?'Exit AR':'Back to ship'}</button>
+    <header className="virtual-gallery__heading"><h2>The Long Gallery <span className="virtual-gallery__beta">Beta</span></h2></header>
+    <button className="virtual-gallery__back" onClick={()=>{if(xr)engine.current?.endAR();else onClose();}} aria-label={xr?'Exit walk-in AR':'Back to the study'}>{xr?'Exit AR':'Back to the study'}</button>
     <span className="sr-only" role="status">{status}</span>
     <ImmersiveHelp ready={(ready||!!error)&&!busy&&!vr} gallery fallback={xr?'Move your phone or tablet to explore. Open help to visit another creator.':''} motion={xr?'unavailable':motion} onMotion={enable=>enable?engine.current?.startMotion(true):engine.current?.stopMotion()}>
       {xrSupported&&!xr&&<button onClick={()=>engine.current?.startAR()}>Start walk-in AR</button>}

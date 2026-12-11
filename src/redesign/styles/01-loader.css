@@ -1,0 +1,23 @@
+/* loader */
+#loader{position:fixed;inset:0;z-index:50;background:radial-gradient(80% 60% at 50% 40%,#1a2340 0%,var(--night) 70%);transition:opacity .8s var(--ease)}
+#loader .wm{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));width:clamp(120px,14vw,170px);opacity:.9}
+#count{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom));font:600 clamp(96px,17vw,220px)/.8 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#drawWrap{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .6s}
+#drawWrap.on{opacity:1}
+#drawLabel{position:absolute;left:50%;top:calc(50% - min(28vh,190px));transform:translateX(-50%);white-space:nowrap}
+#guide{width:min(56vh,72vw,380px);height:auto;overflow:visible}
+#guide .dot{fill:none;stroke:rgba(255,254,246,.5);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round;stroke-linejoin:round}
+#guide .gold{fill:none;stroke:var(--gold);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(255,212,0,.7))}
+#guide .hint{fill:var(--moon);filter:drop-shadow(0 0 8px #fff)}
+#guide .dot{stroke:rgba(255,254,246,.75);stroke-width:2.5}
+#gPts circle{fill:rgba(255,254,246,.35);stroke:none;transition:fill .2s}
+#gPts circle.hit{fill:var(--gold);filter:drop-shadow(0 0 6px rgba(255,212,0,.9))}
+#gPts circle.s0{fill:var(--gold);animation:gsP 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gsP{50%{transform:scale(1.7)}}
+#guide .gStart{font:500 9px var(--mono,monospace);letter-spacing:.2em;fill:var(--gold)}
+#ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));color:var(--m2);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px;opacity:0;transition:opacity .4s}
+#drawWrap.on~#skip{opacity:1}
+#tryAgain{position:absolute;left:50%;bottom:22vh;transform:translateX(-50%);color:var(--m2);font-size:15px;opacity:0;transition:opacity .3s;white-space:nowrap}
+@media (max-width:640px){#drawLabel{white-space:normal;width:86vw;text-align:center;line-height:1.6;font-size:11px;top:calc(50% - min(30vh,210px))}#tryAgain{white-space:normal;width:86vw;text-align:center;font-size:14px;bottom:18vh}}
+

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1424" />
+    <title>ARTStronomy 2026 — Many Visions, One Creative Universe</title>
+    <meta name="description" content="Draw a star to enter, scroll through the ARTStronomy 2026 story, meet five planets, draw three nights of constellations and board the ship. 18–20 December 2026, GMBB Level 5, Kuala Lumpur." />
+    <link rel="icon" type="image/png" href="%BASE_URL%assets/artstronomy-logo.png" />
+  </head>
+  <body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="cursor"></div>
+
+<!-- 3: opening story -->
+<div class="layer" id="open" aria-label="Opening story">
+  <img id="hoshiR" src="%BASE_URL%redesign/assets/hoshi-happy.webp" alt="">
+  <p class="hl tl disp" id="h1" data-rb="blur"><em>Every</em> artist</p>
+  <p class="hl br disp" id="h2" data-rb="split">starts as <em>stardust</em></p>
+  <p class="hl tl disp" id="h3" data-rb="blur"><em>Four</em> years of</p>
+  <p class="hl br disp" id="h4" data-rb="split">late <em>nights</em></p>
+  <p class="hl c disp" id="h5" data-rb="blur">Sketches, <em>drafts</em>, deadlines</p>
+</div>
+
+<!-- 4: gate 1 -->
+<div class="layer" id="g1" aria-label="Hold gate">
+  <div class="gate"><div class="ringW hit" id="ring1" role="button" tabindex="0" aria-label="Press and hold this button to continue">
+    <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54"/></svg><div class="core"></div>
+    <span class="hbtn" aria-hidden="true"><b>HOLD</b><small>press &amp; hold</small></span><span class="ringL mono">Keep holding until the stars are born</span></div></div>
+  <p class="g1step mono" id="g1step" aria-live="polite"><b>Step 1 of 2</b><span id="g1stepT">Drag the 4 rocks into the circle</span><em id="g1cnt">0 / 4</em></p>
+  <div id="rk"></div>
+</div>
+<div class="layer" id="born"><div class="shoots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="hl c disp" data-rb="split">Stars are <em>born</em></p><p class="bhint mono" id="bhint">Tap anywhere to light a star</p></div>
+
+<!-- 5: map -->
+<div class="layer" id="map" aria-label="Meet the Stars">
+  <div class="frame">
+    <h2 class="disp" data-rb="rise">Meet the <em class="rb-shiny">Stars</em></h2>
+    <p class="sub" id="msub">Keep scrolling to fly out, one orbit at a time</p>
+    <div class="sys" id="sys"><div class="world" id="world"><button class="hoshiC hit" id="hoshiC" aria-label="Hoshi, tap to say hi"><span class="halo"></span><span class="halo h2"></span><svg class="hring" viewBox="0 0 96 96"><path id="bp" d="M48 48 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" fill="none"/><text><textPath href="#bp">MEET THE STARS · MEET THE STARS · MEET THE STARS ·</textPath></text></svg><img id="hoshiI" src="%BASE_URL%redesign/assets/hoshi-happy.webp" alt=""></button></div></div>
+    <div class="mcard hit" id="mcard" aria-live="polite"></div>
+    <div class="mdots hit" id="mdots"></div>
+  </div>
+</div>
+
+<!-- 6: nights -->
+<div class="layer" id="nights" aria-label="Three Nights"></div>
+<canvas id="nInk" aria-hidden="true"></canvas><p class="nGuide mono" id="nGuide" aria-live="polite"><b id="nGuideT">Drag from the glowing star to the next one</b><em id="nGuideN">1 / 6</em></p>
+
+<!-- 7: gate 2 + ship -->
+<div class="layer" id="g2" aria-label="Board the ship">
+  <div class="gate"><div class="rings3"><i style="width:300px;height:300px"></i><i style="width:230px;height:230px"></i><i style="width:170px;height:170px"></i></div>
+  <div class="ringW hit" id="ring2" role="button" tabindex="0" aria-label="Drag the launch button into the circle, then press and hold to board the ship">
+    <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54"/></svg><div class="core"></div>
+    <span class="lbtn" aria-hidden="true"><span class="lrim"></span><span class="lface"><svg viewBox="0 0 24 24"><path d="M12 2.5c3.2 2.4 4.8 6 4.8 10.2l2.4 2.6v3.2l-3.6-1.6H8.4l-3.6 1.6v-3.2l2.4-2.6C7.2 8.5 8.8 4.9 12 2.5z"/><circle cx="12" cy="9.6" r="1.9" class="win"/><path d="M10.2 18.4h3.6l-1.8 3.1z" class="fl"/></svg><b>BOARD</b></span></span></div></div>
+  <p class="g2hint mono" id="g2hint">Drag the launch button into the circle</p>
+  <p class="gateTitle disp">Board the <em>ship</em></p>
+</div>
+<div class="layer" id="ship" aria-label="Spaceship">
+  <div class="deck"></div><div id="shipHost"></div><div class="shade"></div>
+  <div class="dframe" id="dframe"><div class="dtitle"><span class="mono" data-rb="scramble">ARTSTRONOMY · SHIP DECK</span><small>Tap a glowing dot to visit a station. Drag to turn the ship.</small></div>
+    <div id="hots"></div><div class="dcard" id="dcard" role="dialog" aria-label="Station"></div></div>
+  <div class="stbar">
+    <button class="home hit" id="stHome"><i>BACK TO</i><b>Start</b></button>
+    <div class="sts">
+      <button class="hit" id="stAR"><i>01</i><b>AR camera</b></button>
+      <button class="hit" id="stHand"><i>02</i><b>Hand tracking</b></button>
+      <button class="hit" id="stVisit"><i>03</i><b>Plan your visit</b></button>
+      <button class="hit" id="stGame"><i>04</i><b>Mini game</b></button>
+    </div>
+  </div>
+
+</div>
+<div class="scanM" id="scanM" role="dialog" aria-modal="true" aria-label="Hand tracking"><div class="box"><div class="top"><b>Hand tracking</b><p>Pinch in front of the camera to tune the radio dial. No camera here? Press and drag inside the camera box.</p><button class="bbtn" id="scanX">Back to the ship</button></div><div id="scanHost" style="flex:1;display:flex"></div></div></div>
+<div class="scanM arcM" id="arcM" role="dialog" aria-modal="true" aria-label="Mini games"><div class="box"><div id="arcHost" style="flex:1;display:flex"></div></div></div>
+<div id="warp"></div>
+<p id="aboardT" class="disp" aria-live="polite" data-rb="split">Make it <em>aboard</em></p>
+
+<!-- HUD -->
+<header id="hud">
+  <button id="snd" class="glass" aria-label="Sound off" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  <div id="ruler"><button id="rulerB" aria-label="Chapters" style="position:absolute;inset:0"></button><div id="ticks"></div><span id="ly" class="mono">Launch · −5.0 LY</span><nav id="chap" class="glass" aria-label="Chapters"></nav></div>
+  <button id="cnt" class="glass" aria-label="Sticker sheet"><svg viewBox="0 0 24 24"><path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5Z"/></svg><b id="cntN">0 / 16</b></button>
+</header>
+<div id="hint" class="glass mono">Scroll</div>
+<div id="dock"><button id="visitB">Plan your visit</button><button id="menuB" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 9h14M5 15h14"/></svg></button></div>
+
+<!-- loader -->
+<div id="loader">
+  <img class="wm" src="%BASE_URL%redesign/assets/wordmark.svg" alt="ARTStronomy">
+  <div id="count">0</div>
+  <div id="drawWrap">
+    <p id="drawLabel" class="mono">Trace the dotted star · start at the glowing tip</p>
+    <svg id="guide" viewBox="-110 -110 220 220"><polygon class="dot" id="gStar"/><polyline class="gold" id="gGold" points=""/><circle class="hint" id="gHint" r="4"/><g id="gPts"></g><text class="gStart" x="0" y="-118" text-anchor="middle">START</text></svg>
+    <canvas id="ink"></canvas>
+  </div>
+  <button id="skip" class="kbSkip">Skip drawing (keyboard)</button>
+  <p id="tryAgain">Nearly. Try a bigger star.</p>
+</div>
+
+<div id="flash"></div>
+<div id="whiteout" aria-hidden="true"><div class="ldr">
+  <div class="ldrArt"><svg class="lcon" viewBox="80 0 60 100" aria-hidden="true"><path pathLength="1" d="M88.2 18.8L109.8 8L120.3 23.3L113.1 51.8L108.5 55.7L103.6 58.9L88.2 18.8M103.6 58.9L96.1 92M113.1 51.8L131.8 85.7"/>
+    <g><circle cx="88.2" cy="18.8" r="2.4"/><circle cx="109.8" cy="8" r="1.5"/><circle cx="120.3" cy="23.3" r="1.9"/><circle cx="113.1" cy="51.8" r="1.6"/><circle cx="108.5" cy="55.7" r="1.7"/><circle cx="103.6" cy="58.9" r="1.6"/><circle cx="96.1" cy="92" r="1.7"/><circle cx="131.8" cy="85.7" r="2.4"/></g></svg>
+    <img class="lhoshi" src="%BASE_URL%redesign/assets/hoshi-happy.webp" alt=""></div>
+  <p class="ltxt mono" id="ldrT">Back to the launch pad</p><div class="lbar"><i></i></div></div></div>
+<div id="pop"><img id="popI" alt=""><span class="mono" id="popT">+1 sticker</span></div>
+<div id="toast" class="glass"></div>
+
+<div class="modal" id="game"><div class="sheet" id="gsheet">
+  <header><div><h3 id="gTitle"><i></i><span></span></h3><p id="gSub"></p></div><button class="x" id="gX" aria-label="Back to the map"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></header>
+  <div class="gbody" id="gBody"></div>
+  <div class="gfoot" id="gFoot"></div>
+</div></div>
+<div class="modal" id="cardM"></div>
+<div class="modal menuM" id="menuM" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mtop flex items-center justify-between gap-4 px-5 md:px-10 pt-[max(16px,env(safe-area-inset-top))] pb-4">
+    <div class="flex flex-col gap-1"><b class="font-plex text-[12px] tracking-[.2em] text-gold font-medium">ARTSTRONOMY 2026</b><span class="text-[13px] text-moon/60">Faculty of Creative Industries · UTAR</span></div>
+    <button class="mx" id="menuX" aria-label="Close the menu"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <nav id="fmHost"></nav>
+  <div class="mbot flex justify-between gap-4 px-5 md:px-10 py-4 font-plex text-[11px] tracking-[.16em] text-moon/55"><span>18–20 DEC 2026</span><span>GMBB · LEVEL 5 · KUALA LUMPUR</span></div>
+</div>
+<div class="modal visitM" id="visitM" role="dialog" aria-modal="true" aria-label="Plan your visit"><div class="vwrap h-full overflow-y-auto" id="visitBody"></div></div>
+<div class="modal arM" id="arM" role="dialog" aria-modal="true" aria-label="AR camera">
+  <div class="vf" id="arVf"><video id="arV" playsinline muted></video><img id="arImg" alt="Your photo"><div class="ret"><i></i><i></i><i></i><i></i></div><div class="scanl" id="arScan"></div>
+    <div class="arPop" id="arPop" aria-live="polite"></div></div>
+  <div class="arTop"><span class="chip mono" id="arSt">Starting the camera</span><button class="x" id="arX" aria-label="Close the AR camera"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div class="arBot"><p class="arMsg" id="arMsg">Point the camera at a Hoshi sticker or the poster.</p><div class="strip" id="arStrip"></div><div class="arRow"><b class="mono" id="arN">0 / 15 found</b><label class="shot" id="arShot"><input type="file" accept="image/*" capture="environment" id="arFile">Take or choose a photo</label></div></div>
+</div>
+<div class="modal" id="panelM"></div>
+    <noscript>ARTStronomy 2026 — 18–20 December 2026, GMBB Level 5, Kuala Lumpur. Free entrance. Please enable JavaScript.</noscript>
+    <script type="module" src="/src/redesign/main.js"></script>
+  </body>
+</html>

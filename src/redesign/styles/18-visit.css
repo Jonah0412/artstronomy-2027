@@ -1,0 +1,3 @@
+/* Plan your visit */
+.modal.visitM{background:radial-gradient(90% 70% at 80% 0%,#1a2340 0%,var(--night) 60%);color:var(--moon)}
+.visitM .vh em{font-style:italic}

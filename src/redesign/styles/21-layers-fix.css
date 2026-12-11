@@ -1,0 +1,3 @@
+/* Hidden or fading layers never catch taps, even on children that normally take them (.hit). */
+.layer[data-inert] .hit, .layer[data-inert] button, .layer[data-inert] [role=button] { pointer-events: none !important; }
+.day[style*="visibility: hidden"] .hit, .day[style*="visibility: hidden"] button { pointer-events: none !important; }

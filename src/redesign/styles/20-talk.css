@@ -1,0 +1,24 @@
+/* talk card */
+.tcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 90px);overflow:auto;border-radius:22px;background:rgba(13,20,36,.94);border:1px solid var(--rule2);animation:up .45s var(--ease);touch-action:pan-y;overscroll-behavior:contain}
+.tcard .vis{position:relative;aspect-ratio:16/10;border-radius:22px 22px 0 0;overflow:hidden;background:var(--night)}
+.tcard .vis canvas{position:absolute;inset:0;width:100%;height:100%}
+.tcard .vis img,.tcard .vis video{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .in{padding:18px 22px 22px}
+.tcard .k{font:500 11px var(--mono);letter-spacing:.12em;color:var(--gold)}
+.tcard h3{font:400 clamp(32px,4vw,44px)/1 var(--disp);margin:8px 0 10px}
+.tcard h3 em{color:var(--pc)}
+.tcard .tt{font:italic 400 20px/1.2 var(--disp);color:var(--moon);margin:0 0 10px}
+.tcard p{margin:0 0 16px;color:var(--m2);font-size:15px;line-height:1.5}
+.tcard .a1{width:100%;height:48px;border-radius:999px;background:var(--moon);color:var(--ink);font-weight:600;font-size:15px}
+.tcard .tx{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(13,20,36,.7);display:grid;place-items:center;border:1px solid var(--rule2)}
+.tcard .tx svg{width:14px;height:14px;stroke:var(--moon);stroke-width:2}
+
+.crew.full{top:0;max-height:none;border-radius:0;border:0;box-shadow:none;background:transparent;animation:none}
+.crew.full header{padding:14px 18px 6px;align-items:center}
+.crew.full .crewList{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:8px 18px 22px}
+.crew.full .cr{flex-direction:column;align-items:flex-start;gap:12px;padding:16px;min-height:150px;border-radius:16px;animation:crIn .5s var(--ease) both}
+@keyframes crIn{from{opacity:0;transform:translateY(14px)}}
+.crew.full .cr i{width:52px;height:52px;font-size:16px}
+.crew.full .cr b{font:400 21px/1.1 var(--disp)}
+.crew.full .cr .go{margin-top:auto;font:500 11px var(--mono);letter-spacing:.08em;color:var(--pc);font-style:normal}
+@media (max-width:640px){.crew.full .crewList{grid-template-columns:1fr 1fr;gap:8px;padding:6px 12px 16px}.crew.full .cr{min-height:128px;padding:12px}.crew.full .cr b{font-size:17px}}

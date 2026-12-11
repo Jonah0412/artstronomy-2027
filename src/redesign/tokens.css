@@ -1,0 +1,14 @@
+/* Brand tokens as Tailwind theme values. Only these colours, no others (coral is only for "off the line" strokes and misses). */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-night: #0d1424;   /* ink */
+  --color-moon: #fffef6;
+  --color-gold: #ffd400;
+  --color-ink: #0a0f1b;
+  --color-coral: #ff6b5b;
+  --font-disp: "Fraunces Variable", Fraunces, Georgia, serif;
+  --font-body: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --font-plex: "IBM Plex Mono", ui-monospace, monospace;
+}

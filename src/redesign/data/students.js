@@ -1,0 +1,7 @@
+// Student roster and helpers. These names are the ones already in the repo; project titles are sample data until the real list is wired in.
+export const ROSTER=[['ADAM CHUA BOON POH','Web Design'],['ANDRE CHAN WAI CHENG','Web Design'],['CHONG JIA YEE','Web Design'],['CHONG XIN NI','Web Design'],['CHOO FEI LING','Web Design'],['CHUAH MIN HUEI','Web Design'],['CHUNG POH TIM','Web Design'],['MONG FOO YUEN','Web Design'],['ONG LI JIN','Web Design'],['ONG XIAO QIAN','Web Design'],['TEW YING XUAN','Web Design'],['WONG LIH YEUAN','Web Design'],['LEANNE QUA LEA YAN','Branding'],['NG WEI NI','Branding'],['TEY KAI XIN','Branding'],['YONG ZHI LING','Branding'],['LIM SOON TECK','Publishing'],['WEE DING WEN','Advertising'],['CHONG ZHI JING','Mix Media'],['JESLYN TAN YUAN WEN','3D Animation'],['NICOLE SARA MOHAN','3D Animation'],['YANG, WENRUI','2D Animation']];
+export const ANIM=['Mix Media','3D Animation','2D Animation'];
+export const nice=n=>n.toLowerCase().replace(/(^|[\s,(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+export const initials=n=>n.replace(/,/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');
+export const crewOf=k=>ROSTER.filter(([n,c])=>(ANIM.includes(c)?'Animation':c)===k).map(([n,c])=>({name:nice(n),sub:c}));
+export const COVER={'Web Design':'project-web-publishing','Publishing':'project-web-publishing','Branding':'project-graphic-design','Advertising':'project-graphic-design','Animation':'project-animation'};

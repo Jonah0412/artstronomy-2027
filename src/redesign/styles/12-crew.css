@@ -1,0 +1,19 @@
+/* student card (v6) */
+.scard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 90px);overflow:auto;border-radius:24px;background:var(--navy);color:var(--moon);border:1px solid var(--rule2);box-shadow:0 30px 80px rgba(0,0,0,.55);animation:up .45s var(--ease);touch-action:pan-y;overscroll-behavior:contain}
+.sc-cover{position:relative;aspect-ratio:16/10;background:var(--pc);display:grid;place-items:center}
+.sc-cover img{height:78%;width:auto;display:block;position:relative;z-index:1}
+.sc-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--navy))}
+.sc-cover .flag{position:absolute;left:14px;top:14px;z-index:1;background:var(--gold);color:var(--ink);font:500 10px var(--mono);letter-spacing:.08em;padding:5px 9px;border-radius:999px}
+.sc-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(13,20,36,.7);display:grid;place-items:center;border:1px solid var(--rule2)}
+.sc-x svg{width:14px;height:14px;stroke:var(--moon);stroke-width:2}
+.sc-body{position:relative;padding:0 22px 22px;margin-top:-34px}
+.sc-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:var(--ink);font:600 20px var(--mono);border:4px solid var(--navy);box-shadow:0 0 0 2px var(--pc)}
+.sc-k{font:500 11px var(--mono);letter-spacing:.12em;color:var(--pc);margin:14px 0 6px}
+.scard h4{font:400 clamp(28px,4vw,36px)/1.02 var(--disp);margin:0 0 10px}
+.sc-t{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;padding:6px 10px;border-radius:8px;border:1px dashed var(--rule2);color:var(--m2);margin-bottom:12px}
+.scard p{margin:0 0 16px;color:var(--m2);font-size:15px;line-height:1.5}
+.sc-b{width:100%;height:48px;border-radius:999px;border:1px solid var(--rule2);color:var(--m2);font-weight:600}
+.sc-close{position:absolute;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 6px);text-align:center;color:var(--m2);font:500 11px var(--mono);letter-spacing:.12em;pointer-events:none}
+.cr{transition:transform .25s var(--ease),border-color .2s,background .2s}
+.cr:hover,.cr:focus-visible{transform:translateY(-2px);border-color:var(--pc);background:rgba(255,254,246,.08)}
+.cr i{box-shadow:0 0 0 3px var(--navy),0 0 0 4px var(--pc)}

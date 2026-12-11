@@ -1,0 +1,26 @@
+/* Three Nights: visitors draw each constellation themselves */
+#nInk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;opacity:0;transition:opacity .4s}
+#nInk.on{opacity:1}
+.nGuide{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 170px);transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(13,20,36,.82);border:1px solid rgba(255,212,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--moon);white-space:nowrap;z-index:7;opacity:0;visibility:hidden;transition:opacity .35s,border-color .3s;pointer-events:none}
+.nGuide.on{opacity:1;visibility:visible}.nGuide b{font-weight:500}.nGuide em{font-style:normal;background:var(--gold);color:var(--ink);border-radius:999px;padding:4px 10px;font-weight:600}
+.nGuide.miss{border-color:var(--coral)}.nGuide.miss b{color:var(--coral)}
+.cst .ev.nextS .ring{opacity:1;animation:nxS 1.2s ease-in-out infinite}
+@keyframes nxS{50%{transform:scale(1.7);opacity:.25}}
+@media (max-width:640px){.nGuide{white-space:normal;width:min(340px,90vw);border-radius:18px;justify-content:space-between;text-align:left;font-size:10.5px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 168px)}}
+#born .bhint{position:absolute;left:50%;top:clamp(78px,13vh,130px);transform:translateX(-50%);margin:0;padding:9px 16px;border-radius:999px;background:rgba(13,20,36,.7);border:1px solid rgba(255,212,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--gold);font-size:12px;letter-spacing:.16em;white-space:nowrap;pointer-events:none;animation:nxb 1.8s ease-in-out infinite}
+.shoots i{position:absolute;top:-10%;width:2px;height:130px;background:linear-gradient(transparent,#fffef6);border-radius:2px;filter:drop-shadow(0 0 6px #ffd400);opacity:0;transform:rotate(35deg);animation:shoot 3.6s linear infinite}
+.shoots i:nth-child(1){left:20%}.shoots i:nth-child(2){left:48%;animation-delay:1.2s}.shoots i:nth-child(3){left:76%;animation-delay:2.1s}.shoots i:nth-child(4){left:34%;animation-delay:2.8s}.shoots i:nth-child(5){left:90%;animation-delay:.6s}
+@keyframes shoot{0%{opacity:0;translate:0 0}8%{opacity:1}30%{opacity:0;translate:-38vh 62vh}100%{opacity:0;translate:-38vh 62vh}}
+@media (prefers-reduced-motion:reduce){.shoots{display:none}}
+.gateTitle{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);font-size:clamp(36px,6vw,80px);white-space:nowrap}
+@media (max-width:640px){.gateTitle{bottom:auto;top:clamp(84px,13vh,120px);font-size:40px}}
+#g1 .hosh{position:absolute;left:calc(50% - min(40vw,420px));top:50%;width:clamp(120px,16vw,220px);transform:translateY(-55%) rotate(-8deg)}
+#g1 .pencil{position:absolute;left:calc(50% + 90px);top:calc(50% + 40px);width:clamp(160px,20vw,300px);height:18px;transform:rotate(-24deg);transform-origin:left center;background:linear-gradient(90deg,#f0d3aa 0 7%,var(--paper) 7% 88%,var(--coral) 88%);clip-path:polygon(0 50%,7% 0,100% 0,100% 100%,7% 100%);border-radius:2px}
+@media (max-width:640px){#g1 .hosh{left:6vw;top:28%;width:120px}#g1 .pencil{left:55%;top:66%;width:150px}.ringL{left:50%;top:calc(50% + 78px);transform:translateX(-50%)}}
+.rings3 i{position:absolute;left:50%;top:50%;border-radius:50%;border:2px dashed rgba(86,198,181,.7);transform:translate(-50%,-50%)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+#whiteout{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none;z-index:45;display:grid;place-items:center;transition:opacity .3s}
+#whiteout.on{opacity:1}
+#whiteout i{width:36px;height:36px;border-radius:50%;border:3px solid rgba(13,20,36,.2);border-top-color:var(--night);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+

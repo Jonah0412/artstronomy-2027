@@ -108,13 +108,13 @@ async function boot(page) {
     await closeAllNow();
   }
 
-  // item 7 opens Plan your visit
+  // item 7 opens Plan your visit. The dock hides at the gate (by design), so go back to Launch first.
   await ensure();
+  await page.evaluate(() => window.__redesign.API.jump(0));
+  await sleep(1500);
   await page.click('#menuB');
   await waitOn('#menuM');
   await sleep(900);
-  const dbg = await page.evaluate(() => ({ menu: document.querySelector('#menuM').className, modal: window.__redesign.S.modal, items: document.querySelectorAll('#fmHost .flowing-menu__item').length, cur: window.__redesign.S.cur }));
-  console.log('  state before item 7:', JSON.stringify(dbg));
   await page.click('#fmHost .flowing-menu__item:nth-child(7) .flowing-menu__link', { timeout: 8000 });
   check('menu item "Plan your visit" opens the visit sheet', await waitOn('#visitM', 4000));
   await closeAllNow();
@@ -154,6 +154,21 @@ async function boot(page) {
   const after = await countText();
   const n = (t) => parseInt(t, 10);
   check('award("star") increments the counter', hadStar ? n(after) === n(before) : n(after) === n(before) + 1, `${before} -> ${after} (already had star: ${hadStar})`);
+  // a sticker that is not collected yet must add exactly one (ship 4, day0 12, day1 11, day2 13, gate 9)
+  for (const [key, num] of [['ship', 4], ['day0', 12], ['day1', 11], ['day2', 13], ['gate', 9]]) {
+    await page.click('#cnt');
+    await waitOn('#panelM');
+    const had = await page.evaluate((k) => document.querySelectorAll('#panelM .grid16 > div')[k - 1]?.classList.contains('got') === true, num);
+    await page.evaluate(() => window.__redesign.API.closeAll());
+    await waitOff('#panelM');
+    if (had) continue;
+    const b4 = await countText();
+    await page.evaluate((kk) => window.__redesign.API.award(kk), key);
+    await sleep(200);
+    const a4 = await countText();
+    check(`award("${key}") adds one sticker to the counter`, n(a4) === n(b4) + 1, `${b4} -> ${a4}`);
+    break;
+  }
   await page.click('#cnt');
   await waitOn('#panelM');
   check('sticker 1 shows as collected after award("star")', await page.evaluate(() => document.querySelector('#panelM .grid16 > div')?.classList.contains('got') === true));

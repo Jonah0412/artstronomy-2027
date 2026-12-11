@@ -74,6 +74,7 @@ function frame(now) {
     gate1.step(c, dt);
     gate2.step(c, dt);
     hud.step(c, dt);
+    fx.step(c, dt);
     story.step(c, dt);
     meet.step(c, dt);
     nights.step(c, dt);

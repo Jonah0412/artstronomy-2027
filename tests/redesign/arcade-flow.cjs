@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function boot(page) {
   await page.goto(URL, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__redesign && document.querySelector('#arcM'), null, { timeout: 30000 });
-  await page.evaluate(() => { document.querySelector('#loader')?.remove(); __redesign.S.started = true; });
+  await page.evaluate(() => { const l = document.querySelector('#loader'); if (l) l.style.display = 'none'; __redesign.S.started = true; });
 }
 const arcOpen = (page) => page.evaluate(() => !!document.querySelector('#arcM')?.classList.contains('on'));
 const modalFlag = (page) => page.evaluate(() => __redesign.S.modal);
@@ -43,6 +43,7 @@ const rafCount = (page) => page.evaluate(() => ({ ...window.__raf }));
   const external = [];
   let watchExternal = false;
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  page.on('framenavigated', (f) => { if (f === page.mainFrame()) console.log('  (page navigated: reload from dev server)'); });
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('request', (r) => {
     const u = r.url();

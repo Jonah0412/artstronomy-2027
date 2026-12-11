@@ -5,13 +5,14 @@
 #scanHost{--gold-leaf:#e7b84a;--f-display:var(--disp);--f-sans:var(--sans);--f-mono:var(--mono)}
 #scanHost .rs-stage{position:relative;flex:1;min-width:0;min-height:0;container-type:size;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center;padding:20px 32px 34px;overflow:auto;touch-action:pan-y;background:radial-gradient(circle at 50% 40%,#16233b,#0d1424 60%,#070b14);color:var(--moon);font:15px/1.4 var(--f-sans)}
 #scanHost .rs-stage *{min-width:0}
-#scanHost .rs-dialW{position:relative;justify-self:center;width:min(100%,calc(100cqh - 62px),720px);min-width:240px;aspect-ratio:1;touch-action:pan-y;cursor:grab;outline-offset:6px}
+#scanHost .rs-dialW{position:relative;justify-self:center;width:min(100%,calc(100cqh - 62px),720px);min-width:240px;aspect-ratio:1;touch-action:pan-y;cursor:grab;outline:none}
+#scanHost .rs-dialW:focus-visible .rs-knob{box-shadow:0 0 0 4px rgba(255,212,0,.25),0 0 0 8px var(--moon),0 8px 20px rgba(0,0,0,.5)} /* a round dial gets a ring on the knob, not a square outline */
 #scanHost .rs-dialW.drag{cursor:grabbing}
 #scanHost .rs-hint{position:absolute;left:50%;bottom:-12px;transform:translate(-50%,100%);margin:0;padding:6px 12px;border-radius:999px;background:rgba(10,15,27,.85);border:1px solid rgba(255,212,0,.45);color:var(--gold);font:500 11px var(--f-mono);letter-spacing:.1em;white-space:nowrap;pointer-events:none;z-index:3;transition:opacity .3s}
 /* the overlay that takes the drag, and the knob's own track (30% to 70% of the dial width, 89% down: below the title and the wordmark) */
 #scanHost .rs-tune{position:absolute;inset:0;border-radius:50%;z-index:2}
 #scanHost .rs-tune::after{content:'';position:absolute;left:30%;right:30%;top:89%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,rgba(255,212,0,.15),rgba(255,212,0,.55),rgba(255,212,0,.15));box-shadow:0 0 10px rgba(255,212,0,.35)}
-#scanHost .rs-knob{position:absolute;top:89%;left:30%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,var(--gold) 55%,#b8860b);box-shadow:0 0 0 4px rgba(255,212,0,.25),0 8px 20px rgba(0,0,0,.5);z-index:4;pointer-events:none;transition:box-shadow .2s}
+#scanHost .rs-knob{position:absolute;top:89%;left:30%;width:clamp(38px,9.5%,46px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,var(--gold) 55%,#b8860b);box-shadow:0 0 0 4px rgba(255,212,0,.25),0 8px 20px rgba(0,0,0,.5);z-index:4;pointer-events:none;transition:box-shadow .2s}
 #scanHost .rs-dialW.drag .rs-knob{box-shadow:0 0 0 10px rgba(255,212,0,.35),0 0 30px var(--gold)}
 #scanHost .rs-dial{position:absolute;inset:18px;border-radius:50%;box-shadow:0 0 0 3px #fff1b8,0 0 0 10px var(--gold-leaf),0 0 0 13px #7a5a1c,0 0 0 18px var(--gold-leaf),0 20px 60px 18px rgba(0,0,0,.55)}
 #scanHost .rs-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:circle(50%);background:radial-gradient(circle at 50% 35%,#175752,#0b2b33 60%,#07161f)}

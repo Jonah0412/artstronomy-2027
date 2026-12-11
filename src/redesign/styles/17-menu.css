@@ -34,3 +34,6 @@
 #fmHost .flowing-menu__image{background-size:86% auto;background-repeat:no-repeat;background-color:rgba(13,20,36,.08)}
 #fmHost .flowing-menu__dot{background:var(--gold)}
 #fmHost [aria-current] .flowing-menu__label-text{color:var(--gold)}
+
+/* narrow screens: the label never runs into the CH / date text */
+@media (max-width:520px){.flowing-menu[data-align='left'] .flowing-menu__link{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.flowing-menu__label{min-width:0;font-size:clamp(16px,30cqh,140px)}}

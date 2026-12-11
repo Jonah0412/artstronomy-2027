@@ -38,16 +38,19 @@ function FlowingMenu({ items, activeIndex, onItemClick, ariaLabel = 'Chapters' }
   const [hi, setHi] = useState(-1);                   // the row the band is on (-1 = none)
   const [copies, setCopies] = useState(() => items.map(() => 3));
   const rootRef = useRef(null), bandRefs = useRef([]), trackRefs = useRef([]);
-  const hiRef = useRef(-1), shownRef = useRef(-1), introStop = useRef(null), hiSide = useRef('top');
+  const hiRef = useRef(-1), introStop = useRef(null), hiSide = useRef('top');
   const part = useRef(items.map(() => 0)), spin = useRef(items.map(() => 0)), x = useRef(items.map(() => 0));
   const dim = activeIndex >= 0 && hi >= 0; // inactive rows dim while a row is picked
 
   // show the band of a row (sliding in from the side the pointer came in on), hide the one before it
+  // one band at a time, as on the test page: the others are dropped at once so two never overlap
   useEffect(() => {
-    const prev = shownRef.current;
-    if (prev >= 0 && prev !== hi) hideBand(prev, 'bottom');
+    bandRefs.current.forEach((band, j) => {
+      if (!band || j === hi) return;
+      gsap.killTweensOf(band);
+      band.style.visibility = 'hidden';
+    });
     if (hi >= 0) showBand(hi, hiSide.current);
-    shownRef.current = hi;
     hiRef.current = hi;
   }, [hi]);
 
@@ -59,15 +62,6 @@ function FlowingMenu({ items, activeIndex, onItemClick, ariaLabel = 'Chapters' }
     if (RM) { band.style.clipPath = 'inset(0% 0% 0% 0%)'; return; }
     gsap.fromTo(band, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out', overwrite: true });
   }
-  function hideBand(i, side) {
-    const band = bandRefs.current[i];
-    if (!band) return;
-    const to = side === 'top' ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)';
-    const done = () => { band.style.visibility = 'hidden'; };
-    if (RM) { done(); return; }
-    gsap.to(band, { clipPath: to, duration: 0.45, ease: 'power3.inOut', overwrite: true, onComplete: done });
-  }
-
   // measure the marquee: how many copies fill the row, and where one copy ends
   useEffect(() => {
     const measure = () => {

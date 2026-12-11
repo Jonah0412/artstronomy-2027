@@ -43,7 +43,9 @@ async function boot(browser, opts) {
   await p.evaluate(() => { window.__aw = []; const A = window.__redesign.API, o = A.award; A.award = (k) => { window.__aw.push(k); return o && o(k); }; });
   return p;
 }
-const msg = (p) => p.evaluate(() => { const t = document.querySelector('#tryAgain'); return [t.textContent, +t.style.opacity]; });
+// the dev server hot-reloads when another helper saves a file: if the page was replaced under us, fail with a retryable error
+const guard = async (p) => { if (!(await p.evaluate(() => !!window.__aw))) throw new Error('navigation: page reloaded under the test'); };
+const msg = async (p) => { await guard(p); await p.waitForFunction(() => +document.querySelector('#tryAgain').style.opacity === 1, null, { timeout: 5000 }).catch(() => {}); return p.evaluate(() => { const t = document.querySelector('#tryAgain'); return [t.textContent, +t.style.opacity]; }); };
 
 async function suite(browser, label, opts, trace) {
   console.log(`--- ${label}`);
@@ -55,13 +57,13 @@ async function suite(browser, label, opts, trace) {
   ok(!(await p.evaluate(() => window.__redesign.S.started)), 'half trace does not start the site');
   await p.screenshot({ path: OUT + `opening-${label}-half.png` });
   // 2. wobbly trace: goes all the way round but stays far from the dotted line between the corners
-  await trace(p, path(g, { edges: 10, bulge: 40 }));
+  await trace(p, path(g, { edges: 10, bulge: -40 }));
   [t, o] = await msg(p);
   ok(t === 'Nearly. Stay closer to the dotted line.' && o === 1, `wobbly trace refused: "${t}"`);
   ok(!(await p.evaluate(() => window.__redesign.S.started)), 'wobbly trace does not start the site');
   // 3. a good trace passes
   await trace(p, path(g, { edges: 10, bulge: 2 }));
-  await wait(p, 2600);
+  await wait(p, 2600); await guard(p);
   const r = await p.evaluate(() => ({ s: window.__redesign.S.started, li: window.__redesign.S.lastInput, loader: !!document.querySelector('#loader'), hud: document.querySelector('#hud').classList.contains('on'), dock: document.querySelector('#dock').classList.contains('on'), aw: window.__aw }));
   ok(r.s === true && r.li === 0, 'good trace sets S.started = true and S.lastInput = 0');
   ok(r.hud && r.dock, '#hud and #dock get class "on"');

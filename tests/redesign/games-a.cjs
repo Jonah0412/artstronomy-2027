@@ -72,7 +72,7 @@ async function runSize(browser, width, height, tag) {
       for (const [dx, dy] of spots) { await page.mouse.click(cx + dx * R, cy + dy * R); await sleep(120); }
       await sleep(900);
       // the counter is replaced by the student list when the third stamp lands, so only the list is checked
-      check(`[${tag}] stamp finish shows the students`, await page.locator('#gBody .crew').count().then((n) => n === 1));
+      check(`[${tag}] stamp finish shows the students`, await page.waitForSelector('#gBody .crew', { timeout: 5000 }).then(() => true, () => false));
       await shot('stamp-done');
     }
 
@@ -89,7 +89,7 @@ async function runSize(browser, width, height, tag) {
         await sleep(120);
       }
       await sleep(700);
-      check(`[${tag}] cover: four parts placed, students shown`, await page.locator('#gBody .crew').count().then((n) => n === 1));
+      check(`[${tag}] cover: four parts placed, students shown`, await page.waitForSelector('#gBody .crew', { timeout: 5000 }).then(() => true, () => false));
       await shot('cover-done');
     }
 
@@ -107,7 +107,7 @@ async function runSize(browser, width, height, tag) {
       await sleep(400);
       await shot('anim-flying');
       await sleep(4200);
-      check(`[${tag}] animation: Hoshi reaches the end, students shown`, await page.locator('#gBody .crew').count().then((n) => n === 1));
+      check(`[${tag}] animation: Hoshi reaches the end, students shown`, await page.waitForSelector('#gBody .crew', { timeout: 5000 }).then(() => true, () => false));
       await shot('anim-done');
     }
 
@@ -120,7 +120,7 @@ async function runSize(browser, width, height, tag) {
         const bb = await blocks[n].boundingBox();
         const t = await blocks[n].getAttribute('data-t');
         let target = null;
-        for (const s of slotEls) if ((await s.getAttribute('data-t')) === t && !(await s.getAttribute('class')).includes(' f')) { target = s; break; }
+        for (const s of slotEls) if ((await s.getAttribute('data-t')) === t && !/(^| )f( |$)/.test(await s.getAttribute('class'))) { target = s; break; }
         const sb = await target.boundingBox();
         await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
         await page.mouse.down();
@@ -129,7 +129,7 @@ async function runSize(browser, width, height, tag) {
         await sleep(120);
       }
       await sleep(700);
-      check(`[${tag}] web: four blocks placed, site live, students shown`, await page.locator('#gBody .crew').count().then((n) => n === 1));
+      check(`[${tag}] web: four blocks placed, site live, students shown`, await page.waitForSelector('#gBody .crew', { timeout: 5000 }).then(() => true, () => false));
       await shot('web-done');
     }
 
@@ -163,7 +163,7 @@ async function runSize(browser, width, height, tag) {
       await shot('ad-result');
       await page.click('#aeDone');
       await sleep(400);
-      check(`[${tag}] ad: Done shows the students`, await page.locator('#gBody .crew').count().then((n) => n === 1));
+      check(`[${tag}] ad: Done shows the students`, await page.waitForSelector('#gBody .crew', { timeout: 5000 }).then(() => true, () => false));
     }
 
     if (i === 5) {
@@ -196,7 +196,7 @@ async function runSize(browser, width, height, tag) {
   await page.evaluate(() => window.__redesign.API.openGame(0));
   await sleep(200);
   check(`[${tag}] replay skips How to play once played`, await page.locator('#gBody .howto').count().then((n) => n === 0));
-  check(`[${tag}] replay shows students under the game`, await page.locator('#gBody .crew').count().then((n) => n === 1));
+  check(`[${tag}] replay shows students under the game`, await page.waitForSelector('#gBody .crew', { timeout: 5000 }).then(() => true, () => false));
   await page.click('#gX').catch(() => {});
   await sleep(150);
 

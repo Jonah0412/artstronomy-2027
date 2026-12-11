@@ -33,6 +33,7 @@ function sizeInk() {
 // the small glowing dot that runs round the star to show where to go
 function hintLoop() {
   const h = $('#gHint'), star = [...SP, SP[0]], t0 = performance.now();
+  if (!h) return;
   h.style.display = '';
   (function f(t) {
     if (!hintOn || loadDone) { h.style.display = 'none'; return; }
@@ -49,8 +50,9 @@ function count() {
   const el = $('#count'), t0 = performance.now(), D = RM ? 400 : 2600;
   (function f(t) {
     const k = clamp((t - t0) / D, 0, 1), e = 1 - Math.pow(1 - k, 3);
+    if (!el) return;
     el.textContent = Math.round(e * 99);
-    if (k < 1) requestAnimationFrame(f); else { $('#drawWrap').classList.add('on'); hintLoop(); }
+    if (k < 1) requestAnimationFrame(f); else { $('#drawWrap')?.classList.add('on'); hintLoop(); }
   })(t0);
 }
 
@@ -59,6 +61,7 @@ function starDone() {
   loadDone = true; hintOn = false;
   ix.clearRect(0, 0, innerWidth, innerHeight);
   const g = $('#gGold');
+  if (!g) return;
   g.setAttribute('points', [...SP, SP[0]].map((p) => p.join(',')).join(' '));
   const L = g.getTotalLength ? g.getTotalLength() : 900;
   g.style.strokeDasharray = L;
@@ -66,10 +69,10 @@ function starDone() {
   setTimeout(() => { API.award?.('star'); }, 650);
   setTimeout(() => {
     const ld = $('#loader');
-    ld.style.opacity = 0; ld.style.pointerEvents = 'none';
+    if (ld) { ld.style.opacity = 0; ld.style.pointerEvents = 'none'; }
     $('#hud').classList.add('on'); $('#dock').classList.add('on');
     S.started = true; S.lastInput = 0;
-    setTimeout(() => ld.remove(), 900);
+    setTimeout(() => ld?.remove(), 900);
   }, RM ? 700 : 1900);
 }
 

@@ -68,7 +68,7 @@ export function openGame(i) {
   $('#gsheet').style.setProperty('--pc', p.c);
   $('#gTitle span').textContent = i === 5 ? p.game : `${p.k}: ${p.game}`;
   $('#gSub').textContent = p.sub;
-  foot.innerHTML = `<p class="msg" id="gMsg">${i === 5 ? 'The real site uses your camera to track your hand. This test page uses your mouse or finger instead.' : 'Finish the game to meet this planet’s creators.'}</p>`;
+  foot.innerHTML = `<p class="msg" id="gMsg">${i === 5 ? 'The real site uses your camera to track your hand. Use your mouse or finger instead.' : 'Finish the game to meet this planet’s creators.'}</p>`;
   const done = () => {
     API.award?.(i === 5 ? 'ship' : p.k);
     if (i === 5) { $('#gMsg').innerHTML = '<b>All stars caught.</b> Thanks for flying with ARTStronomy.'; return; }

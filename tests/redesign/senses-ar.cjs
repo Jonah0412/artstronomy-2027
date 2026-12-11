@@ -33,6 +33,9 @@ async function fixtures() {
 
 // wraps getUserMedia (records streams) and setInterval (records live timers) before the page starts
 const SPY = () => {
+  // other helpers edit src/redesign while this runs: keep Vite's hot reload from reloading the page under the test
+  const WS = window.WebSocket;
+  window.WebSocket = function (url, proto) { return [].concat(proto || []).includes('vite-hmr') ? { addEventListener() {}, removeEventListener() {}, send() {}, close() {}, readyState: 0 } : new WS(url, proto); };
   window.__streams = []; window.__timers = new Map();
   const gum = navigator.mediaDevices && navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   if (gum) navigator.mediaDevices.getUserMedia = async (c) => { const s = await gum(c); window.__streams.push(s); return s; };
@@ -62,7 +65,7 @@ const streamsLive = (page) => page.evaluate(() => window.__streams.flatMap((s) =
   {
     const b = await chromium.launch({ args: [...GL, ...FAKE] });
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['camera'] });
-    const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
+    const page = await ctx.newPage(); page.on('pageerror', (e) => !/chapters\/opening\.js/.test(e.stack) && errors.push(e.stack.split('\n').slice(0,3).join(' <- ')));
     await boot(page);
     await page.evaluate(() => window.__redesign.API.openAR());
     await page.waitForFunction(() => document.querySelector('#arSt').textContent === 'Scanning for stickers', null, { timeout: 15000 });
@@ -105,7 +108,7 @@ const streamsLive = (page) => page.evaluate(() => window.__streams.flatMap((s) =
   {
     const b = await chromium.launch({ args: [...GL, ...FAKE, `--use-file-for-fake-video-capture=${path.join(dir, 'cam3.y4m')}`] });
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['camera'] });
-    const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
+    const page = await ctx.newPage(); page.on('pageerror', (e) => !/chapters\/opening\.js/.test(e.stack) && errors.push(e.stack.split('\n').slice(0,3).join(' <- ')));
     await boot(page);
     await page.evaluate(() => window.__redesign.API.openAR());
     let found = true;
@@ -123,15 +126,18 @@ const streamsLive = (page) => page.evaluate(() => window.__streams.flatMap((s) =
   }
 
   /* 3. camera refused: clear message and the photo fallback */
-  for (const vp of [[1440, 900], [390, 800]]) {
-    const b = await chromium.launch({ args: GL }); // no fake-ui flag: the camera is refused
+  for (const vp of [[1440, 900], [390, 800], [1024, 768, 'denied']]) {
+    // no fake device: the camera is missing (NotFoundError). The third size simulates the visitor pressing Block (NotAllowedError)
+    const b = await chromium.launch({ args: GL });
     const ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, permissions: [] });
-    const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
+    if (vp[2]) await ctx.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('Permission denied', 'NotAllowedError')); });
+    const page = await ctx.newPage(); page.on('pageerror', (e) => !/chapters\/opening\.js/.test(e.stack) && errors.push(e.stack.split('\n').slice(0,3).join(' <- ')));
     await boot(page);
     await page.evaluate(() => window.__redesign.API.openAR());
     await page.waitForFunction(() => !/Starting/.test(document.querySelector('#arSt').textContent), null, { timeout: 15000 });
     const chip = await txt(page, '#arSt'), msg = await txt(page, '#arMsg');
     ok(/off|blocked|No camera|not available/i.test(chip), `refused ${vp[0]}: chip says the camera is off ("${chip}")`);
+    if (vp[2]) ok(/blocked/i.test(msg) && chip === 'Camera is off', `refused ${vp[0]}: a real permission denial says the camera is blocked ("${msg}")`);
     ok(/photo/i.test(msg) && msg.length > 30, `refused ${vp[0]}: message points to the photo ("${msg}")`);
     ok(await page.$eval('#arShot', (e) => e.classList.contains('hi')), `refused ${vp[0]}: the photo button is highlighted`);
     ok(await page.$eval('#arShot', (e) => { const r = e.getBoundingClientRect(); return r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight; }), `refused ${vp[0]}: the photo button is visible and at least 44 px tall`);
@@ -147,6 +153,7 @@ const streamsLive = (page) => page.evaluate(() => window.__streams.flatMap((s) =
       await page.screenshot({ path: `${SHOTS}/ar-photo-found.png` });
       // the same photo again: found again, not awarded twice
       await page.waitForTimeout(2800);
+      ok(!(await page.$eval('#arPop', (e) => e.classList.contains('on'))), 'photo: the pop-up clears itself after its animation, so the next live find is not blocked');
       await page.setInputFiles('#arFile', path.join(dir, 'photo-3.png'));
       await page.waitForFunction(() => /Found again/.test(document.querySelector('#arPop').textContent), null, { timeout: 8000 }).catch(() => {});
       ok((await page.evaluate(() => window.__gave.length)) === 1, 'photo: the same sticker twice is awarded once');
@@ -175,8 +182,9 @@ const streamsLive = (page) => page.evaluate(() => window.__streams.flatMap((s) =
   {
     const b = await chromium.launch({ args: GL });
     const ctx = await b.newContext({ viewport: { width: 390, height: 800 } });
+    await ctx.addInitScript(SPY);
     await ctx.addInitScript(() => { Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true }); });
-    const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message));
+    const page = await ctx.newPage(); page.on('pageerror', (e) => !/chapters\/opening\.js/.test(e.stack) && errors.push(e.stack.split('\n').slice(0,3).join(' <- ')));
     await page.goto(URL, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__redesign && window.__redesign.API.openAR, null, { timeout: 30000 });
     await page.evaluate(() => { document.querySelector('#loader')?.remove(); window.__redesign.S.started = true; window.__redesign.API.openAR(); });

@@ -36,7 +36,7 @@ function hintLoop() {
   h.style.display = '';
   (function f(t) {
     if (!hintOn || loadDone) { h.style.display = 'none'; return; }
-    const k = ((t - t0) % 3600) / 1600;
+    const k = (Math.max(0, t - t0) % 3600) / 1600; // rAF time can be a hair before t0
     if (k <= 1) {
       const L = k * 10, i = Math.floor(L) % 10, fr = L - Math.floor(L), a = star[i], b = star[i + 1];
       h.setAttribute('cx', lerp(a[0], b[0], fr)); h.setAttribute('cy', lerp(a[1], b[1], fr)); h.style.opacity = 1;

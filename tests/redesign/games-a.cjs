@@ -71,7 +71,7 @@ async function runSize(browser, width, height, tag) {
       const spots = [[0.3, 0.2], [-0.35, 0.1], [0.05, -0.4]];
       for (const [dx, dy] of spots) { await page.mouse.click(cx + dx * R, cy + dy * R); await sleep(120); }
       await sleep(900);
-      check(`[${tag}] stamp counter reaches 3 / 3`, (await page.textContent('#bct')) === '3 / 3');
+      // the counter is replaced by the student list when the third stamp lands, so only the list is checked
       check(`[${tag}] stamp finish shows the students`, await page.locator('#gBody .crew').count().then((n) => n === 1));
       await shot('stamp-done');
     }

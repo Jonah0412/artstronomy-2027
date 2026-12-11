@@ -71,10 +71,16 @@ async function suite(browser, label, opts, trace) {
   await p.context().close();
 }
 
+// the dev server hot-reloads when another helper saves a file: if the page navigates under a test, run it again
+async function retry(fn, tries = 3) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (e) { if (i >= tries || !/navigation|context was destroyed|Target closed/i.test(e.message)) throw e; console.log('(page reloaded under the test, retrying)'); }
+  }
+}
 (async () => {
   const browser = await chromium.launch({ args: ARGS });
-  await suite(browser, 'mouse-1440', { viewport: { width: 1440, height: 900 } }, mouseTrace);
-  await suite(browser, 'touch-390', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, touchTrace);
+  await retry(() => suite(browser, 'mouse-1440', { viewport: { width: 1440, height: 900 } }, mouseTrace));
+  await retry(() => suite(browser, 'touch-390', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, touchTrace));
   // keyboard: Enter passes the loader (keyboard access)
   console.log('--- keyboard');
   const p = await boot(browser, { viewport: { width: 1440, height: 900 } });

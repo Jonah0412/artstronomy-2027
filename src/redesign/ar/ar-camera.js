@@ -125,6 +125,7 @@ function arFound(i) {
   const n = i + 1, had = has(n), pop = $('#arPop');
   pop.innerHTML = `<img src="${stImg(n)}" alt="${STK[i]}"><b>${had ? 'Found again' : 'Sticker found'}</b><span>${STK[i]}</span>`;
   pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on');
+  pop.onanimationend = () => pop.classList.remove('on'); // 'on' means "the pop-up is showing": it gates the next live find
   sparks(pop);
   if (!had) { local.add(n); API.giveSticker?.(n); }
   arStrip();
@@ -137,7 +138,7 @@ function arScanOnce(src, W, H, fromPhoto) {
   if (fromPhoto) {
     if (ok) arFound(r.i);
     else { $('#arMsg').textContent = 'No Hoshi sticker in that photo. Fill the frame with one sticker and try again.'; $('#arSt').textContent = 'Nothing found'; }
-    return;
+    return ok;
   }
   if (ok && r.i === last) { if (++hits >= SEEN_TWICE && !$('#arPop').classList.contains('on')) { arFound(r.i); hits = COOLDOWN; } }
   else { last = ok ? r.i : -1; hits = ok ? 1 : 0; }
@@ -219,8 +220,7 @@ export function init() {
       const sc = $('#arScan'); sc.classList.remove('go'); void sc.offsetWidth; sc.classList.add('go');
       arLoad().then(() => setTimeout(() => {
         if (!$('#arM').classList.contains('on') || photoUrl !== url) return;
-        arScanOnce(im, im.naturalWidth, im.naturalHeight, true);
-        if ($('#arPop').classList.contains('on')) $('#arSt').textContent = 'Sticker found';
+        if (arScanOnce(im, im.naturalWidth, im.naturalHeight, true)) $('#arSt').textContent = 'Sticker found';
       }, RM ? 50 : 1100));
     };
     im.onerror = () => { $('#arSt').textContent = 'Nothing found'; $('#arMsg').textContent = 'That file could not be opened as a photo. Try another one.'; };

@@ -12,24 +12,33 @@ const check = (name, ok, extra = '') => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function boot(page) {
-  await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__redesign, null, { timeout: 20000 });
-  const ready = await page.waitForFunction(() => document.querySelector('#drawWrap')?.classList.contains('on'), null, { timeout: 15000 }).then(() => true).catch(() => false);
-  if (ready) {
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(() => window.__redesign.S.started === true, null, { timeout: 8000 }).catch(() => {});
+  // a reload can land in the middle of boot (the dev server hot-reloads), so retry the whole sequence
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await page.goto(URL, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.__redesign, null, { timeout: 30000 });
+      const ready = await page.waitForFunction(() => document.querySelector('#drawWrap')?.classList.contains('on'), null, { timeout: 12000 }).then(() => true).catch(() => false);
+      if (ready) {
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => window.__redesign.S.started === true, null, { timeout: 8000 }).catch(() => {});
+      }
+      // fallback when the opening module is not ready: skip the loader by hand
+      await page.evaluate(() => {
+        if (!window.__redesign.S.started) {
+          document.querySelector('#loader')?.remove();
+          window.__redesign.S.started = true;
+          document.querySelector('#hud')?.classList.add('on');
+          document.querySelector('#dock')?.classList.add('on');
+        }
+      });
+      await sleep(400);
+      return;
+    } catch (e) {
+      console.log('  (boot retry: ' + e.message.split('\n')[0] + ')');
+      await sleep(1000);
+    }
   }
-  // fallback when the opening module is not ready: skip the loader by hand
-  const started = await page.evaluate(() => window.__redesign.S.started);
-  if (!started) {
-    await page.evaluate(() => {
-      document.querySelector('#loader')?.remove();
-      window.__redesign.S.started = true;
-      document.querySelector('#hud')?.classList.add('on');
-      document.querySelector('#dock')?.classList.add('on');
-    });
-  }
-  await sleep(400);
+  throw new Error('could not boot the page');
 }
 
 (async () => {
@@ -39,14 +48,22 @@ async function boot(page) {
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
 
+  let loads = 0;
+  page.on('load', () => { loads++; });
   await boot(page);
   await page.evaluate(() => { window.__redesign.S.lastInput = performance.now(); });
+  // the dev server reloads the page when other helpers save files; re-boot before each step so a reload cannot fail a check
+  const ensure = async () => {
+    const ok = await page.evaluate(() => !!window.__redesign?.S?.started).catch(() => false);
+    if (!ok) { console.log('  (page reloaded by the dev server: booting again)'); await boot(page); }
+  };
 
   const modalOn = (sel) => page.evaluate((s) => document.querySelector(s)?.classList.contains('on') === true, sel);
   const waitOff = (sel, t = 3000) => page.waitForFunction((s) => !document.querySelector(s)?.classList.contains('on'), sel, { timeout: t }).then(() => true).catch(() => false);
   const waitOn = (sel, t = 3000) => page.waitForFunction((s) => document.querySelector(s)?.classList.contains('on'), sel, { timeout: t }).then(() => true).catch(() => false);
   const closeAllNow = () => page.evaluate(() => window.__redesign.API.closeAll());
 
+  await ensure();
   /* ---- menu opens from the dock ---- */
   await page.click('#menuB');
   check('menu opens from #menuB', await waitOn('#menuM'));
@@ -73,6 +90,7 @@ async function boot(page) {
   // chapter positions from core.js CHAPS: 0, 0.15, P.BORN+0.2, P.MAP+0.4, P.N+0.3, P.G2-0.25 (P.G2 = 13.55)
   const CHAP_POS = [0, 0.15, 3.3, 4.6, 7.7, 13.3];
   for (let k = 0; k < CHAP_COUNT; k++) {
+    await ensure();
     await page.evaluate(() => { window.__redesign.S.tgt = 0; });
     await page.click('#menuB');
     await waitOn('#menuM');
@@ -91,13 +109,17 @@ async function boot(page) {
   }
 
   // item 7 opens Plan your visit
+  await ensure();
   await page.click('#menuB');
   await waitOn('#menuM');
   await sleep(900);
-  await page.click('#fmHost .flowing-menu__item:nth-child(7) .flowing-menu__link');
+  const dbg = await page.evaluate(() => ({ menu: document.querySelector('#menuM').className, modal: window.__redesign.S.modal, items: document.querySelectorAll('#fmHost .flowing-menu__item').length, cur: window.__redesign.S.cur }));
+  console.log('  state before item 7:', JSON.stringify(dbg));
+  await page.click('#fmHost .flowing-menu__item:nth-child(7) .flowing-menu__link', { timeout: 8000 });
   check('menu item "Plan your visit" opens the visit sheet', await waitOn('#visitM', 4000));
   await closeAllNow();
 
+  await ensure();
   /* ---- Plan your visit ---- */
   await page.click('#visitB');
   check('Plan your visit opens from #visitB', await waitOn('#visitM'));
@@ -116,6 +138,7 @@ async function boot(page) {
   await page.click('#visitBack');
   check('visit sheet closes with "Back to the journey"', await waitOff('#visitM'));
 
+  await ensure();
   /* ---- sticker sheet and award ---- */
   const countText = () => page.textContent('#cntN');
   await page.click('#cnt');
@@ -137,6 +160,7 @@ async function boot(page) {
   await page.evaluate(() => window.__redesign.API.closeAll());
   check('closeAll closes the sticker sheet', await waitOff('#panelM'));
 
+  await ensure();
   /* ---- sound button ---- */
   const pressed = () => page.getAttribute('#snd', 'aria-pressed');
   const p0 = await pressed();
@@ -158,6 +182,7 @@ async function boot(page) {
   const real = errors.filter((e) => !/favicon|ERR_|Failed to load resource/.test(e));
   check('no page errors while using the menu', real.length === 0, real.slice(0, 3).join(' | '));
 
+  console.log(`page loads during the run: ${loads}`);
   await browser.close();
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);

@@ -45,6 +45,7 @@ import * as crew from './chapters/crew.js';
 import * as nights from './chapters/nights.js';
 import * as gate2 from './chapters/gate2.js';
 import * as ship from './chapters/ship.js';
+import * as home from './home.js';
 import * as ar from './ar/ar-camera.js';
 import * as radio from './hand/radio.js';
 import * as arcade from './arcade/arcade.js';
@@ -56,6 +57,7 @@ function boot() {
   fx.init(); menu.init(); visit.init(); sound.init();
   story.init(); gate1.init(); meet.init(); crew.init(); nights.init(); gate2.init(); ship.init();
   ar.init(); radio.init(); arcade.init();
+  home.init();
   opening.init();       // last: starts the loader count
   addEventListener('resize', () => gl.resize());
   requestAnimationFrame((t) => { last = t; frame(t); });

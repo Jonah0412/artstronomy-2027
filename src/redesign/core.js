@@ -45,6 +45,7 @@ export const S = {
   gameStop: null,            // stop function of the planet game that is open
   FM: null,                  // the FlowingMenu instance while the menu is open
   mapCur: -2,                // which planet the map is on, -1 = all
+  hO: 0, hr: 0,              // Hoshi in the opening: opacity and how far she has floated in (story.js writes, scene/planets.js reads)
 };
 
 // Predicates that say "a drag is in progress, do not scroll" (touch scroll checks these).
@@ -58,3 +59,6 @@ export const GL = { R: null, scene: null, cam: null, cv: null };
 // openAR, arStop, openScan, closeScan, openArcade, closeArcade, goHome, jump, flyTo, burstAt, rkReset, dock2,
 // lineTo, nightsReset, deckClose, setHoshi, shipFocus, loadShip
 export const API = {};
+
+// Planet games the visitor has played (by planet index). The map card shows "PLAYED" for these; the games add to it.
+export const played = new Set();

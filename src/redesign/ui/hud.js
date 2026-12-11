@@ -75,6 +75,7 @@ export function closeAll() {
   if (S.FM) { S.FM.destroy(); S.FM = null; }
   if (S.gameStop) { S.gameStop(); S.gameStop = null; }
   API.arStop?.();
+  API.closeScan?.();
 }
 
 /* ---------- init ---------- */
@@ -101,7 +102,7 @@ export function init() {
   $('#menuB').addEventListener('click', () => API.openMenu?.());
   els.cnt.addEventListener('click', openSheet);
 
-  Object.assign(API, { award, giveSticker, toast, panel, closeAll });
+  Object.assign(API, { award, giveSticker, toast, panel, closeAll, stickers: () => got });
 }
 
 /* ---------- per frame ---------- */

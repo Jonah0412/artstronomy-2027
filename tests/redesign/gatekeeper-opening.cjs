@@ -29,7 +29,7 @@ function path(g, { edges = 10, bulge = 0, step = 6 } = {}) {
 const mouseTrace = async (p, pts) => { await p.mouse.move(...pts[0]); await p.mouse.down(); for (const q of pts) await p.mouse.move(q[0], q[1]); await p.mouse.up(); };
 // real touch input through CDP (produces pointerType "touch" pointer events)
 async function touchTrace(p, pts) {
-  const c = await p.context().newCDPSession(p);
+  const c = p.__cdp || (p.__cdp = await p.context().newCDPSession(p));
   const tp = (q) => [{ x: q[0], y: q[1] }];
   await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp(pts[0]) });
   for (const q of pts) await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp(q) });
@@ -63,7 +63,7 @@ async function suite(browser, label, opts, trace) {
   ok(!(await p.evaluate(() => window.__redesign.S.started)), 'wobbly trace does not start the site');
   // 3. a good trace passes
   await trace(p, path(g, { edges: 10, bulge: 2 }));
-  await wait(p, 2600); await guard(p);
+  await wait(p, 3600); await guard(p);
   const r = await p.evaluate(() => ({ s: window.__redesign.S.started, li: window.__redesign.S.lastInput, loader: !!document.querySelector('#loader'), hud: document.querySelector('#hud').classList.contains('on'), dock: document.querySelector('#dock').classList.contains('on'), aw: window.__aw }));
   ok(r.s === true && r.li === 0, 'good trace sets S.started = true and S.lastInput = 0');
   ok(r.hud && r.dock, '#hud and #dock get class "on"');

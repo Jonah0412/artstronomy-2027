@@ -28,6 +28,9 @@ const rafCount = (page) => page.evaluate(() => ({ ...window.__raf }));
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  // Stop the Vite dev-server hot-reload socket inside this browser: other helpers save files while the test runs,
+  // and a full reload would wipe the arcade mid-test. The dev server itself is not touched.
+  await ctx.routeWebSocket(/.*/, () => {});
   await ctx.addInitScript(() => {
     // Count animation frames requested from arcade modules (stack-attributed), so leaked loops show up.
     window.__raf = { arcade: 0, other: 0 };
@@ -130,7 +133,10 @@ const rafCount = (page) => page.evaluate(() => ({ ...window.__raf }));
     await page.waitForFunction(() => !document.querySelector('.arc .ebtn').disabled, null, { timeout: 5000 });
     const eb = await page.locator('.arc .ebtn').boundingBox();
     await page.mouse.move(eb.x + eb.width / 2, eb.y + eb.height / 2);
-    await page.mouse.down(); await sleep(2300); await page.mouse.up();
+    // hold until the ring is full (the game steps time per frame, so headless frame rate sets the pace)
+    await page.mouse.down();
+    await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 40000 });
+    await page.mouse.up();
     await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 5000 });
     check('engine restarted: win card shown', true);
     await page.screenshot({ path: `${SHOTS}/flow-emerg-win.png` });

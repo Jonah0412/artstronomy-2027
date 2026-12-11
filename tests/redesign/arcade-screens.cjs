@@ -27,6 +27,7 @@ async function touch(cdp, type, x, y) {
 
 async function run(browser, label, viewport, touchMode) {
   const ctx = await browser.newContext({ viewport, hasTouch: touchMode, deviceScaleFactor: 1 });
+  await ctx.routeWebSocket(/.*/, () => {}); // no dev-server hot reload mid-test (see arcade-flow.cjs)
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
@@ -104,9 +105,8 @@ async function run(browser, label, viewport, touchMode) {
     await page.waitForFunction(() => !document.querySelector('.arc .ebtn').disabled, null, { timeout: 5000 });
     const eb = await page.locator('.arc .ebtn').boundingBox();
     const cx = eb.x + eb.width / 2, cy = eb.y + eb.height / 2;
-    if (touchMode) { await touch(cdp, 'touchStart', cx, cy); await sleep(2200); await touch(cdp, 'touchEnd', 0, 0); }
-    else { await page.mouse.move(cx, cy); await page.mouse.down(); await sleep(2200); await page.mouse.up(); }
-    await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 5000 });
+    if (touchMode) { await touch(cdp, 'touchStart', cx, cy); await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 40000 }); await touch(cdp, 'touchEnd', 0, 0); }
+    else { await page.mouse.move(cx, cy); await page.mouse.down(); await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 40000 }); await page.mouse.up(); }
     await shot('emerg-win');
     check(`${label}: engine restarted with ${touchMode ? 'touch' : 'mouse'} hold`, true);
     await page.locator('.arc .g-emerg .epick').click();
@@ -146,7 +146,6 @@ async function run(browser, label, viewport, touchMode) {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await run(browser, 'desktop1440', { width: 1440, height: 900 }, false);
   await run(browser, 'phone390', { width: 390, height: 844 }, true);
-  await run(browser, 'desktop1440-touchless', { width: 1440, height: 900 }, false);
   await browser.close();
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\n${results.length - failed}/${results.length} checks passed`);

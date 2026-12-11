@@ -76,6 +76,7 @@ export function closeAll() {
   if (S.gameStop) { S.gameStop(); S.gameStop = null; }
   API.arStop?.();
   API.closeScan?.();
+  API.closeArcade?.();
 }
 
 /* ---------- init ---------- */

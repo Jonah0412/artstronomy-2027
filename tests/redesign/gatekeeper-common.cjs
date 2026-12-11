@@ -16,10 +16,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) T.passes
 const wait = (p, ms) => p.waitForTimeout(ms);
 
 // the dev server hot-reloads when another helper saves a file: if the page was replaced under us, fail with a retryable error
-const guard = async (p) => { if (!(await p.evaluate(() => !!window.__gk))) throw new Error('navigation: page reloaded under the test'); };
+const guard = async (p) => { if (!(await p.evaluate(() => !!window.__gk))) { T.reloaded = true; throw new Error('navigation: page reloaded under the test'); } };
 async function retry(fn, tries = 4) {
+  const f0 = T.fails, p0 = T.passes; // a run that was cut short by a reload does not count
   for (let i = 1; ; i++) {
-    try { return await fn(); } catch (e) { if (i >= tries || !/navigation|context was destroyed|Target closed/i.test(e.message)) throw e; console.log('(page reloaded under the test, retrying)'); }
+    T.fails = f0; T.passes = p0;
+    try { const r = await fn(); if (T.fails > f0 && i < tries && T.reloaded) { T.reloaded = false; console.log('(a reload hit the run, repeating it)'); continue; } return r; } catch (e) { if (i >= tries || !/navigation|context was destroyed|Target closed/i.test(e.message)) throw e; console.log('(page reloaded under the test, retrying)'); }
   }
 }
 

@@ -119,7 +119,7 @@ export function openArcade() {
   open = true;
   S.modal = true;
   wrap = document.createElement('div');
-  wrap.className = 'arc';
+  wrap.className = 'arcade-mg';
   host.replaceChildren(wrap);
   lastFocus = document.activeElement;
   API.shipFocus?.('game');

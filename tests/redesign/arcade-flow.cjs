@@ -61,46 +61,46 @@ const rafCount = (page) => page.evaluate(() => ({ ...window.__raf }));
     await page.evaluate(() => __redesign.API.openArcade());
     await sleep(400);
     check('openArcade shows #arcM and sets S.modal', (await arcOpen(page)) && (await modalFlag(page)) === true);
-    check('picker shows "Pick a mission" with 3 games', (await page.locator('.arc .pk h1').innerText()).includes('Pick a') && (await page.locator('.arc .gcard').count()) === 3);
+    check('picker shows "Pick a mission" with 3 games', (await page.locator('.arcade-mg .pk h1').innerText()).includes('Pick a') && (await page.locator('.arcade-mg .gcard').count()) === 3);
     await page.screenshot({ path: `${SHOTS}/flow-picker.png` });
 
     /* 2. Cosmic Racing: name, play with keyboard and mouse, finish a level, save ranking */
     watchExternal = true;
     await page.locator('[data-go="race"]').click();
-    await page.locator('.arc .g-race .over.on .rname').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .g-race .over.on .rname').waitFor({ timeout: 5000 });
     check('racing intro asks for a name', true);
-    await page.locator('.arc .g-race .rname').fill('Tester');
-    await page.locator('.arc .g-race .rgo').click();
+    await page.locator('.arcade-mg .g-race .rname').fill('Tester');
+    await page.locator('.arcade-mg .g-race .rgo').click();
     await sleep(3400); // countdown
-    const box = await page.locator('.arc .race-cv').boundingBox();
+    const box = await page.locator('.arcade-mg .race-cv').boundingBox();
     await page.keyboard.down('ArrowLeft'); await sleep(500); await page.keyboard.up('ArrowLeft');
     await page.keyboard.down('ArrowRight'); await sleep(500); await page.keyboard.up('ArrowRight');
     await page.mouse.move(box.x + box.width * .2, box.y + box.height * .8);
     await page.mouse.down(); await page.mouse.move(box.x + box.width * .8, box.y + box.height * .8, { steps: 12 }); await page.mouse.up();
-    const score = await page.locator('.arc .hud-score').innerText();
+    const score = await page.locator('.arcade-mg .hud-score').innerText();
     check('racing scores points while playing (keyboard and mouse)', Number(score.replace(/,/g, '')) > 0, score);
     await page.screenshot({ path: `${SHOTS}/flow-racing-play.png` });
     // wait for the first level to end (32 s): either it is cleared or the shields run out; both save the run
-    await page.locator('.arc .g-race .over.on .dlg').waitFor({ timeout: 60000 });
-    const endText = await page.locator('.arc .g-race .over.on .dlg').innerText();
-    if (endText.includes('cleared')) await page.locator('.arc .g-race .rstop').click();
-    await page.locator('.arc .g-race .over.on .rank').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .g-race .over.on .dlg').waitFor({ timeout: 60000 });
+    const endText = await page.locator('.arcade-mg .g-race .over.on .dlg').innerText();
+    if (endText.includes('cleared')) await page.locator('.arcade-mg .g-race .rstop').click();
+    await page.locator('.arcade-mg .g-race .over.on .rank').waitFor({ timeout: 5000 });
     const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '[]'), RANK_KEY);
     check('ranking saved in localStorage with the name', saved.some((r) => r.name === 'Tester'), saved);
-    check('end card shows the ranking with the visitor on it', (await page.locator('.arc .g-race .rank li.me').count()) === 1);
+    check('end card shows the ranking with the visitor on it', (await page.locator('.arcade-mg .g-race .rank li.me').count()) === 1);
     await page.screenshot({ path: `${SHOTS}/flow-racing-ranking.png` });
     await page.keyboard.press('Escape'); // back to the picker
-    await page.locator('.arc .pk').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .pk').waitFor({ timeout: 5000 });
     check('Escape in a game goes back to the picker', true);
 
     /* 3. reload: ranking survives, still only on this device */
     await boot(page);
     await page.evaluate(() => __redesign.API.openArcade());
-    await page.locator('.arc .pk .rank li').first().waitFor({ timeout: 5000 });
-    const after = await page.locator('.arc .pk .rank li').allInnerTexts();
+    await page.locator('.arcade-mg .pk .rank li').first().waitFor({ timeout: 5000 });
+    const after = await page.locator('.arcade-mg .pk .rank li').allInnerTexts();
     check('ranking survives a page reload (shown on the picker)', after.some((t) => t.includes('Tester')), after);
-    check('ranking note says it is saved on this device only', (await page.locator('.arc .pk .rank small').innerText()).includes('Saved on this device only'));
-    await page.locator('.arc .pk .x').click();
+    check('ranking note says it is saved on this device only', (await page.locator('.arcade-mg .pk .rank small').innerText()).includes('Saved on this device only'));
+    await page.locator('.arcade-mg .pk .x').click();
     await sleep(200);
     check('close button closes the arcade', !(await arcOpen(page)) && (await modalFlag(page)) === false);
     check('close button leaves nothing mounted', (await page.evaluate(() => document.querySelector('#arcHost').children.length)) === 0);
@@ -108,55 +108,64 @@ const rafCount = (page) => page.evaluate(() => ({ ...window.__raf }));
     /* 4. Spaceship Emergency: fix all four systems and restart the engine */
     await page.evaluate(() => __redesign.API.openArcade());
     await page.locator('[data-go="emerg"]').click();
-    await page.locator('.arc .g-emerg .estart').click();
-    await page.locator('.arc .g-emerg.run').waitFor({ timeout: 8000 });
+    await page.locator('.arcade-mg .g-emerg .estart').click();
+    await page.locator('.arcade-mg .g-emerg.run').waitFor({ timeout: 8000 });
     check('emergency countdown starts the timer', true);
     // 01 circuits: flip only the breakers that differ from the lights
-    const lights = await page.$$eval('.arc .leds i', (els) => els.map((e) => e.classList.contains('on')));
-    const sw = await page.$$eval('.arc .sws button', (els) => els.map((e) => e.classList.contains('on')));
-    for (let i = 0; i < 5; i++) if (sw[i] !== lights[i]) await page.locator(`.arc .sws button[data-i="${i}"]`).click();
-    check('circuits fixed with mouse clicks', (await page.locator('.arc .mcirc.done').count()) === 1);
+    const lights = await page.$$eval('.arcade-mg .leds i', (els) => els.map((e) => e.classList.contains('on')));
+    const sw = await page.$$eval('.arcade-mg .sws button', (els) => els.map((e) => e.classList.contains('on')));
+    for (let i = 0; i < 5; i++) if (sw[i] !== lights[i]) await page.locator(`.arcade-mg .sws button[data-i="${i}"]`).click();
+    check('circuits fixed with mouse clicks', (await page.locator('.arcade-mg .mcirc.done').count()) === 1);
     // 02 wires: plug then matching socket (keyboard-free tap path)
-    const plugs = await page.$$eval('.arc .wl button', (els) => els.map((e) => e.dataset.c));
+    const plugs = await page.$$eval('.arcade-mg .wl button', (els) => els.map((e) => e.dataset.c));
     for (const c of plugs) {
-      await page.locator(`.arc .wl button[data-c="${c}"]`).click();
-      await page.locator(`.arc .wr button[data-c="${c}"]`).click();
+      await page.locator(`.arcade-mg .wl button[data-c="${c}"]`).click();
+      await page.locator(`.arcade-mg .wr button[data-c="${c}"]`).click();
     }
-    check('wires fixed by tapping plug then socket', (await page.locator('.arc .mwire.done').count()) === 1);
+    check('wires fixed by tapping plug then socket', (await page.locator('.arcade-mg .mwire.done').count()) === 1);
     // 03 code: read the symbols, find digits in the legend, type them on the keyboard
-    const sym = (await page.locator('.arc .csym').innerText()).split(' ').filter(Boolean);
-    const legend = await page.$$eval('.arc .legend span', (els) => els.map((e) => [e.querySelector('b').textContent, e.textContent.replace(e.querySelector('b').textContent, '')]));
+    const sym = (await page.locator('.arcade-mg .csym').innerText()).split(' ').filter(Boolean);
+    const legend = await page.$$eval('.arcade-mg .legend span', (els) => els.map((e) => [e.querySelector('b').textContent, e.textContent.replace(e.querySelector('b').textContent, '')]));
     const digits = sym.map((s) => legend.find(([k]) => k === s)[1]);
     for (const d of digits) await page.keyboard.press(d);
-    check('code fixed by typing digits on the keyboard', (await page.locator('.arc .mcode.done').count()) === 1, digits.join(''));
+    check('code fixed by typing digits on the keyboard', (await page.locator('.arcade-mg .mcode.done').count()) === 1, digits.join(''));
     // 04 engine: press and hold the big button (about 1.6 s)
-    await page.waitForFunction(() => !document.querySelector('.arc .ebtn').disabled, null, { timeout: 5000 });
-    const eb = await page.locator('.arc .ebtn').boundingBox();
+    await page.waitForFunction(() => !document.querySelector('.arcade-mg .ebtn').disabled, null, { timeout: 5000 });
+    const eb = await page.locator('.arcade-mg .ebtn').boundingBox();
     await page.mouse.move(eb.x + eb.width / 2, eb.y + eb.height / 2);
     // hold until the ring is full (the game steps time per frame, so headless frame rate sets the pace)
     await page.mouse.down();
-    await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 40000 });
+    await page.locator('.arcade-mg .g-emerg .cine.win').waitFor({ timeout: 40000 });
     await page.mouse.up();
-    await page.locator('.arc .g-emerg .cine.win').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .g-emerg .cine.win').waitFor({ timeout: 5000 });
     check('engine restarted: win card shown', true);
     await page.screenshot({ path: `${SHOTS}/flow-emerg-win.png` });
-    await page.locator('.arc .g-emerg .epick').click();
-    await page.locator('.arc .pk').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .g-emerg .epick').click();
+    await page.locator('.arcade-mg .pk').waitFor({ timeout: 5000 });
     check('"Other games" from the win card returns to the picker', true);
+
+    /* 4b. Spaceship Emergency runs out of time: the failure card appears (no fixes made) */
+    await page.locator('[data-go="emerg"]').click({ force: true });
+    await page.locator('.arcade-mg .g-emerg .estart').click({ force: true });
+    await page.locator('.arcade-mg .g-emerg.run').waitFor({ timeout: 8000 });
+    await page.locator('.arcade-mg .g-emerg .cine.lose').waitFor({ timeout: 70000 });
+    check('30 seconds run out: failure card shown', (await page.locator('.arcade-mg .g-emerg .cine h3').innerText()).includes('SYSTEM FAILURE'));
+    await page.locator('.arcade-mg .g-emerg .epick').click();
+    await page.locator('.arcade-mg .pk').waitFor({ timeout: 5000 });
 
     /* 5. Hoshi Adventure: start with space, jump, check the canvas moves */
     await page.locator('[data-go="run"]').click();
-    await page.locator('.arc .g-run .over.on .rgo').waitFor({ timeout: 5000 });
-    await page.locator('.arc .g-run .rgo').click();
-    const c0 = await page.locator('.arc .g-run canvas.px').evaluate((c) => c.toDataURL().length);
+    await page.locator('.arcade-mg .g-run .over.on .rgo').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .g-run .rgo').click();
+    const c0 = await page.locator('.arcade-mg .g-run canvas.px').evaluate((c) => c.toDataURL().length);
     await page.keyboard.press('Space'); await sleep(250);
     await page.keyboard.down('Space'); await sleep(200); await page.keyboard.up('Space');
     await sleep(1800);
-    const c1 = await page.locator('.arc .g-run canvas.px').evaluate((c) => c.toDataURL().length);
+    const c1 = await page.locator('.arcade-mg .g-run canvas.px').evaluate((c) => c.toDataURL().length);
     check('Hoshi Adventure runs and reacts to space', c1 !== c0);
     await page.screenshot({ path: `${SHOTS}/flow-runner-play.png` });
     await page.keyboard.press('Escape');
-    await page.locator('.arc .pk').waitFor({ timeout: 5000 });
+    await page.locator('.arcade-mg .pk').waitFor({ timeout: 5000 });
 
     /* 6. close by Escape from the picker, and by the backdrop */
     await page.keyboard.press('Escape'); await sleep(200);

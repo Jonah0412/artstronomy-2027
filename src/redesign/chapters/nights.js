@@ -14,6 +14,7 @@ const ND = { on: false, di: -1, pts: [], id: -1, msgT: 0 };
 const NCAM = DAYS.map(() => ({ x: 0, y: 0, z: 1, init: 0 })); // each night's eased camera
 const evState = DAYS.map(() => ({ cur: -1, hold: 0 }));
 const dayAw = [0, 0, 0];
+const evx = [0, 0, 0]; // sideways offset of each time card, so it dodges the speaker planets
 const R = []; // per-night element references, filled in init()
 let NL, nInk, nx, nGuide, nGuideT, nGuideN;
 
@@ -293,7 +294,7 @@ export function init() {
   addEventListener('keydown', onKey);
   NL.addEventListener('click', onClick);
   busy.push(() => ND.on);
-  API.burstAt = burstAt; API.lineTo = lineTo; API.nightsReset = reset;
+  API.burstAt = burstAt; API.lineTo = lineTo; API.nightsReset = reset; API.nActive = nActive;
 }
 
 export function step(c, dt) {
@@ -338,6 +339,20 @@ export function step(c, dt) {
     box.style.transform = `translate(${cam.x.toFixed(1)}px,${cam.y.toFixed(1)}px) scale(${cam.z.toFixed(3)})`;
     box.style.setProperty('--iz', (1 / Math.max(0.3, cam.z)).toFixed(3));
     const h = r.hd; h.style.left = hd[0] + '%'; h.style.top = hd[1] + '%'; h.style.opacity = lk > 0 && lk < 0.999 ? 1 : 0;
+    // the time card steps aside when a speaker planet would touch it (moves left or right, never off screen)
+    {
+      const evc = r.evc, w = evc.offsetWidth, h0 = evc.getBoundingClientRect(), base = vw / 2 - w / 2;
+      let want = 0;
+      for (const sp of r.spks) {
+        const q = sp.getBoundingClientRect(), pl = q.left - 18, pr = q.right + 18; // 18px for the orb's ring overhang
+        if (q.bottom + 10 < h0.top || q.top > h0.bottom + 10) continue;
+        const left = -(base + w) + pl, right = pr - base; // card shifted so its right edge is at pl / its left edge at pr
+        const cand = [left, right].filter((x) => base + x >= 12 && base + x + w <= vw - 12);
+        if (cand.length) want = cand.reduce((a, b) => (Math.abs(a) < Math.abs(b) ? a : b));
+      }
+      evx[di] += (want - evx[di]) * (RM ? 1 : 1 - Math.exp(-dt * 8));
+      evc.style.transform = Math.abs(evx[di]) < 0.5 ? '' : `translateX(calc(-50% + ${evx[di].toFixed(1)}px))`;
+    }
     if (local > 0.85 && !dayAw[di]) { dayAw[di] = 1; API.award?.('day' + di); }
   });
 }
